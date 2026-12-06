@@ -36,9 +36,12 @@ struct AboutSettingsTab: View {
             Text("Pinch to resize any window.")
                 .padding(.top, 4)
 
-            HStack(spacing: 20) {
+            HStack(spacing: 16) {
                 Button(action: { openWhatsNew() }) {
                     Text("What's New")
+                }
+                Link(destination: OrigamiLinks.guide) {
+                    Text("User Guide")
                 }
                 Link(destination: OrigamiLinks.repository) {
                     Text("Website")

@@ -7,6 +7,57 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Set exact size**: give a window a size by typing numbers. After a resize
+  the size shown by the gesture indicator stays for two seconds and can be
+  clicked; a small panel opens under it with width and height fields, a lock
+  for the proportions and a row of size presets. The same sizes are in the
+  menu under **Resize Window To**, with **Custom Size…**, and act on the window
+  Origami last touched or else the front window of the app you were in. The
+  window's top-left corner stays put, the window is kept on its screen, and if
+  the app does not allow the size, Origami shows the one it accepted.
+- Size presets in Settings › Gestures › Window sizes: 1280 × 800, 1440 × 900,
+  1512 × 982, 1920 × 1080, 1024 × 768, iPhone (390 × 844) and iPad
+  (768 × 1024) to start with; add, rename and remove your own.
+- Every setting has an info button that opens a short guide beside it: a small
+  drawing, two or three numbered steps that name the keys you have chosen, and
+  when the setting is useful.
+- A written user guide, `docs/GUIDE.md`, linked from Settings › About and from
+  each guide.
+
+### Fixed
+
+- Onboarding no longer stays on "Waiting for access…" after Origami is switched
+  on in System Settings › Privacy & Security › Accessibility. Access is now
+  also confirmed by making a real Accessibility call, and checked again the
+  moment you come back to Origami.
+- An entry left in the Accessibility list by the original Origami, or by an
+  earlier build, could be mistaken for this app's. After ten seconds of
+  waiting, onboarding and Settings › General now explain this and offer
+  **Reset and Ask Again**, which clears Origami's entry and the original
+  Origami's (`tccutil reset Accessibility`) and asks macOS again so that this
+  copy is listed, and **Restart Origami**.
+- The keyboard focus ring around the main onboarding button was drawn around an
+  earlier, wider frame, past the button's edge. The button now draws its shape
+  and its ring from one frame.
+
+### Changed
+
+- The pictured Accessibility row in onboarding is now a button that opens
+  System Settings, and the step says plainly that macOS only lets you turn the
+  switch on there.
+- The keys to hold can be changed on the practice step of onboarding: click the
+  key caps to choose another combination.
+- The menu item that ignores the app you were just in now reads **Turn Off in
+  "App"** (and **Turn Back On in "App"** once it is ignored), with a tooltip
+  that says what it does. It is no longer offered for System Settings, the
+  login window, other system agents or background apps.
+- The one-line descriptions under the gesture settings are reworded to start
+  with what to do.
+- The last onboarding step shows Origami's menu open under its menu bar icon
+  and a recap of the two gestures, and its text now says what to do next.
+
 ## [2.1.1] - 2026-12-06
 
 ### Changed

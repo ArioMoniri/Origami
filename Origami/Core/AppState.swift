@@ -28,9 +28,18 @@ final class AppState: ObservableObject {
     @Published var isPracticing = false
     /// Gesture deltas for the onboarding practice sheet. Sent on the main thread.
     let practiceUpdates = PassthroughSubject<GestureUpdate, Never>()
-    /// Bundle identifier and name of the app that was frontmost before the
-    /// menu opened, for the "Ignore <app>" menu row.
-    @Published var frontmostApp: (bundleID: String, name: String)?
+    /// The app that was frontmost before the menu opened, for the menu row
+    /// that switches Origami off in it (see `IgnoreSuggestion`). `isRegular`
+    /// is false for background and menu-bar-only apps.
+    @Published var frontmostApp: (bundleID: String, name: String, isRegular: Bool, pid: pid_t)?
+}
+
+/// The window a typed size would be applied to.
+struct ExactSizeTarget: Equatable {
+    /// Its frame, in Accessibility coordinates (origin top-left).
+    let frame: CGRect
+    /// The usable area of its screen, in the same coordinates.
+    let visibleFrame: CGRect?
 }
 
 /// Services the UI needs from the rest of the app. The app delegate owns the
@@ -39,6 +48,15 @@ protocol AppActions: AnyObject {
     func showOnboarding()
     func showSettings()
     func showAbout()
+    /// The window "Set exact size" would act on, or `nil` when there is
+    /// none. Answers on the main thread.
+    func exactSizeTarget(completion: @escaping (ExactSizeTarget?) -> Void)
+    /// Gives that window `size` and answers, on the main thread, with the
+    /// frame it really has afterwards (Accessibility coordinates).
+    func applyExactSize(_ size: CGSize, completion: @escaping (CGRect?) -> Void)
+    /// Opens the panel for typing a size. `anchor` is what it should appear
+    /// under, in screen coordinates; without one it opens over the window.
+    func showExactSizePanel(near anchor: CGRect?)
     func checkForUpdates()
     /// `false` in builds with no update feed configured (local and CI builds).
     var canCheckForUpdates: Bool { get }

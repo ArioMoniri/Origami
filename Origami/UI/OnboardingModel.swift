@@ -131,13 +131,33 @@ final class OnboardingModel: ObservableObject {
         env.permissions.revealInFinder()
     }
 
-    private func requestAccess() {
+    /// The pictured row in the permission step. It does what the primary
+    /// button does, and stays live while waiting, so System Settings can be
+    /// opened again after it was closed.
+    func openAccessibilityList() {
+        guard step == .permission else { return }
+        requestAccess(evenWhileWaiting: true)
+    }
+
+    /// "Reset and Ask Again" in the help shown after a long wait.
+    func resetAndAskAgain() {
+        guard step == .permission, !granted else { return }
+        env.permissions.startMonitoring()
+        env.permissions.resetAndRequest()
+        noteRequested()
+    }
+
+    private func requestAccess(evenWhileWaiting: Bool = false) {
         guard !granted else { return }
         // With the manual steps the button stays live while waiting: System
         // Settings may need opening again, and nothing else will open it.
-        guard !isWaiting || usesManualSteps else { return }
+        guard !isWaiting || usesManualSteps || evenWhileWaiting else { return }
         env.permissions.startMonitoring()
         env.permissions.request()
+        noteRequested()
+    }
+
+    private func noteRequested() {
         if env.permissions.isTrusted {
             accessGranted()
         } else if !isWaiting {

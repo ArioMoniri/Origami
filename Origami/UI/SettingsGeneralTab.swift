@@ -3,19 +3,32 @@
 import AppKit
 import SwiftUI
 
-/// A settings row label: a title with an optional one-line explanation.
+/// A settings row label: a title with an optional one-line explanation and
+/// an optional info button that opens the setting's guide.
 struct SettingLabel: View {
     let title: LocalizedStringKey
     var caption: LocalizedStringKey?
+    var help: SettingHelp?
+    var modifiers: ModifierCombo
 
-    init(_ title: LocalizedStringKey, caption: LocalizedStringKey? = nil) {
+    init(_ title: LocalizedStringKey,
+         caption: LocalizedStringKey? = nil,
+         help: SettingHelp? = nil,
+         modifiers: ModifierCombo = .default) {
         self.title = title
         self.caption = caption
+        self.help = help
+        self.modifiers = modifiers
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title)
+            HStack(spacing: 5) {
+                Text(title)
+                if let help {
+                    SettingHelpButton(help: help, modifiers: modifiers)
+                }
+            }
             if let caption {
                 Text(caption)
                     .font(.footnote)
@@ -69,20 +82,29 @@ struct GeneralSettingsTab: View {
                         Text("Off").tag(HUDStyle.off)
                     } label: {
                         SettingLabel("Gesture indicator",
-                                     caption: "Automatic uses the notch on this Mac's display and a floating label elsewhere.")
+                                     caption: "Automatic uses the notch on this Mac's display and a floating label elsewhere.",
+                                     help: help(.indicator),
+                                     modifiers: settings.modifiers)
                     }
                 } else {
                     Toggle(isOn: $settings.showHUD) {
                         SettingLabel("Show gesture indicator",
-                                     caption: "A small label with the window's size while you move or resize.")
+                                     caption: "A small label with the window's size while you move or resize.",
+                                     help: help(.indicator),
+                                     modifiers: settings.modifiers)
                     }
                 }
                 Toggle(isOn: $settings.bringToFront) {
                     SettingLabel("Bring window to front",
-                                 caption: "Raise the window under the pointer when a gesture starts.")
+                                 caption: "Raise the window under the pointer when a gesture starts.",
+                                 help: help(.bringToFront),
+                                 modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.hapticFeedback) {
-                    SettingLabel("Haptic feedback")
+                    SettingLabel("Haptic feedback",
+                                 caption: "A light tap on the trackpad when Origami takes hold of a window.",
+                                 help: help(.haptics),
+                                 modifiers: settings.modifiers)
                 }
             }
 
@@ -125,6 +147,10 @@ struct GeneralSettingsTab: View {
         }
     }
 
+    private func help(_ topic: SettingHelp.Topic) -> SettingHelp {
+        SettingHelp.content(for: topic, keys: settings.modifiers.symbols, hasNotch: hasNotch)
+    }
+
     @ViewBuilder
     private var permissionRow: some View {
         if permissions.isTrusted {
@@ -153,8 +179,14 @@ struct GeneralSettingsTab: View {
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                StaleEntryHelp(permissions: permissions, centered: false, reset: { resetAccess() })
             }
         }
+    }
+
+    private func resetAccess() {
+        permissions.startMonitoring()
+        permissions.resetAndRequest()
     }
 
     private func requestAccess() {

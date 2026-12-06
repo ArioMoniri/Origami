@@ -331,3 +331,67 @@ struct HeldKeyCaps: View {
         .accessibilityLabel(Text("Keys to hold: \(modifiers.spokenName)"))
     }
 }
+
+/// The key caps as a button: clicking them offers the other combinations
+/// right where the keys are shown, so the first thing a new user sees about
+/// the keys is that they can be changed. Bound to the stored setting, so the
+/// practice sheet and the text around it follow at once.
+struct KeyComboPicker: View {
+    @ObservedObject var model: PracticeModel
+    @ObservedObject var settings: AppSettings
+
+    @State private var isChoosing = false
+    @State private var isHovering = false
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+        Button(action: { isChoosing = true }) {
+            HStack(spacing: 6) {
+                HeldKeyCaps(model: model, modifiers: settings.modifiers)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundColor(.secondary)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(shape.fill(Color.primary.opacity(isHovering || isChoosing ? 0.08 : 0)))
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .onHover { isHovering = $0 }
+        .help(Text("Change the keys"))
+        .accessibilityLabel(Text("Keys to hold: \(settings.modifiers.spokenName)"))
+        .accessibilityHint(Text("Change the keys"))
+        .popover(isPresented: $isChoosing, arrowEdge: .bottom) {
+            KeyComboList(settings: settings)
+        }
+    }
+}
+
+/// The list inside the popover: one radio button per combination. A system
+/// radio group, so the arrow keys, Space and VoiceOver work as everywhere
+/// else, and Esc closes the popover.
+private struct KeyComboList: View {
+    @ObservedObject var settings: AppSettings
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Keys to hold")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            Picker(selection: $settings.modifiers) {
+                ForEach(ModifierCombo.choices(including: settings.modifiers), id: \.rawValue) { combo in
+                    // The glyphs are isolated so they keep their order in
+                    // right-to-left languages.
+                    Text(verbatim: "\u{2066}\(combo.symbols)\u{2069}   \(combo.spokenName)")
+                        .tag(combo)
+                }
+            } label: {
+                Text("Keys to hold")
+            }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
+        }
+        .padding(14)
+    }
+}

@@ -66,67 +66,197 @@
         }
       }
     },
-    "A pinch that runs mostly left and right changes only the width; mostly up and down, only the height." : {
-      "comment" : "Caption under Resize one direction at a time.",
+    "A diagonal pinch still changes both." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الحركة الأفقية في معظمها تغيّر العرض فقط، والرأسية في معظمها تغيّر الارتفاع فقط."
+            "value" : "التقريب القطري يغيّر الاثنين كما في السابق."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine überwiegend waagerechte Geste ändert nur die Breite, eine überwiegend senkrechte nur die Höhe."
+            "value" : "Eine diagonale Bewegung ändert weiterhin beides."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A pinch that runs mostly left and right changes only the width; mostly up and down, only the height."
+            "value" : "A diagonal pinch still changes both."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un pellizco sobre todo horizontal cambia solo la anchura; sobre todo vertical, solo la altura."
+            "value" : "Un pellizco en diagonal sigue cambiando ambas."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حرکتی که بیشتر افقی باشد فقط پهنا را تغییر می‌دهد و حرکتی که بیشتر عمودی باشد فقط ارتفاع را."
+            "value" : "حرکت مورب همچنان هر دو را تغییر می‌دهد."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un pincement surtout horizontal ne modifie que la largeur ; surtout vertical, que la hauteur."
+            "value" : "Un pincement en diagonale change toujours les deux."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un pizzico prevalentemente orizzontale cambia solo la larghezza; prevalentemente verticale, solo l’altezza."
+            "value" : "Un pizzico in diagonale cambia comunque entrambe."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "主に左右方向のピンチでは幅だけ、主に上下方向のピンチでは高さだけが変わります。"
+            "value" : "斜めにピンチすると、これまでどおり両方が変わります。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çoğunlukla yatay bir kıstırma yalnızca genişliği, çoğunlukla dikey bir kıstırma yalnızca yüksekliği değiştirir."
+            "value" : "Çapraz kıstırma yine ikisini birden değiştirir."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以左右方向为主的捏合只改变宽度；以上下方向为主的捏合只改变高度。"
+            "value" : "斜向捏合仍会同时改变两者。"
+          }
+        }
+      }
+    },
+    "A light tap on the trackpad when Origami takes hold of a window." : {
+      "comment" : "Explanation under the setting Haptic feedback.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقرة خفيفة من لوحة التعقب عندما يمسك Origami نافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein leichtes Tippen des Trackpads, wenn Origami ein Fenster greift."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A light tap on the trackpad when Origami takes hold of a window."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un toque ligero del trackpad cuando Origami agarra una ventana."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی Origami پنجره‌ای را می‌گیرد، ترک‌پد ضربهٔ ملایمی می‌زند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une légère impulsion du trackpad quand Origami saisit une fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un leggero tocco del trackpad quando Origami afferra una finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiがウインドウをつかむと、トラックパッドが軽く振動します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami bir pencereyi tuttuğunda izleme dörtgeni hafifçe tıklar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 抓住窗口时，触控板会轻轻振动一下。"
+          }
+        }
+      }
+    },
+    "A small label shows the window's size until you let go." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعرض تسمية صغيرة حجم النافذة إلى أن تُفلت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein kleines Etikett zeigt die Fenstergröße, bis du loslässt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A small label shows the window's size until you let go."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una pequeña etiqueta muestra el tamaño de la ventana hasta que sueltas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تا وقتی رها نکرده‌اید، برچسب کوچکی اندازهٔ پنجره را نشان می‌دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une petite étiquette indique la taille de la fenêtre jusqu’à ce que vous relâchiez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una piccola etichetta mostra la dimensione della finestra finché non rilasci."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指を離すまで、小さなラベルにウインドウのサイズが表示されます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bırakana kadar küçük bir etiket pencerenin boyutunu gösterir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "松开之前，一个小标签会显示窗口的大小。"
           }
         }
       }
@@ -651,6 +781,71 @@
         }
       }
     },
+    "Add Current Size to Presets" : {
+      "comment" : "Button in the size panel. Saves the typed size in the list of sizes.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة الحجم الحالي إلى الإعدادات المسبقة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelle Größe zu Vorgaben hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Current Size to Presets"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir este tamaño a los preajustes"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افزودن اندازهٔ فعلی به پیش‌تنظیم‌ها"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter cette taille aux préréglages"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi questa dimensione ai preset"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のサイズをプリセットに追加"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Boyutu Ön Ayarlara Ekle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将当前大小添加到预设"
+          }
+        }
+      }
+    },
     "Add Origami in System Settings" : {
       "comment" : "Onboarding title, permission step on macOS 27.3 and later.",
       "localizations" : {
@@ -716,6 +911,71 @@
         }
       }
     },
+    "Add a size, for example 1280 × 800" : {
+      "comment" : "Placeholder of the field for adding a size preset.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف حجمًا، مثل ⁦1280 × 800⁩"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe hinzufügen, zum Beispiel 1280 × 800"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a size, for example 1280 × 800"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade un tamaño, por ejemplo 1280 × 800"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افزودن اندازه، مثلاً ⁦1280 × 800⁩"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une taille, par exemple 1280 × 800"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi una dimensione, ad esempio 1280 × 800"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイズを追加（例: 1280 × 800）"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyut ekleyin, örneğin 1280 × 800"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加大小，例如 1280 × 800"
+          }
+        }
+      }
+    },
     "Add an app to ignore" : {
       "comment" : "Tooltip and VoiceOver label of the + button.",
       "localizations" : {
@@ -777,6 +1037,201 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加要忽略的 App"
+          }
+        }
+      }
+    },
+    "Add this size" : {
+      "comment" : "Tooltip and VoiceOver label of the add button beside the size field.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة هذا الحجم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Größe hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add this size"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir este tamaño"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افزودن این اندازه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter cette taille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi questa dimensione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このサイズを追加"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu boyutu ekle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加此大小"
+          }
+        }
+      }
+    },
+    "An older Origami may still be in the list. This one is added as a new row." : {
+      "comment" : "Help shown after waiting a while for Accessibility access. The list is the Accessibility list in System Settings.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربما ما زال Origami أقدم موجودًا في القائمة. تتم إضافة هذا التطبيق كصف جديد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein älteres Origami steht vielleicht noch in der Liste. Dieses wird als neue Zeile hinzugefügt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An older Origami may still be in the list. This one is added as a new row."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede que un Origami anterior siga en la lista. Este se añade como una fila nueva."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ممکن است یک Origami قدیمی‌تر هنوز در فهرست باشد. این یکی به‌صورت ردیف جدید اضافه می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ancien Origami est peut-être encore dans la liste. Celui-ci est ajouté sur une nouvelle ligne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Origami precedente potrebbe essere ancora nell’elenco. Questo viene aggiunto come nuova riga."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古いOrigamiがリストに残っている可能性があります。このOrigamiは新しい行として追加されます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listede hâlâ eski bir Origami olabilir. Bu sürüm yeni bir satır olarak eklenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列表中可能仍有旧版 Origami。此版本会作为新的一行添加。"
+          }
+        }
+      }
+    },
+    "Apply" : {
+      "comment" : "Button. Gives the window the typed size.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تطبيق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعمال"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appliquer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applica"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適用"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygula"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用"
           }
         }
       }
@@ -1171,6 +1626,136 @@
         }
       }
     },
+    "Cancel" : {
+      "comment" : "Button. Closes the size panel without changing anything.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغو"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vazgeç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
+    "Change the keys" : {
+      "comment" : "Tooltip and VoiceOver hint of the key caps in onboarding, which open a list of key combinations.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير المفاتيح"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasten ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the keys"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar las teclas"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغییر کلیدها"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer les touches"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia i tasti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを変更"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuşları değiştir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改按键"
+          }
+        }
+      }
+    },
     "Check Now" : {
       "comment" : "Button: check for updates now.",
       "localizations" : {
@@ -1366,6 +1951,71 @@
         }
       }
     },
+    "Choose keys you don't already hold for other shortcuts. Origami acts only while they are held." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر مفاتيح لا تضغط عليها مطولًا لاختصارات أخرى. يعمل Origami فقط أثناء الضغط عليها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle Tasten, die du nicht schon für andere Kurzbefehle hältst. Origami wirkt nur, solange sie gehalten werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose keys you don't already hold for other shortcuts. Origami acts only while they are held."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige teclas que no mantengas ya para otros atajos. Origami solo actúa mientras están pulsadas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلیدهایی را انتخاب کنید که برای میان‌برهای دیگر نگه نمی‌دارید. Origami فقط تا وقتی کلیدها پایین‌اند کار می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez des touches que vous ne maintenez pas déjà pour d’autres raccourcis. Origami n’agit que tant qu’elles sont maintenues."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli tasti che non tieni già premuti per altre abbreviazioni. Origami agisce solo mentre sono premuti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかのショートカットで押さえないキーを選んでください。Origamiはキーを押している間だけ働きます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka kestirmeler için basılı tutmadığınız tuşları seçin. Origami yalnızca tuşlar basılıyken çalışır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择其他快捷键不会用到的按键。Origami 只在按住这些键时起作用。"
+          }
+        }
+      }
+    },
     "Click the add button (+) and choose Origami. If it is not listed, drag it in from Finder." : {
       "comment" : "Manual step 2 on macOS 27.3 and later.",
       "localizations" : {
@@ -1427,6 +2077,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按添加按钮 (+) 并选取 Origami。如果未列出，请从访达拖入。"
+          }
+        }
+      }
+    },
+    "Click the add button (+) and choose an app." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر على زر الإضافة (+) واختر تطبيقًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf die Taste „Hinzufügen“ (+) und wähle eine App."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the add button (+) and choose an app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en el botón de añadir (+) y elige una app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی دکمهٔ افزودن (+) کلیک کنید و یک برنامه انتخاب کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur le bouton Ajouter (+) et choisissez une app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic sul pulsante Aggiungi (+) e scegli un’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加ボタン（+）をクリックして、アプリを選びます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekle düğmesine (+) tıklayıp bir uygulama seçin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按添加按钮 (+) 并选取一个 App。"
+          }
+        }
+      }
+    },
+    "Click the key caps to choose the keys that start Origami. At least two are needed." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر على المفاتيح لاختيار ما يشغّل Origami. يلزم مفتاحان على الأقل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf die Tasten, um zu wählen, welche Origami auslösen. Es sind mindestens zwei nötig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the key caps to choose the keys that start Origami. At least two are needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en las teclas para elegir las que activan Origami. Hacen falta al menos dos."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی کلیدها کلیک کنید تا کلیدهای شروع Origami را انتخاب کنید. دست‌کم دو کلید لازم است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur les touches pour choisir celles qui déclenchent Origami. Il en faut au moins deux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic sui tasti per scegliere quelli che attivano Origami. Ne servono almeno due."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーをクリックして、Origamiを働かせるキーを選びます。2つ以上必要です。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’yi başlatan tuşları seçmek için tuşlara tıklayın. En az iki tuş gerekir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按按键来选择启动 Origami 的按键，至少需要两个。"
           }
         }
       }
@@ -1691,6 +2471,136 @@
         }
       }
     },
+    "Couldn't reset the entry. Remove Origami from the list with the minus button, then try again." : {
+      "comment" : "Shown when Reset and Ask Again could not be carried out.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت إعادة تعيين الإدخال. أزل Origami من القائمة بزر الطرح ثم حاول مجددًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Eintrag konnte nicht zurückgesetzt werden. Entferne Origami mit der Minustaste aus der Liste und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't reset the entry. Remove Origami from the list with the minus button, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restablecer la entrada. Elimina Origami de la lista con el botón menos y vuelve a intentarlo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ورودی بازنشانی نشد. Origami را با دکمهٔ منها از فهرست حذف کنید و دوباره امتحان کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de réinitialiser l’entrée. Supprimez Origami de la liste avec le bouton moins, puis réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile reimpostare la voce. Rimuovi Origami dall’elenco con il pulsante meno, poi riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "項目をリセットできませんでした。マイナスボタンでOrigamiをリストから削除してから、もう一度お試しください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıt sıfırlanamadı. Origami’yi eksi düğmesiyle listeden silip yeniden deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法还原该条目。请用减号按钮将 Origami 从列表中移除，然后重试。"
+          }
+        }
+      }
+    },
+    "Custom Size…" : {
+      "comment" : "Menu item. Opens the panel for typing a size.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حجم مخصص…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Größe …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom Size…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño personalizado…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اندازهٔ دلخواه…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille personnalisée…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione personalizzata…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カスタムサイズ…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özel Boyut…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自定大小…"
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Button that closes a window or sheet. Also the VoiceOver value of a completed checklist item.",
       "localizations" : {
@@ -1756,67 +2666,132 @@
         }
       }
     },
-    "Dropping a window against an edge or corner fills that half or quarter of the screen." : {
-      "comment" : "Caption under Snap to screen edges.",
+    "Drag a slider towards Fast and the window travels further for the same finger movement." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إفلات نافذة عند حافة أو زاوية يملأ ذلك النصف أو الربع من الشاشة."
+            "value" : "اسحب شريط التمرير نحو «سريع» فتقطع النافذة مسافة أكبر بحركة الإصبع نفسها."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein an einer Kante oder Ecke losgelassenes Fenster füllt diese Hälfte oder dieses Viertel des Bildschirms."
+            "value" : "Ziehe einen Regler Richtung „Schnell“, und das Fenster legt bei gleicher Fingerbewegung mehr Weg zurück."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dropping a window against an edge or corner fills that half or quarter of the screen."
+            "value" : "Drag a slider towards Fast and the window travels further for the same finger movement."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Al soltar una ventana contra un borde o una esquina, ocupa esa mitad o ese cuarto de la pantalla."
+            "value" : "Arrastra un regulador hacia Rápido y la ventana recorrerá más con el mismo movimiento del dedo."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رها کردن پنجره کنار لبه یا گوشه، همان نیمه یا یک‌چهارم صفحه را پر می‌کند."
+            "value" : "لغزنده را به سمت «تند» بکشید تا با همان حرکت انگشت، پنجره بیشتر جابه‌جا شود."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déposer une fenêtre contre un bord ou un coin remplit cette moitié ou ce quart de l’écran."
+            "value" : "Faites glisser un curseur vers Rapide : la fenêtre va plus loin pour le même mouvement du doigt."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rilasciando una finestra contro un bordo o un angolo, riempie quella metà o quel quarto dello schermo."
+            "value" : "Trascina un cursore verso Veloce e la finestra si sposta di più a parità di movimento del dito."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ウインドウを画面の端や隅で離すと、画面のその半分または4分の1に広がります。"
+            "value" : "スライダを“速い”の方へドラッグすると、同じ指の動きでウインドウが大きく動きます。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir pencereyi kenara veya köşeye bırakmak, ekranın o yarısını veya çeyreğini doldurur."
+            "value" : "Bir sürgüyü Hızlı’ya doğru sürükleyin; aynı parmak hareketiyle pencere daha çok yol alır."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将窗口拖放到边缘或角落，会填满屏幕的相应一半或四分之一。"
+            "value" : "将滑块拖向“快”，同样的手指移动会让窗口移动得更远。"
+          }
+        }
+      }
+    },
+    "Enter a width and a height as numbers." : {
+      "comment" : "Shown under the size fields when one is empty or not a number.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل العرض والارتفاع بالأرقام."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib Breite und Höhe als Zahlen ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a width and a height as numbers."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce una anchura y una altura en números."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پهنا و بلندا را به‌صورت عدد وارد کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez une largeur et une hauteur en chiffres."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci larghezza e altezza come numeri."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "幅と高さを数字で入力してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genişliği ve yüksekliği sayı olarak girin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请用数字输入宽度和高度。"
           }
         }
       }
@@ -2012,6 +2987,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅浮动"
+          }
+        }
+      }
+    },
+    "Forgets Origami's entry in the list, and the one left behind by the original Origami, so macOS asks again and adds this copy." : {
+      "comment" : "Tooltip of the button Reset and Ask Again.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحذف إدخال Origami من القائمة والإدخال الذي تركه Origami الأصلي، ليسأل macOS من جديد ويضيف هذه النسخة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt den Eintrag von Origami und den vom ursprünglichen Origami hinterlassenen aus der Liste, damit macOS erneut fragt und diese Kopie hinzufügt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgets Origami's entry in the list, and the one left behind by the original Origami, so macOS asks again and adds this copy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borra la entrada de Origami en la lista y la que dejó el Origami original, para que macOS vuelva a preguntar y añada esta copia."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ورودی Origami در فهرست و ورودی به‌جامانده از Origami اصلی را پاک می‌کند تا macOS دوباره بپرسد و این نسخه را اضافه کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efface l’entrée d’Origami dans la liste, ainsi que celle laissée par l’Origami d’origine, pour que macOS redemande et ajoute cette copie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove la voce di Origami dall’elenco, e quella lasciata dall’Origami originale, così macOS chiede di nuovo e aggiunge questa copia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストにあるOrigamiの項目と、元のOrigamiが残した項目を消去します。macOSがもう一度確認し、このOrigamiを追加します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’nin listedeki kaydını ve özgün Origami’den kalan kaydı siler; macOS yeniden sorar ve bu kopyayı ekler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除列表中 Origami 的条目以及原版 Origami 留下的条目，让 macOS 重新询问并添加此副本。"
           }
         }
       }
@@ -2471,6 +3511,396 @@
         }
       }
     },
+    "Height" : {
+      "comment" : "Label of the height field, in points.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الارتفاع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höhe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altura"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بلندا"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hauteur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altezza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高さ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükseklik"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高度"
+          }
+        }
+      }
+    },
+    "Hold %@ and move a window with one finger." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ وحرّك نافذة بإصبع واحد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ und bewege ein Fenster mit einem Finger."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ and move a window with one finger."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ y mueve una ventana con un dedo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ را نگه دارید و پنجره را با یک انگشت جابه‌جا کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ et déplacez une fenêtre avec un doigt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ e sposta una finestra con un dito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を押したまま、1本指でウインドウを移動します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tuşlarını basılı tutup bir pencereyi tek parmakla taşıyın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住 %@，用单指移动窗口。"
+          }
+        }
+      }
+    },
+    "Hold %@ and move or resize a window." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ وحرّك نافذة أو غيّر حجمها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ und bewege ein Fenster oder ändere seine Größe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ and move or resize a window."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ y mueve una ventana o cambia su tamaño."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ را نگه دارید و پنجره‌ای را جابه‌جا کنید یا اندازه‌اش را تغییر دهید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ et déplacez ou redimensionnez une fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ e sposta o ridimensiona una finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を押したまま、ウインドウを移動またはサイズ変更します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tuşlarını basılı tutup bir pencereyi taşıyın veya boyutlandırın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住 %@，移动窗口或调整其大小。"
+          }
+        }
+      }
+    },
+    "Hold %@ and put two fingers on the trackpad." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ وضع إصبعين على لوحة التعقب."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ und lege zwei Finger auf das Trackpad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ and put two fingers on the trackpad."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ y pon dos dedos en el trackpad."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ را نگه دارید و دو انگشت را روی ترک‌پد بگذارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ et posez deux doigts sur le trackpad."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ e appoggia due dita sul trackpad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を押したまま、トラックパッドに2本の指を置きます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tuşlarını basılı tutup izleme dörtgenine iki parmağınızı koyun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住 %@，将两根手指放在触控板上。"
+          }
+        }
+      }
+    },
+    "Hold %@ and resize a window, then click the size that stays on screen for a moment." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ وغيّر حجم نافذة، ثم انقر على الحجم الذي يبقى على الشاشة لحظة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ und ändere die Größe eines Fensters, dann klicke auf die Größe, die kurz auf dem Bildschirm bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ and resize a window, then click the size that stays on screen for a moment."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ y cambia el tamaño de una ventana; luego haz clic en el tamaño que queda un momento en pantalla."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ را نگه دارید و اندازهٔ پنجره را تغییر دهید، سپس روی اندازه‌ای که لحظه‌ای روی صفحه می‌ماند کلیک کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ et redimensionnez une fenêtre, puis cliquez sur la taille qui reste un instant à l’écran."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ e ridimensiona una finestra, poi fai clic sulla dimensione che resta un attimo sullo schermo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を押したままウインドウのサイズを変更し、しばらく画面に残るサイズをクリックします。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tuşlarını basılı tutup bir pencereyi boyutlandırın, sonra ekranda kısa süre kalan boyuta tıklayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住 %@ 调整窗口大小，然后点按在屏幕上短暂停留的尺寸。"
+          }
+        }
+      }
+    },
+    "Hold %@ and swipe: left or right for half the screen, up to fill it, down to put the window back." : {
+      "comment" : "Explanation under the setting Three-finger swipes. %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ واسحب: يسارًا أو يمينًا لنصف الشاشة، للأعلى لملئها، للأسفل لإعادة النافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ und streiche: nach links oder rechts für die halbe Bildschirmfläche, nach oben zum Füllen, nach unten zum Zurücksetzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ and swipe: left or right for half the screen, up to fill it, down to put the window back."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ y desliza: a izquierda o derecha para media pantalla, arriba para llenarla, abajo para devolver la ventana."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ را نگه دارید و بکشید: چپ یا راست برای نیمهٔ صفحه، بالا برای پر کردن، پایین برای برگرداندن پنجره."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ et balayez : à gauche ou à droite pour une moitié d’écran, vers le haut pour le remplir, vers le bas pour remettre la fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ e scorri: a sinistra o a destra per metà schermo, in alto per riempirlo, in basso per rimettere la finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を押したままスワイプします。左右で画面の半分、上で全体、下で元に戻します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tuşlarını basılı tutup kaydırın: sola veya sağa yarım ekran, yukarı tam ekran, aşağı pencereyi geri koyar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住 %@ 并轻扫：向左或向右占半屏，向上填满，向下还原窗口。"
+          }
+        }
+      }
+    },
     "Hold %@ and touch the trackpad" : {
       "comment" : "Onboarding title, practice step. %@ is the key glyphs, for example ⌥⌘.",
       "localizations" : {
@@ -2532,6 +3962,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按住 %@ 并触碰触控板"
+          }
+        }
+      }
+    },
+    "Hold %@ and touch the trackpad over a window." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ والمس لوحة التعقب فوق نافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ und berühre über einem Fenster das Trackpad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ and touch the trackpad over a window."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ y toca el trackpad sobre una ventana."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی یک پنجره ⁦%@⁩ را نگه دارید و ترک‌پد را لمس کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ et touchez le trackpad au-dessus d’une fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ e tocca il trackpad sopra una finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウの上で%@を押したまま、トラックパッドに触れます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir pencerenin üzerinde %@ tuşlarını basılı tutup izleme dörtgenine dokunun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在窗口上按住 %@ 并触碰触控板。"
           }
         }
       }
@@ -2666,67 +4161,262 @@
         }
       }
     },
-    "Hold %@ over any window to move or resize it. Change the keys and sensitivity in Settings." : {
-      "comment" : "Onboarding body, last step. Settings is Origami's own settings window. %@ is the key glyphs.",
+    "Hold %@ over a window that is behind others." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضغط مطولًا على ⁦%@⁩ فوق أي نافذة لتحريكها أو تغيير حجمها. غيّر المفاتيح والحساسية من الإعدادات."
+            "value" : "اضغط مطولًا على ⁦%@⁩ فوق نافذة تقع خلف نوافذ أخرى."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halte %@ über einem beliebigen Fenster, um es zu bewegen oder seine Größe zu ändern. Tasten und Empfindlichkeit änderst du in den Einstellungen."
+            "value" : "Halte %@ über einem Fenster, das hinter anderen liegt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hold %@ over any window to move or resize it. Change the keys and sensitivity in Settings."
+            "value" : "Hold %@ over a window that is behind others."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantén pulsado %@ sobre cualquier ventana para moverla o cambiar su tamaño. Cambia las teclas y la sensibilidad en Ajustes."
+            "value" : "Mantén pulsado %@ sobre una ventana que esté detrás de otras."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "برای جابه‌جایی یا تغییر اندازهٔ هر پنجره، روی آن ⁦%@⁩ را نگه دارید. کلیدها و حساسیت را در تنظیمات تغییر دهید."
+            "value" : "روی پنجره‌ای که پشت پنجره‌های دیگر است ⁦%@⁩ را نگه دارید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maintenez %@ au-dessus d’une fenêtre pour la déplacer ou la redimensionner. Modifiez les touches et la sensibilité dans Réglages."
+            "value" : "Maintenez %@ au-dessus d’une fenêtre qui se trouve derrière d’autres."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tieni premuto %@ sopra una finestra per spostarla o ridimensionarla. Modifica tasti e sensibilità in Impostazioni."
+            "value" : "Tieni premuto %@ su una finestra che sta dietro ad altre."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ウインドウの上で%@を押したままにすると、移動やサイズ変更ができます。キーと感度は設定で変更できます。"
+            "value" : "ほかのウインドウの後ろにあるウインドウの上で%@を押したままにします。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taşımak veya yeniden boyutlandırmak için herhangi bir pencerenin üzerinde %@ tuşlarını basılı tutun. Tuşları ve hassasiyeti Ayarlar’dan değiştirin."
+            "value" : "Başka pencerelerin arkasındaki bir pencerenin üzerinde %@ tuşlarını basılı tutun."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在任意窗口上按住 %@ 即可移动或调整其大小。可在设置中更改按键和灵敏度。"
+            "value" : "在位于其他窗口后面的窗口上按住 %@。"
+          }
+        }
+      }
+    },
+    "Hold %@ over any window and drag or pinch. Pause it or change the keys from the menu bar icon." : {
+      "comment" : "Onboarding text, last step, when access is on. %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ فوق أي نافذة ثم اسحب أو قرّب إصبعيك. يمكنك إيقاف Origami مؤقتًا أو تغيير المفاتيح من أيقونة شريط القائمة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ über einem beliebigen Fenster und ziehe oder spreize die Finger. Über das Symbol in der Menüleiste kannst du Origami anhalten oder die Tasten ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ over any window and drag or pinch. Pause it or change the keys from the menu bar icon."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ sobre cualquier ventana y arrastra o pellizca. Pon Origami en pausa o cambia las teclas desde el icono de la barra de menús."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی هر پنجره‌ای ⁦%@⁩ را نگه دارید و بکشید یا دو انگشت را از هم باز و بسته کنید. از نماد نوار منو می‌توانید Origami را متوقف کنید یا کلیدها را تغییر دهید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ au-dessus d’une fenêtre, puis faites glisser ou pincez. Mettez Origami en pause ou changez les touches depuis l’icône de la barre des menus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ su una finestra qualsiasi e trascina o pizzica. Metti in pausa Origami o cambia i tasti dall’icona nella barra dei menu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任意のウインドウの上で%@を押したまま、ドラッグまたはピンチします。一時停止やキーの変更はメニューバーのアイコンから行えます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herhangi bir pencerenin üzerinde %@ tuşlarını basılı tutup sürükleyin veya kıstırın. Menü çubuğundaki simgeden Origami’yi duraklatabilir veya tuşları değiştirebilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在任意窗口上按住 %@，然后拖移或捏合。可通过菜单栏图标暂停 Origami 或更改按键。"
+          }
+        }
+      }
+    },
+    "Hold %@ over the test area to try the new speed." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ فوق منطقة الاختبار لتجربة السرعة الجديدة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ über dem Testbereich, um die neue Geschwindigkeit auszuprobieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ over the test area to try the new speed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ sobre el área de prueba para probar la nueva velocidad."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای امتحان سرعت جدید، روی ناحیهٔ آزمایش ⁦%@⁩ را نگه دارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ au-dessus de la zone de test pour essayer la nouvelle vitesse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ sull’area di prova per provare la nuova velocità."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テスト領域の上で%@を押したままにして、新しい速度を試します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni hızı denemek için deneme alanının üzerinde %@ tuşlarını basılı tutun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在测试区域上按住 %@ 来试用新的速度。"
+          }
+        }
+      }
+    },
+    "Hold %@ with the pointer over a window." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ والمؤشر فوق نافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@, während der Zeiger über einem Fenster ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@ with the pointer over a window."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ con el puntero sobre una ventana."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی نشانگر روی پنجره است ⁦%@⁩ را نگه دارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@ avec le pointeur sur une fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@ con il puntatore su una finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ポインタをウインドウの上に置いて%@を押したままにします。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmleç bir pencerenin üzerindeyken %@ tuşlarını basılı tutun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将指针放在窗口上并按住 %@。"
           }
         }
       }
@@ -2796,6 +4486,201 @@
         }
       }
     },
+    "Hold %@, then drag with the left button to move a window or with the right button to resize it." : {
+      "comment" : "Explanation under the setting Use with a mouse. %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩ ثم اسحب بالزر الأيسر لتحريك نافذة أو بالزر الأيمن لتغيير حجمها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@ und ziehe mit der linken Taste, um ein Fenster zu bewegen, oder mit der rechten, um seine Größe zu ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@, then drag with the left button to move a window or with the right button to resize it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@ y arrastra con el botón izquierdo para mover una ventana o con el derecho para cambiar su tamaño."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ را نگه دارید، سپس با دکمهٔ چپ بکشید تا پنجره جابه‌جا شود یا با دکمهٔ راست تا اندازه‌اش تغییر کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@, puis faites glisser avec le bouton gauche pour déplacer une fenêtre ou avec le droit pour la redimensionner."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@, poi trascina con il pulsante sinistro per spostare una finestra o con il destro per ridimensionarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を押したまま、左ボタンでドラッグするとウインドウを移動、右ボタンでドラッグするとサイズを変更します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tuşlarını basılı tutun; pencereyi taşımak için sol düğmeyle, boyutlandırmak için sağ düğmeyle sürükleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住 %@，然后用左键拖移可移动窗口，用右键拖移可调整大小。"
+          }
+        }
+      }
+    },
+    "Hold %@." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button). %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على ⁦%@⁩."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado %@."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ را نگه دارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を押したままにします。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tuşlarını basılı tutun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住 %@。"
+          }
+        }
+      }
+    },
+    "Hold them with the pointer over a window, then touch the trackpad." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط عليها مطولًا والمؤشر فوق نافذة، ثم المس لوحة التعقب."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte sie, während der Zeiger über einem Fenster ist, und berühre dann das Trackpad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold them with the pointer over a window, then touch the trackpad."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenlas pulsadas con el puntero sobre una ventana y toca el trackpad."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی نشانگر روی پنجره است آن‌ها را نگه دارید، سپس ترک‌پد را لمس کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez-les avec le pointeur sur une fenêtre, puis touchez le trackpad."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienili premuti con il puntatore su una finestra, poi tocca il trackpad."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ポインタをウインドウの上に置いてキーを押したまま、トラックパッドに触れます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmleç bir pencerenin üzerindeyken basılı tutun, sonra izleme dörtgenine dokunun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将指针放在窗口上并按住这些按键，然后触碰触控板。"
+          }
+        }
+      }
+    },
     "Hold to activate" : {
       "comment" : "Section title: the modifier keys to hold.",
       "localizations" : {
@@ -2857,6 +4742,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按住以激活"
+          }
+        }
+      }
+    },
+    "How %@ works" : {
+      "comment" : "VoiceOver label and tooltip of the info button beside a setting. %@ is the setting's name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف يعمل ⁦%@⁩"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So funktioniert „%@“"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How %@ works"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo funciona «%@»"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ چگونه کار می‌کند"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment fonctionne « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come funziona “%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”の使い方"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” nasıl çalışır"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”如何使用"
           }
         }
       }
@@ -2926,6 +4876,71 @@
         }
       }
     },
+    "If the app does not allow that size, Origami shows the size it accepted." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا لم يسمح التطبيق بذلك الحجم، يعرض Origami الحجم الذي قبله."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaubt die App diese Größe nicht, zeigt Origami die Größe, die sie angenommen hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the app does not allow that size, Origami shows the size it accepted."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si la app no permite ese tamaño, Origami muestra el que ha aceptado."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر برنامه آن اندازه را نپذیرد، Origami اندازه‌ای را که پذیرفته شده نشان می‌دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si l’app n’autorise pas cette taille, Origami affiche celle qu’elle a acceptée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se l’app non consente quella dimensione, Origami mostra quella accettata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリがそのサイズを許可しない場合、Origamiは実際に適用されたサイズを表示します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama o boyuta izin vermezse Origami kabul edilen boyutu gösterir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果 App 不允许该大小，Origami 会显示它实际接受的大小。"
+          }
+        }
+      }
+    },
     "Ignore" : {
       "comment" : "Default button of the open panel for choosing apps to ignore.",
       "localizations" : {
@@ -2987,71 +5002,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "忽略"
-          }
-        }
-      }
-    },
-    "Ignore “%@”" : {
-      "comment" : "Menu item. %@ is the name of the frontmost app.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تجاهل «⁨%@⁩»"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ ignorieren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignore “%@”"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignorar “%@”"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نادیده گرفتن «⁨%@⁩»"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignorer « %@ »"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignora “%@”"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@”を無視"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” Uygulamasını Yok Say"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "忽略“%@”"
           }
         }
       }
@@ -3182,6 +5132,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在系统设置中打开“隐私与安全性”，然后打开“系统与 App 保护覆盖”。"
+          }
+        }
+      }
+    },
+    "Keep proportions" : {
+      "comment" : "Tooltip and VoiceOver label of the lock button between width and height.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحفاظ على التناسب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proportionen beibehalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep proportions"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener proporciones"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ تناسب"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserver les proportions"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni proporzioni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縦横比を固定"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oranları koru"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持比例"
           }
         }
       }
@@ -3511,6 +5526,71 @@
         }
       }
     },
+    "Lift your finger to drop the window there." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارفع إصبعك لوضع النافذة هناك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hebe den Finger, um das Fenster dort abzulegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lift your finger to drop the window there."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levanta el dedo para soltar ahí la ventana."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انگشت را بردارید تا پنجره همان‌جا قرار بگیرد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levez le doigt pour y déposer la fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solleva il dito per lasciare lì la finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指を離すと、ウインドウがそこに収まります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencereyi oraya bırakmak için parmağınızı kaldırın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抬起手指，窗口就停在那里。"
+          }
+        }
+      }
+    },
     "ModMove, the basis for moving and resizing windows with modifier keys. MIT licence." : {
       "comment" : "Credit for Keith Smiley.",
       "localizations" : {
@@ -3637,6 +5717,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "移动"
+          }
+        }
+      }
+    },
+    "Move a window to a screen edge to fill that half, or to a corner for a quarter." : {
+      "comment" : "Explanation under the setting Snap to screen edges.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حرّك نافذة إلى حافة الشاشة لتملأ ذلك النصف، أو إلى زاوية لتملأ الربع."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewege ein Fenster an einen Bildschirmrand, um diese Hälfte zu füllen, oder in eine Ecke für ein Viertel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move a window to a screen edge to fill that half, or to a corner for a quarter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lleva una ventana a un borde de la pantalla para ocupar esa mitad, o a una esquina para un cuarto."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پنجره را به لبهٔ صفحه ببرید تا آن نیمه را پر کند، یا به گوشه برای یک‌چهارم."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacez une fenêtre vers un bord de l’écran pour remplir cette moitié, ou vers un coin pour un quart."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta una finestra su un bordo dello schermo per riempire quella metà, o in un angolo per un quarto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウを画面の端に移動するとその半分に、隅に移動すると4分の1に広がります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir pencereyi ekran kenarına taşıyınca o yarıyı, köşeye taşıyınca çeyreği doldurur."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将窗口移到屏幕边缘可填满该半屏，移到角落则占四分之一。"
           }
         }
       }
@@ -3836,6 +5981,136 @@
         }
       }
     },
+    "Name" : {
+      "comment" : "Placeholder of the optional name of a size preset.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نام"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称"
+          }
+        }
+      }
+    },
+    "No sizes yet." : {
+      "comment" : "Shown in the empty list of size presets.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد أحجام بعد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Größen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sizes yet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay tamaños."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هنوز اندازه‌ای نیست."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune taille pour l’instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessuna dimensione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイズはまだありません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz boyut yok."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有大小。"
+          }
+        }
+      }
+    },
     "No trackpad is connected. You can drag the sheet with the mouse, but Origami needs a trackpad to work." : {
       "comment" : "Onboarding notice on a Mac without a trackpad.",
       "localizations" : {
@@ -4031,6 +6306,71 @@
         }
       }
     },
+    "Nothing snaps unless the pointer reaches the edge, so windows can still sit near it." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يحدث أي التصاق ما لم يبلغ المؤشر الحافة، فيمكن أن تبقى النوافذ قريبة منها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts rastet ein, solange der Zeiger den Rand nicht erreicht; Fenster können also weiterhin nahe am Rand liegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing snaps unless the pointer reaches the edge, so windows can still sit near it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada se ajusta si el puntero no llega al borde, así que las ventanas pueden quedarse cerca de él."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تا نشانگر به لبه نرسد چیزی نمی‌چسبد، پس پنجره‌ها می‌توانند نزدیک لبه بمانند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien ne s’aimante tant que le pointeur n’atteint pas le bord : une fenêtre peut donc rester tout près."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niente si aggancia finché il puntatore non raggiunge il bordo, quindi le finestre possono restargli vicine."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ポインタが端に届かない限りスナップしないので、ウインドウを端の近くに置くこともできます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmleç kenara ulaşmadıkça hiçbir şey yapışmaz; pencereler kenarın yakınında durabilir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有指针到达边缘才会吸附，因此窗口仍可停在边缘附近。"
+          }
+        }
+      }
+    },
     "Off" : {
       "comment" : "State label: gesture indicator style, and Accessibility access switched off.",
       "localizations" : {
@@ -4092,6 +6432,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭"
+          }
+        }
+      }
+    },
+    "Off is handy for arranging a background window without leaving the app you are in." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإيقاف مفيد لترتيب نافذة في الخلفية دون مغادرة التطبيق الذي تعمل فيه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Aus“ ist praktisch, um ein Fenster im Hintergrund anzuordnen, ohne die aktuelle App zu verlassen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off is handy for arranging a background window without leaving the app you are in."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado resulta práctico para colocar una ventana de fondo sin salir de la app en la que estás."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالت خاموش برای مرتب کردن پنجرهٔ پس‌زمینه بدون ترک برنامهٔ فعلی به کار می‌آید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé est pratique pour ranger une fenêtre en arrière-plan sans quitter l’app en cours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non attivo è comodo per sistemare una finestra sullo sfondo senza lasciare l’app in uso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフにすると、使用中のアプリを離れずに背面のウインドウを整理できます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapalı, bulunduğunuz uygulamadan çıkmadan arkadaki bir pencereyi düzenlemek için kullanışlıdır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭后，无需离开当前 App 即可整理后面的窗口。"
           }
         }
       }
@@ -4161,6 +6566,136 @@
         }
       }
     },
+    "On a display with a notch, Automatic shows it in the notch. Floating only keeps it as a label." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على شاشة ذات نتوء، يعرضه «تلقائي» داخل النتوء. و«عائم فقط» يبقيه تسمية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf einem Display mit Notch zeigt „Automatisch“ es in der Notch. „Nur schwebend“ behält es als Etikett."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On a display with a notch, Automatic shows it in the notch. Floating only keeps it as a label."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En una pantalla con muesca, Automático lo muestra en la muesca. Solo flotante lo mantiene como etiqueta."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در نمایشگر دارای بریدگی، «خودکار» آن را در بریدگی نشان می‌دهد. «فقط شناور» آن را به‌صورت برچسب نگه می‌دارد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur un écran à encoche, Automatique l’affiche dans l’encoche. Flottant uniquement le garde en étiquette."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su uno schermo con notch, Automatico lo mostra nel notch. Solo mobile lo mantiene come etichetta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノッチのあるディスプレイでは、“自動”でノッチ内に表示されます。“フローティングのみ”ではラベルのままです。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çentikli ekranda Otomatik onu çentikte gösterir. Yalnızca yüzen seçeneği etiket olarak bırakır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在带刘海的显示器上，“自动”会将其显示在刘海中；“仅浮动”则保持为标签。"
+          }
+        }
+      }
+    },
+    "On: the window comes to the front as the gesture starts. Off: it moves or resizes where it is." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل: تنتقل النافذة إلى المقدمة عند بدء الإيماءة. إيقاف: تتحرك أو يتغيّر حجمها في مكانها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein: Das Fenster kommt nach vorn, sobald die Geste beginnt. Aus: Es wird dort bewegt oder skaliert, wo es ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On: the window comes to the front as the gesture starts. Off: it moves or resizes where it is."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activado: la ventana pasa al frente al empezar el gesto. Desactivado: se mueve o cambia de tamaño donde está."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روشن: با شروع حرکت، پنجره جلو می‌آید. خاموش: همان‌جا که هست جابه‌جا یا تغییر اندازه می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activé : la fenêtre passe au premier plan dès le début du geste. Désactivé : elle bouge ou change de taille là où elle est."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivo: la finestra viene in primo piano quando inizia il gesto. Non attivo: si sposta o si ridimensiona dov’è."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オン: ジェスチャを始めるとウインドウが手前に出ます。オフ: その場で移動またはサイズ変更されます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık: hareket başlarken pencere öne gelir. Kapalı: pencere olduğu yerde taşınır veya boyutlanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开：手势开始时窗口移到最前。关：窗口在原处移动或调整大小。"
+          }
+        }
+      }
+    },
     "One finger moves the sheet. Two fingers, pinched or spread, resize it. It works the same way on any window." : {
       "comment" : "Onboarding body, practice step. The sheet is the paper sheet drawn in the window.",
       "localizations" : {
@@ -4222,6 +6757,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "单指可移动纸片。双指捏合或张开可调整其大小。在任何窗口上用法都一样。"
+          }
+        }
+      }
+    },
+    "One finger — move" : {
+      "comment" : "Caption in the picture on the last onboarding step.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصبع واحد — تحريك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Finger – bewegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One finger — move"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dedo: mover"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک انگشت — جابه‌جایی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un doigt : déplacer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dito: sposta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1本指 — 移動"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek parmak — taşı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单指 — 移动"
+          }
+        }
+      }
+    },
+    "Only trackpads with Force Touch can tap. A mouse never does." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لوحات التعقب المزوّدة بـ Force Touch وحدها تصدر النقرة. أما الماوس فلا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Trackpads mit Force Touch können tippen. Eine Maus tut es nie."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only trackpads with Force Touch can tap. A mouse never does."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo los trackpads con Force Touch pueden dar el toque. Un ratón, nunca."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فقط ترک‌پدهای دارای Force Touch ضربه می‌زنند. ماوس هرگز."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les trackpads Force Touch peuvent émettre l’impulsion. Une souris, jamais."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo i trackpad con Force Touch possono dare il tocco. Un mouse mai."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振動するのは感圧タッチトラックパッドだけです。マウスは振動しません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca Force Touch’lı izleme dörtgenleri tıklayabilir. Fare hiçbir zaman tıklamaz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有力度触控板才会振动，鼠标不会。"
           }
         }
       }
@@ -4421,6 +7086,71 @@
         }
       }
     },
+    "Open System Preferences to allow Origami" : {
+      "comment" : "The same on macOS 12, where the app is called System Preferences.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح تفضيلات النظام للسماح لـ Origami"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen, um Origami zu erlauben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Preferences to allow Origami"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Preferencias del Sistema para permitir Origami"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باز کردن System Preferences برای اجازه دادن به Origami"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Préférences Système pour autoriser Origami"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Preferenze di Sistema per consentire Origami"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム環境設定を開いてOrigamiを許可"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’ye izin vermek için Sistem Tercihleri’ni aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统偏好设置以允许 Origami"
+          }
+        }
+      }
+    },
     "Open System Preferences…" : {
       "comment" : "macOS 12 only. Button in Settings.",
       "localizations" : {
@@ -4547,6 +7277,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开系统设置"
+          }
+        }
+      }
+    },
+    "Open System Settings to allow Origami" : {
+      "comment" : "VoiceOver label and tooltip of the pictured Accessibility row in onboarding, which is a button.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح إعدادات النظام للسماح لـ Origami"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen, um Origami zu erlauben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Settings to allow Origami"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes del Sistema para permitir Origami"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باز کردن System Settings برای اجازه دادن به Origami"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Réglages Système pour autoriser Origami"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Impostazioni di Sistema per consentire Origami"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開いてOrigamiを許可"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’ye izin vermek için Sistem Ayarları’nı aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统设置以允许 Origami"
           }
         }
       }
@@ -4742,6 +7537,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Option"
+          }
+        }
+      }
+    },
+    "Or choose a size from Resize Window To in the Origami menu." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أو اختر حجمًا من «تغيير حجم النافذة إلى» في قائمة Origami."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder wähle im Origami-Menü unter „Fenstergröße ändern auf“ eine Größe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or choose a size from Resize Window To in the Origami menu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O elige un tamaño en «Redimensionar ventana a» del menú de Origami."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یا از «تغییر اندازهٔ پنجره به» در منوی Origami اندازه‌ای انتخاب کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou choisissez une taille dans « Redimensionner la fenêtre à » du menu Origami."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure scegli una dimensione da “Ridimensiona finestra a” nel menu di Origami."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "または、Origamiメニューの“ウインドウのサイズを変更”からサイズを選びます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya da Origami menüsündeki “Pencereyi Şu Boyuta Getir” altından bir boyut seçin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "或者在 Origami 菜单的“将窗口大小调整为”中选取一个大小。"
           }
         }
       }
@@ -5136,6 +7996,71 @@
         }
       }
     },
+    "Origami is leaving this app's windows alone. Change it any time in Settings › Gestures › Ignored apps." : {
+      "comment" : "Tooltip of the menu item Turn Back On in app. Settings, Gestures and Ignored apps are Origami's own names.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يترك Origami حاليًا نوافذ هذا التطبيق وشأنها. يمكنك تغيير ذلك متى شئت من الإعدادات › الإيماءات › التطبيقات المتجاهَلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami lässt die Fenster dieser App derzeit in Ruhe. Jederzeit änderbar unter Einstellungen › Gesten › Ignorierte Apps."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami is leaving this app's windows alone. Change it any time in Settings › Gestures › Ignored apps."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami está dejando en paz las ventanas de esta app. Cámbialo cuando quieras en Ajustes › Gestos › Apps ignoradas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami اکنون به پنجره‌های این برنامه کاری ندارد. هر وقت خواستید در تنظیمات › حرکت‌ها › برنامه‌های نادیده‌گرفته تغییرش دهید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ne touche pas aux fenêtres de cette app. Modifiable à tout moment dans Réglages › Gestes › Apps ignorées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami sta lasciando stare le finestre di questa app. Puoi cambiarlo quando vuoi in Impostazioni › Gesti › App ignorate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiはこのアプリのウインドウに触れていません。“設定”›“ジェスチャ”›“無視するアプリ”でいつでも変更できます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami şu anda bu uygulamanın pencerelerine dokunmuyor. Ayarlar › Hareketler › Yok sayılan uygulamalar’dan istediğiniz zaman değiştirebilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 目前不处理此 App 的窗口。可随时在“设置”›“手势”›“忽略的 App”中更改。"
+          }
+        }
+      }
+    },
     "Origami is on — hold %@" : {
       "comment" : "Disabled menu item showing the state. %@ is the key glyphs.",
       "localizations" : {
@@ -5327,71 +8252,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origami 已暂停。"
-          }
-        }
-      }
-    },
-    "Origami is switched off in Accessibility settings" : {
-      "comment" : "VoiceOver label of the switch illustration in onboarding.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami غير مفعّل في إعدادات تسهيلات الاستخدام"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami ist in den Bedienungshilfen-Einstellungen deaktiviert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami is switched off in Accessibility settings"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami está desactivado en los ajustes de Accesibilidad"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami در تنظیمات Accessibility خاموش است"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami est désactivé dans les réglages Accessibilité"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami non è attivo nelle impostazioni di Accessibilità"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アクセシビリティ設定でOrigamiがオフになっています"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami, Erişilebilirlik ayarlarında kapalı"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami 已在辅助功能设置中关闭"
           }
         }
       }
@@ -5591,6 +8451,71 @@
         }
       }
     },
+    "Origami then does nothing while the pointer is over that app's windows." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعدها لا يفعل Origami شيئًا ما دام المؤشر فوق نوافذ ذلك التطبيق."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami tut dann nichts, solange der Zeiger über den Fenstern dieser App ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami then does nothing while the pointer is over that app's windows."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami no hará nada mientras el puntero esté sobre las ventanas de esa app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "از آن پس، تا وقتی نشانگر روی پنجره‌های آن برنامه است Origami کاری نمی‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ne fait alors rien tant que le pointeur est sur les fenêtres de cette app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami non farà nulla mentre il puntatore è sulle finestre di quell’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ポインタがそのアプリのウインドウ上にある間、Origamiは何もしません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmleç o uygulamanın pencereleri üzerindeyken Origami hiçbir şey yapmaz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指针位于该 App 的窗口上时，Origami 不会有任何动作。"
+          }
+        }
+      }
+    },
     "Origami will ask for access again the first time you hold %@. Until then it stays out of the way." : {
       "comment" : "Onboarding body, last step, when access was skipped. %@ is the key glyphs.",
       "localizations" : {
@@ -5652,6 +8577,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "首次按住 %@ 时，Origami 会再次请求权限。在此之前它不会打扰你。"
+          }
+        }
+      }
+    },
+    "Origami will leave this app's windows alone. Change it any time in Settings › Gestures › Ignored apps." : {
+      "comment" : "Tooltip of the menu item Turn Off in app. Settings, Gestures and Ignored apps are Origami's own names.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيترك Origami نوافذ هذا التطبيق وشأنها. يمكنك تغيير ذلك متى شئت من الإعدادات › الإيماءات › التطبيقات المتجاهَلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami lässt die Fenster dieser App in Ruhe. Jederzeit änderbar unter Einstellungen › Gesten › Ignorierte Apps."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami will leave this app's windows alone. Change it any time in Settings › Gestures › Ignored apps."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami dejará en paz las ventanas de esta app. Cámbialo cuando quieras en Ajustes › Gestos › Apps ignoradas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami به پنجره‌های این برنامه کاری نخواهد داشت. هر وقت خواستید در تنظیمات › حرکت‌ها › برنامه‌های نادیده‌گرفته تغییرش دهید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ne touchera plus aux fenêtres de cette app. Modifiable à tout moment dans Réglages › Gestes › Apps ignorées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami lascerà stare le finestre di questa app. Puoi cambiarlo quando vuoi in Impostazioni › Gesti › App ignorate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiはこのアプリのウインドウに触れなくなります。“設定”›“ジェスチャ”›“無視するアプリ”でいつでも変更できます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami bu uygulamanın pencerelerine dokunmaz. Ayarlar › Hareketler › Yok sayılan uygulamalar’dan istediğiniz zaman değiştirebilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 将不再处理此 App 的窗口。可随时在“设置”›“手势”›“忽略的 App”中更改。"
           }
         }
       }
@@ -6046,6 +9036,201 @@
         }
       }
     },
+    "Pinch or spread mostly sideways: only the width changes." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قرّب أو باعد إصبعيك أفقيًا في الغالب: يتغيّر العرض فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehe die Finger vor allem seitwärts zusammen oder auseinander: Nur die Breite ändert sich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinch or spread mostly sideways: only the width changes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pellizca o separa los dedos sobre todo en horizontal: solo cambia la anchura."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دو انگشت را بیشتر به‌صورت افقی باز یا بسته کنید: فقط پهنا تغییر می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pincez ou écartez surtout à l’horizontale : seule la largeur change."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pizzica o allarga soprattutto in orizzontale: cambia solo la larghezza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主に横方向にピンチまたは広げると、幅だけが変わります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çoğunlukla yana doğru kıstırın veya açın: yalnızca genişlik değişir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主要沿横向捏合或张开：只改变宽度。"
+          }
+        }
+      }
+    },
+    "Pinch or spread mostly up and down: only the height changes." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قرّب أو باعد إصبعيك عموديًا في الغالب: يتغيّر الارتفاع فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehe die Finger vor allem auf und ab zusammen oder auseinander: Nur die Höhe ändert sich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinch or spread mostly up and down: only the height changes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pellizca o separa los dedos sobre todo en vertical: solo cambia la altura."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دو انگشت را بیشتر به‌صورت عمودی باز یا بسته کنید: فقط بلندا تغییر می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pincez ou écartez surtout à la verticale : seule la hauteur change."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pizzica o allarga soprattutto in verticale: cambia solo l’altezza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主に縦方向にピンチまたは広げると、高さだけが変わります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çoğunlukla yukarı aşağı kıstırın veya açın: yalnızca yükseklik değişir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主要沿纵向捏合或张开：只改变高度。"
+          }
+        }
+      }
+    },
+    "Pinch sideways to change only the width, or up and down for only the height." : {
+      "comment" : "Explanation under the setting Resize one direction at a time.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قرّب إصبعيك أفقيًا لتغيير العرض فقط، أو عموديًا لتغيير الارتفاع فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spreize seitwärts, um nur die Breite zu ändern, oder auf und ab für nur die Höhe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinch sideways to change only the width, or up and down for only the height."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pellizca en horizontal para cambiar solo la anchura, o en vertical para solo la altura."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای تغییر فقط پهنا، افقی و برای فقط بلندا، عمودی دو انگشت را باز و بسته کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pincez à l’horizontale pour ne changer que la largeur, ou à la verticale pour la hauteur seule."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pizzica in orizzontale per cambiare solo la larghezza, o in verticale per la sola altezza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横方向にピンチすると幅だけ、縦方向にピンチすると高さだけが変わります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca genişliği değiştirmek için yana doğru, yalnızca yüksekliği için yukarı aşağı kıstırın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横向捏合只改变宽度，纵向捏合只改变高度。"
+          }
+        }
+      }
+    },
     "Pinch to resize any window." : {
       "comment" : "Tagline in the About tab.",
       "localizations" : {
@@ -6176,6 +9361,136 @@
         }
       }
     },
+    "Press the left mouse button on any window and drag: the window moves." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط زر الماوس الأيسر على أي نافذة واسحب: تتحرك النافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke die linke Maustaste auf einem beliebigen Fenster und ziehe: Das Fenster bewegt sich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the left mouse button on any window and drag: the window moves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa el botón izquierdo del ratón sobre cualquier ventana y arrastra: la ventana se mueve."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی هر پنجره‌ای دکمهٔ چپ ماوس را فشار دهید و بکشید: پنجره جابه‌جا می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur le bouton gauche de la souris sur une fenêtre et faites glisser : la fenêtre se déplace."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi il pulsante sinistro del mouse su una finestra qualsiasi e trascina: la finestra si sposta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任意のウインドウの上でマウスの左ボタンを押してドラッグすると、ウインドウが移動します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herhangi bir pencerede farenin sol düğmesine basıp sürükleyin: pencere taşınır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在任意窗口上按下鼠标左键并拖移：窗口随之移动。"
+          }
+        }
+      }
+    },
+    "Press the right button and drag: the corner nearest the pointer follows." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط الزر الأيمن واسحب: تتبع الزاوية الأقرب إلى المؤشر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke die rechte Taste und ziehe: Die dem Zeiger nächste Ecke folgt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the right button and drag: the corner nearest the pointer follows."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa el botón derecho y arrastra: la esquina más cercana al puntero lo sigue."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دکمهٔ راست را فشار دهید و بکشید: نزدیک‌ترین گوشه به نشانگر دنبالش می‌آید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur le bouton droit et faites glisser : le coin le plus proche du pointeur suit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi il pulsante destro e trascina: l’angolo più vicino al puntatore lo segue."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右ボタンを押してドラッグすると、ポインタに最も近い角が追従します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağ düğmeye basıp sürükleyin: imlece en yakın köşe onu izler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按下右键并拖移：离指针最近的角随之移动。"
+          }
+        }
+      }
+    },
     "Quit Origami" : {
       "comment" : "Menu item.",
       "localizations" : {
@@ -6237,6 +9552,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "退出 Origami"
+          }
+        }
+      }
+    },
+    "Quits Origami and opens it again, for when macOS applies the change only to a newly opened app." : {
+      "comment" : "Tooltip of the button Restart Origami.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينهي Origami ويفتحه من جديد، في حال كان macOS لا يطبّق التغيير إلا على تطبيق مفتوح حديثًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet Origami und öffnet es erneut, falls macOS die Änderung erst für eine neu geöffnete App übernimmt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quits Origami and opens it again, for when macOS applies the change only to a newly opened app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra Origami y lo vuelve a abrir, por si macOS solo aplica el cambio a una app recién abierta."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "از Origami خارج می‌شود و دوباره بازش می‌کند؛ برای وقتی که macOS تغییر را فقط روی برنامهٔ تازه‌بازشده اعمال می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitte Origami et le rouvre, au cas où macOS n’applique le changement qu’à une app fraîchement ouverte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiude Origami e lo riapre, nel caso macOS applichi la modifica solo a un’app appena aperta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiを終了して開き直します。macOSが、新しく開いたアプリにしか変更を適用しない場合に使います。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’den çıkıp yeniden açar; macOS değişikliği yalnızca yeni açılan bir uygulamaya uyguluyorsa işe yarar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出并重新打开 Origami，适用于 macOS 只对新打开的 App 应用更改的情况。"
           }
         }
       }
@@ -6371,6 +9751,71 @@
         }
       }
     },
+    "Remove this size" : {
+      "comment" : "Tooltip and VoiceOver label of the remove button of a size preset.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة هذا الحجم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Größe entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this size"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar este tamaño"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف این اندازه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cette taille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi questa dimensione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このサイズを削除"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu boyutu sil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除此大小"
+          }
+        }
+      }
+    },
     "Reset" : {
       "comment" : "Button that restores the default speeds.",
       "localizations" : {
@@ -6436,6 +9881,71 @@
         }
       }
     },
+    "Reset and Ask Again" : {
+      "comment" : "Button. Clears Origami's Accessibility entries and asks macOS for access again.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التعيين والسؤال مجددًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurücksetzen und erneut fragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset and Ask Again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer y volver a preguntar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازنشانی و پرسش دوباره"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser et redemander"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reimposta e chiedi di nuovo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットして再度確認"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıfırla ve Yeniden Sor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还原并重新询问"
+          }
+        }
+      }
+    },
     "Resize" : {
       "comment" : "Short label: onboarding checklist item and speed slider title.",
       "localizations" : {
@@ -6497,6 +10007,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "调整大小"
+          }
+        }
+      }
+    },
+    "Resize Window To" : {
+      "comment" : "Menu item with a submenu of sizes.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير حجم النافذة إلى"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenstergröße ändern auf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resize Window To"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redimensionar ventana a"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغییر اندازهٔ پنجره به"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redimensionner la fenêtre à"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ridimensiona finestra a"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウのサイズを変更"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencereyi Şu Boyuta Getir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将窗口大小调整为"
           }
         }
       }
@@ -6692,6 +10267,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已调整大小"
+          }
+        }
+      }
+    },
+    "Restart Origami" : {
+      "comment" : "Button. Quits Origami and opens it again.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة تشغيل Origami"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami neu starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Origami"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiniciar Origami"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راه‌اندازی دوبارهٔ Origami"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redémarrer Origami"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riavvia Origami"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiを再起動"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’yi Yeniden Başlat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新启动 Origami"
           }
         }
       }
@@ -6956,6 +10596,71 @@
         }
       }
     },
+    "Set Exact Size" : {
+      "comment" : "Title of the small panel for typing a window's width and height.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعيين الحجم بدقة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genaue Größe festlegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Exact Size"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir tamaño exacto"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعیین اندازهٔ دقیق"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définir la taille exacte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta dimensione esatta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正確なサイズを設定"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam Boyutu Ayarla"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定精确大小"
+          }
+        }
+      }
+    },
     "Settings…" : {
       "comment" : "Menu item.",
       "localizations" : {
@@ -7216,6 +10921,71 @@
         }
       }
     },
+    "Sizes offered in the Origami menu, and when you click the size shown after resizing." : {
+      "comment" : "Explanation under the list of size presets.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأحجام المعروضة في قائمة Origami وعند النقر على الحجم الظاهر بعد تغيير الحجم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größen, die im Origami-Menü angeboten werden und wenn du nach dem Skalieren auf die angezeigte Größe klickst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sizes offered in the Origami menu, and when you click the size shown after resizing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaños que se ofrecen en el menú de Origami y al hacer clic en el tamaño que aparece tras redimensionar."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اندازه‌هایی که در منوی Origami و هنگام کلیک روی اندازهٔ نمایش‌داده‌شده پس از تغییر اندازه پیشنهاد می‌شوند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tailles proposées dans le menu Origami et quand vous cliquez sur la taille affichée après un redimensionnement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensioni proposte nel menu di Origami e quando fai clic sulla dimensione mostrata dopo il ridimensionamento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiメニューと、サイズ変更後に表示されるサイズをクリックしたときに選べるサイズです。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami menüsünde ve boyutlandırmadan sonra gösterilen boyuta tıkladığınızda sunulan boyutlar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些大小会出现在 Origami 菜单中，以及调整大小后点按所显示的尺寸时。"
+          }
+        }
+      }
+    },
     "Slow" : {
       "comment" : "Low end of a speed slider.",
       "localizations" : {
@@ -7277,6 +11047,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "慢"
+          }
+        }
+      }
+    },
+    "Slow gives finer control. Move and Resize are set separately." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«بطيء» يمنح تحكمًا أدق. يُضبط التحريك وتغيير الحجم كلٌّ على حدة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Langsam“ erlaubt feinere Kontrolle. Bewegen und Größe ändern werden getrennt eingestellt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slow gives finer control. Move and Resize are set separately."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lento da un control más fino. Mover y cambiar tamaño se ajustan por separado."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«کند» کنترل دقیق‌تری می‌دهد. جابه‌جایی و تغییر اندازه جداگانه تنظیم می‌شوند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lent donne un contrôle plus fin. Le déplacement et le redimensionnement se règlent séparément."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lento offre un controllo più fine. Spostamento e ridimensionamento si regolano separatamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“遅い”にすると細かく操作できます。移動とサイズ変更は別々に設定します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yavaş daha ince denetim sağlar. Taşıma ve boyutlandırma ayrı ayrı ayarlanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“慢”可以更精细地控制。移动和调整大小分别设置。"
           }
         }
       }
@@ -7671,6 +11506,266 @@
         }
       }
     },
+    "Swipe left or right with three fingers to fill that half of the screen." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسحب بثلاثة أصابع يسارًا أو يمينًا لملء ذلك النصف من الشاشة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streiche mit drei Fingern nach links oder rechts, um diese Bildschirmhälfte zu füllen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe left or right with three fingers to fill that half of the screen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza tres dedos a la izquierda o a la derecha para ocupar esa mitad de la pantalla."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با سه انگشت به چپ یا راست بکشید تا آن نیمهٔ صفحه پر شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez à gauche ou à droite avec trois doigts pour remplir cette moitié de l’écran."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri con tre dita a sinistra o a destra per riempire quella metà dello schermo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3本指で左右にスワイプすると、画面のその半分に広がります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekranın o yarısını doldurmak için üç parmakla sola veya sağa kaydırın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用三指向左或向右轻扫，可填满屏幕的该半边。"
+          }
+        }
+      }
+    },
+    "Swipe up to fill the screen, or down to put the window back." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسحب للأعلى لملء الشاشة، أو للأسفل لإعادة النافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streiche nach oben, um den Bildschirm zu füllen, oder nach unten, um das Fenster zurückzusetzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe up to fill the screen, or down to put the window back."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza hacia arriba para llenar la pantalla, o hacia abajo para devolver la ventana."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای پر کردن صفحه به بالا و برای برگرداندن پنجره به پایین بکشید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez vers le haut pour remplir l’écran, ou vers le bas pour remettre la fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri verso l’alto per riempire lo schermo, o verso il basso per rimettere la finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上にスワイプすると画面全体に広がり、下にスワイプすると元に戻ります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekranı doldurmak için yukarı, pencereyi geri koymak için aşağı kaydırın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向上轻扫可填满屏幕，向下轻扫可还原窗口。"
+          }
+        }
+      }
+    },
+    "Swipes count only while the keys are held, so the system's three-finger gestures keep working." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تُحتسب حركات السحب إلا أثناء الضغط على المفاتيح، فتبقى إيماءات النظام بثلاثة أصابع تعمل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streichgesten zählen nur bei gehaltenen Tasten; die Drei-Finger-Gesten des Systems funktionieren also weiter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipes count only while the keys are held, so the system's three-finger gestures keep working."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los deslizamientos solo cuentan con las teclas pulsadas, así que los gestos de tres dedos del sistema siguen funcionando."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کشیدن فقط وقتی کلیدها پایین‌اند حساب می‌شود، پس حرکت‌های سه‌انگشتی سیستم همچنان کار می‌کنند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les balayages ne comptent que touches maintenues : les gestes à trois doigts du système continuent de fonctionner."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli scorrimenti valgono solo con i tasti premuti, quindi i gesti a tre dita del sistema continuano a funzionare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スワイプはキーを押している間だけ有効なので、システムの3本指ジェスチャはそのまま使えます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydırmalar yalnızca tuşlar basılıyken sayılır; sistemin üç parmak hareketleri çalışmaya devam eder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有按住按键时轻扫才有效，因此系统的三指手势照常工作。"
+          }
+        }
+      }
+    },
+    "Take the pointer to a screen edge to fill that half, or to a corner for that quarter." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حرّك المؤشر إلى حافة الشاشة لملء ذلك النصف، أو إلى زاوية لملء ذلك الربع."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Führe den Zeiger an einen Bildschirmrand, um diese Hälfte zu füllen, oder in eine Ecke für dieses Viertel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take the pointer to a screen edge to fill that half, or to a corner for that quarter."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lleva el puntero a un borde de la pantalla para ocupar esa mitad, o a una esquina para ese cuarto."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشانگر را به لبهٔ صفحه ببرید تا آن نیمه پر شود، یا به گوشه برای آن یک‌چهارم."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amenez le pointeur sur un bord de l’écran pour remplir cette moitié, ou dans un coin pour ce quart."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta il puntatore su un bordo dello schermo per riempire quella metà, o in un angolo per quel quarto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ポインタを画面の端まで動かすとその半分に、隅まで動かすとその4分の1に広がります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmleci ekran kenarına götürünce o yarıyı, köşeye götürünce o çeyreği doldurur."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将指针移到屏幕边缘可填满该半屏，移到角落则占该四分之一。"
+          }
+        }
+      }
+    },
     "Tells you whether Origami is on, paused, or waiting for Accessibility access." : {
       "comment" : "Description of the Shortcuts action Get Origami Status.",
       "localizations" : {
@@ -7736,67 +11831,327 @@
         }
       }
     },
-    "The Origami icon at the right of the menu bar" : {
-      "comment" : "VoiceOver label of the menu bar illustration. In right-to-left languages the menu bar is mirrored, so do not name a side.",
+    "The mouse does this only while the keys are held, so ordinary clicks are unaffected." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أيقونة Origami في شريط القائمة"
+            "value" : "لا يفعل الماوس ذلك إلا أثناء الضغط على المفاتيح، فلا تتأثر النقرات العادية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Origami-Symbol rechts in der Menüleiste"
+            "value" : "Die Maus tut dies nur bei gehaltenen Tasten; gewöhnliche Klicks bleiben unberührt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The Origami icon at the right of the menu bar"
+            "value" : "The mouse does this only while the keys are held, so ordinary clicks are unaffected."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El icono de Origami a la derecha de la barra de menús"
+            "value" : "El ratón solo hace esto con las teclas pulsadas, así que los clics normales no cambian."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نماد Origami در نوار منو"
+            "value" : "ماوس فقط وقتی کلیدها پایین‌اند این کار را می‌کند، پس کلیک‌های معمولی تغییری نمی‌کنند."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’icône Origami à droite de la barre des menus"
+            "value" : "La souris ne fait cela que touches maintenues : les clics ordinaires ne changent pas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’icona di Origami a destra nella barra dei menu"
+            "value" : "Il mouse lo fa solo con i tasti premuti, quindi i clic normali restano invariati."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "メニューバーの右側にあるOrigamiアイコン"
+            "value" : "マウスがこの動作をするのはキーを押している間だけなので、通常のクリックには影響しません。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menü çubuğunun sağındaki Origami simgesi"
+            "value" : "Fare bunu yalnızca tuşlar basılıyken yapar; olağan tıklamalar etkilenmez."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "菜单栏右侧的 Origami 图标"
+            "value" : "只有按住按键时鼠标才会这样做，普通点按不受影响。"
+          }
+        }
+      }
+    },
+    "The smallest size is %lld × %lld." : {
+      "comment" : "Shown under the size fields when the size is too small. Width × height in points.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أصغر حجم هو ⁦%lld × %lld⁩."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die kleinste Größe ist %lld × %lld."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The smallest size is %lld × %lld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tamaño mínimo es %lld × %lld."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کوچک‌ترین اندازه ⁦%lld × %lld⁩ است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La taille minimale est %lld × %lld."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dimensione minima è %lld × %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最小サイズは %lld × %lld です。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En küçük boyut %lld × %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最小大小为 %lld × %lld。"
+          }
+        }
+      }
+    },
+    "The trackpad gives a light tap when Origami takes hold of the window, and when the window reaches a snap position." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصدر لوحة التعقب نقرة خفيفة عندما يمسك Origami النافذة، وعندما تبلغ النافذة موضع التصاق."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Trackpad tippt leicht, wenn Origami das Fenster greift und wenn das Fenster eine Einrastposition erreicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trackpad gives a light tap when Origami takes hold of the window, and when the window reaches a snap position."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El trackpad da un toque ligero cuando Origami agarra la ventana y cuando esta llega a una posición de ajuste."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی Origami پنجره را می‌گیرد و وقتی پنجره به جای چسبیدن می‌رسد، ترک‌پد ضربهٔ ملایمی می‌زند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le trackpad émet une légère impulsion quand Origami saisit la fenêtre, et quand elle atteint une position d’aimantation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il trackpad dà un leggero tocco quando Origami afferra la finestra e quando questa raggiunge una posizione di aggancio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiがウインドウをつかんだときと、ウインドウがスナップ位置に達したときに、トラックパッドが軽く振動します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami pencereyi tuttuğunda ve pencere bir yapışma konumuna geldiğinde izleme dörtgeni hafifçe tıklar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 抓住窗口时以及窗口到达吸附位置时，触控板会轻轻振动一下。"
+          }
+        }
+      }
+    },
+    "The window is now %lld × %lld." : {
+      "comment" : "Shown when the app gave the window another size than the one typed. Width × height in points.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حجم النافذة الآن ⁦%lld × %lld⁩."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Fenster ist jetzt %lld × %lld groß."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The window is now %lld × %lld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ventana mide ahora %lld × %lld."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اندازهٔ پنجره اکنون ⁦%lld × %lld⁩ است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fenêtre mesure maintenant %lld × %lld."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ora la finestra misura %lld × %lld."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウは現在 %lld × %lld です。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencere şimdi %lld × %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "窗口现在为 %lld × %lld。"
+          }
+        }
+      }
+    },
+    "There is no window to resize." : {
+      "comment" : "Shown in the size panel when no window can be resized.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد نافذة لتغيير حجمها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt kein Fenster, dessen Größe geändert werden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no window to resize."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay ninguna ventana que redimensionar."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پنجره‌ای برای تغییر اندازه نیست."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune fenêtre à redimensionner."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non c’è nessuna finestra da ridimensionare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイズを変更できるウインドウがありません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyutlandırılacak pencere yok."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有可调整大小的窗口。"
           }
         }
       }
@@ -7927,6 +12282,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "三指轻扫"
+          }
+        }
+      }
+    },
+    "To undo, select the app and click the remove button (−)." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للتراجع، حدّد التطبيق وانقر على زر الإزالة (−)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Rückgängigmachen wähle die App aus und klicke auf die Taste „Entfernen“ (−)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To undo, select the app and click the remove button (−)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para deshacerlo, selecciona la app y haz clic en el botón de eliminar (−)."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای برگرداندن، برنامه را انتخاب کنید و روی دکمهٔ حذف (−) کلیک کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour annuler, sélectionnez l’app et cliquez sur le bouton Supprimer (−)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per annullare, seleziona l’app e fai clic sul pulsante Rimuovi (−)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り消すには、アプリを選択して削除ボタン（−）をクリックします。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geri almak için uygulamayı seçip sil düğmesine (−) tıklayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要撤销，请选择该 App 并点按移除按钮 (−)。"
           }
         }
       }
@@ -8191,6 +12611,136 @@
         }
       }
     },
+    "Turn Back On in “%@”" : {
+      "comment" : "Menu item. Switches Origami back on in an app it was ignoring. %@ is the app's name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التشغيل في «⁦%@⁩»"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In „%@“ wieder einschalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Back On in “%@”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a activar en «%@»"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روشن کردن دوباره در «⁦%@⁩»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réactiver dans « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riattiva in “%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”で再びオンにする"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” İçinde Yeniden Aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“%@”中重新打开"
+          }
+        }
+      }
+    },
+    "Turn Off in “%@”" : {
+      "comment" : "Menu item. Switches Origami off in the app the user was just in. %@ is the app's name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف في «⁦%@⁩»"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In „%@“ ausschalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off in “%@”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar en «%@»"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خاموش کردن در «⁦%@⁩»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver dans « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva in “%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”でオフにする"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” İçinde Kapat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“%@”中关闭"
+          }
+        }
+      }
+    },
     "Turn On in System Preferences…" : {
       "comment" : "macOS 12 only. Menu item.",
       "localizations" : {
@@ -8321,67 +12871,197 @@
         }
       }
     },
-    "Turn on Origami in the list. This window will continue on its own." : {
-      "comment" : "Onboarding hint while waiting for the switch in System Settings.",
+    "Turn it off if you prefer nothing on screen." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شغّل Origami في القائمة. ستتابع هذه النافذة تلقائيًا."
+            "value" : "أوقفه إن كنت تفضّل ألا يظهر شيء على الشاشة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktiviere Origami in der Liste. Dieses Fenster geht von selbst weiter."
+            "value" : "Schalte es aus, wenn du nichts auf dem Bildschirm haben möchtest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on Origami in the list. This window will continue on its own."
+            "value" : "Turn it off if you prefer nothing on screen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa Origami en la lista. Esta ventana continuará sola."
+            "value" : "Desactívalo si prefieres no ver nada en pantalla."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Origami را در فهرست روشن کنید. این پنجره خودش ادامه می‌دهد."
+            "value" : "اگر ترجیح می‌دهید چیزی روی صفحه نباشد، خاموشش کنید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez Origami dans la liste. Cette fenêtre continuera d’elle-même."
+            "value" : "Désactivez-le si vous préférez ne rien voir à l’écran."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attiva Origami nell’elenco. Questa finestra proseguirà da sola."
+            "value" : "Disattivalo se preferisci non avere nulla sullo schermo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストでOrigamiをオンにしてください。このウインドウは自動的に先へ進みます。"
+            "value" : "画面に何も表示したくない場合はオフにします。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listede Origami’yi açın. Bu pencere kendiliğinden devam eder."
+            "value" : "Ekranda bir şey görmek istemiyorsanız kapatın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在列表中打开 Origami。此窗口会自动继续。"
+            "value" : "如果不想在屏幕上显示任何内容，可将其关闭。"
+          }
+        }
+      }
+    },
+    "Two fingers — resize" : {
+      "comment" : "Caption in the picture on the last onboarding step.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصبعان — تغيير الحجم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Finger – Größe ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two fingers — resize"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos dedos: cambiar tamaño"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دو انگشت — تغییر اندازه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deux doigts : redimensionner"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due dita: ridimensiona"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2本指 — サイズ変更"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki parmak — boyutlandır"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "双指 — 调整大小"
+          }
+        }
+      }
+    },
+    "Type a width and a height in points, or click one of these sizes, and press Return." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب العرض والارتفاع بالنقاط، أو انقر على أحد هذه الأحجام، ثم اضغط Return."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib Breite und Höhe in Punkt ein oder klicke auf eine dieser Größen und drücke den Zeilenschalter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type a width and a height in points, or click one of these sizes, and press Return."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe una anchura y una altura en puntos, o haz clic en uno de estos tamaños, y pulsa Retorno."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پهنا و بلندا را بر حسب نقطه وارد کنید یا روی یکی از این اندازه‌ها کلیک کنید و Return را بزنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez une largeur et une hauteur en points, ou cliquez sur l’une de ces tailles, puis appuyez sur Retour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digita larghezza e altezza in punti, o fai clic su una di queste dimensioni, e premi Invio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "幅と高さをポイント単位で入力するか、これらのサイズのいずれかをクリックして、Returnキーを押します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genişliği ve yüksekliği nokta olarak yazın veya bu boyutlardan birine tıklayın, sonra Return’e basın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以点为单位输入宽度和高度，或点按这些大小之一，然后按下 Return 键。"
           }
         }
       }
@@ -8707,6 +13387,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "配合鼠标使用"
+          }
+        }
+      }
+    },
+    "Useful for apps that use the same keys themselves." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفيد للتطبيقات التي تستخدم المفاتيح نفسها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nützlich für Apps, die dieselben Tasten selbst verwenden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Useful for apps that use the same keys themselves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Útil para apps que usan esas mismas teclas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای برنامه‌هایی که خودشان همین کلیدها را به کار می‌برند مفید است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utile pour les apps qui utilisent elles-mêmes ces touches."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utile per le app che usano già gli stessi tasti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じキーをアプリ自身が使う場合に便利です。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aynı tuşları kendisi kullanan uygulamalar için yararlıdır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于本身也使用这些按键的 App。"
+          }
+        }
+      }
+    },
+    "User Guide" : {
+      "comment" : "Link to the written guide on the web.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دليل المستخدم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerhandbuch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "User Guide"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manual de uso"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راهنمای کاربر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guide d’utilisation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuale utente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユーザガイド"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanma Kılavuzu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用手册"
           }
         }
       }
@@ -9231,132 +14041,132 @@
         }
       }
     },
-    "While holding %@, drag with the left button to move a window and with the right button to resize it." : {
-      "comment" : "Caption under Use with a mouse. %@ is the key glyphs.",
+    "Width" : {
+      "comment" : "Label of the width field, in points.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مع الضغط على ⁦%@⁩، اسحب بالزر الأيسر لتحريك نافذة وبالزر الأيمن لتغيير حجمها."
+            "value" : "العرض"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit gehaltenem %@: mit der linken Maustaste ziehen, um ein Fenster zu bewegen, mit der rechten, um seine Größe zu ändern."
+            "value" : "Breite"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "While holding %@, drag with the left button to move a window and with the right button to resize it."
+            "value" : "Width"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con %@ pulsado, arrastra con el botón izquierdo para mover una ventana y con el derecho para cambiar su tamaño."
+            "value" : "Anchura"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "با نگه داشتن ⁦%@⁩، برای جابه‌جایی پنجره با دکمهٔ چپ و برای تغییر اندازهٔ آن با دکمهٔ راست بکشید."
+            "value" : "پهنا"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En maintenant %@, faites glisser avec le bouton gauche pour déplacer une fenêtre et avec le bouton droit pour la redimensionner."
+            "value" : "Largeur"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tenendo premuto %@, trascina con il pulsante sinistro per spostare una finestra e con il destro per ridimensionarla."
+            "value" : "Larghezza"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@を押したまま、左ボタンでドラッグするとウインドウを移動、右ボタンでドラッグするとサイズを変更できます。"
+            "value" : "幅"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ basılıyken, bir pencereyi taşımak için sol düğmeyle, yeniden boyutlandırmak için sağ düğmeyle sürükleyin."
+            "value" : "Genişlik"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按住 %@ 时，用左键拖移可移动窗口，用右键拖移可调整其大小。"
+            "value" : "宽度"
           }
         }
       }
     },
-    "While holding %@, swipe left or right to fill that half of the screen, up to fill it all, and down to put the window back." : {
-      "comment" : "Caption under Three-finger swipes. %@ is the key glyphs.",
+    "Window sizes" : {
+      "comment" : "Section header in Settings: the list of size presets.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مع الضغط على ⁦%@⁩، حرّك لليسار أو لليمين لملء ذلك النصف من الشاشة، ولأعلى لملئها كلها، ولأسفل لإعادة النافذة إلى مكانها."
+            "value" : "أحجام النوافذ"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit gehaltenem %@: nach links oder rechts streichen füllt diese Bildschirmhälfte, nach oben den ganzen Bildschirm, nach unten stellt das Fenster wieder her."
+            "value" : "Fenstergrößen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "While holding %@, swipe left or right to fill that half of the screen, up to fill it all, and down to put the window back."
+            "value" : "Window sizes"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con %@ pulsado, desliza a la izquierda o a la derecha para ocupar esa mitad de la pantalla, hacia arriba para ocuparla entera y hacia abajo para devolver la ventana a su sitio."
+            "value" : "Tamaños de ventana"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "با نگه داشتن ⁦%@⁩، برای پر کردن همان نیمهٔ صفحه به چپ یا راست، برای پر کردن کل صفحه به بالا و برای برگرداندن پنجره به پایین بکشید."
+            "value" : "اندازه‌های پنجره"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En maintenant %@, balayez vers la gauche ou la droite pour remplir cette moitié de l’écran, vers le haut pour le remplir en entier et vers le bas pour remettre la fenêtre en place."
+            "value" : "Tailles de fenêtre"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tenendo premuto %@, scorri a sinistra o a destra per riempire quella metà dello schermo, verso l’alto per riempirlo tutto e verso il basso per rimettere la finestra a posto."
+            "value" : "Dimensioni delle finestre"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@を押したまま、左右にスワイプすると画面のその半分に、上にスワイプすると画面全体に広がり、下にスワイプするとウインドウが元に戻ります。"
+            "value" : "ウインドウサイズ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ basılıyken, ekranın o yarısını doldurmak için sola veya sağa, tamamını doldurmak için yukarı, pencereyi eski yerine koymak için aşağı kaydırın."
+            "value" : "Pencere boyutları"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "按住 %@ 时，向左或向右轻扫可填满屏幕的那一半，向上轻扫填满整个屏幕，向下轻扫将窗口放回原处。"
+            "value" : "窗口大小"
           }
         }
       }
@@ -9487,6 +14297,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任何 App 要移动或调整其他 App 的窗口，macOS 都会要求辅助功能权限。Origami 仅将其用于此目的。"
+          }
+        }
+      }
+    },
+    "macOS only lets you turn this on in System Preferences. Switch Origami on in the list there and this window continues by itself." : {
+      "comment" : "The same on macOS 12, where the app is called System Preferences.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يسمح macOS بتشغيل هذا إلا في تفضيلات النظام. شغّل Origami في القائمة هناك وستتابع هذه النافذة تلقائيًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS erlaubt das Aktivieren nur in den Systemeinstellungen. Aktiviere Origami dort in der Liste, dann geht dieses Fenster von selbst weiter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS only lets you turn this on in System Preferences. Switch Origami on in the list there and this window continues by itself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS solo permite activarlo en Preferencias del Sistema. Activa Origami en la lista y esta ventana continuará sola."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS فقط اجازه می‌دهد این را در System Preferences روشن کنید. Origami را در فهرست آنجا روشن کنید تا این پنجره خودش ادامه دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ne permet d’activer cela que dans Préférences Système. Activez Origami dans la liste, et cette fenêtre continuera d’elle-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS consente di attivarlo solo in Preferenze di Sistema. Attiva Origami nell’elenco e questa finestra proseguirà da sola."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSでは、これをオンにできるのはシステム環境設定だけです。リストでOrigamiをオンにすると、このウインドウは自動的に先へ進みます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bunu yalnızca Sistem Tercihleri’nde açmanıza izin verir. Oradaki listede Origami’yi açın; bu pencere kendiliğinden devam eder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 只允许在系统偏好设置中打开此权限。在列表中打开 Origami 后，此窗口会自动继续。"
+          }
+        }
+      }
+    },
+    "macOS only lets you turn this on in System Settings. Switch Origami on in the list there and this window continues by itself." : {
+      "comment" : "Onboarding, permission step. Says the switch cannot be in Origami. Use the name macOS gives System Settings in this language.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يسمح macOS بتشغيل هذا إلا في إعدادات النظام. شغّل Origami في القائمة هناك وستتابع هذه النافذة تلقائيًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS erlaubt das Aktivieren nur in den Systemeinstellungen. Aktiviere Origami dort in der Liste, dann geht dieses Fenster von selbst weiter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS only lets you turn this on in System Settings. Switch Origami on in the list there and this window continues by itself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS solo permite activarlo en Ajustes del Sistema. Activa Origami en la lista y esta ventana continuará sola."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS فقط اجازه می‌دهد این را در System Settings روشن کنید. Origami را در فهرست آنجا روشن کنید تا این پنجره خودش ادامه دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ne permet d’activer cela que dans Réglages Système. Activez Origami dans la liste, et cette fenêtre continuera d’elle-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS consente di attivarlo solo in Impostazioni di Sistema. Attiva Origami nell’elenco e questa finestra proseguirà da sola."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSでは、これをオンにできるのはシステム設定だけです。リストでOrigamiをオンにすると、このウインドウは自動的に先へ進みます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bunu yalnızca Sistem Ayarları’nda açmanıza izin verir. Oradaki listede Origami’yi açın; bu pencere kendiliğinden devam eder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 只允许在系统设置中打开此权限。在列表中打开 Origami 后，此窗口会自动继续。"
           }
         }
       }

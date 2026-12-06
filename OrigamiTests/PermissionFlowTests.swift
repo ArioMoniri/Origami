@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import ApplicationServices
 import XCTest
 @testable import Origami
 
@@ -42,6 +43,12 @@ final class PermissionManagerRequestTests: XCTestCase {
     private var revealed: [URL] = []
     private var trusted = false
     private var acceptsLinks = true
+    private var runs: [[String]] = []
+    private var tools: [URL] = []
+    private var failingRuns: Set<Int> = []
+    private var relaunches = 0
+    private var bundleIdentifier: String? = "com.example.Origami"
+    private var clock = Date(timeIntervalSinceReferenceDate: 1_000)
 
     override func setUp() {
         super.setUp()
@@ -50,6 +57,12 @@ final class PermissionManagerRequestTests: XCTestCase {
         revealed = []
         trusted = false
         acceptsLinks = true
+        runs = []
+        tools = []
+        failingRuns = []
+        relaunches = 0
+        bundleIdentifier = "com.example.Origami"
+        clock = Date(timeIntervalSinceReferenceDate: 1_000)
     }
 
     private func manager(_ flow: PermissionFlow) -> PermissionManager {
@@ -59,8 +72,123 @@ final class PermissionManagerRequestTests: XCTestCase {
                 self.opened.append(url)
                 return self.acceptsLinks
             },
-            reveal: { [unowned self] url in self.revealed.append(url) })
-        return PermissionManager(trustCheck: { [unowned self] in self.trusted }, flow: flow, actions: actions)
+            reveal: { [unowned self] url in self.revealed.append(url) },
+            run: { [unowned self] tool, arguments in
+                self.tools.append(tool)
+                self.runs.append(arguments)
+                return !self.failingRuns.contains(self.runs.count - 1)
+            },
+            relaunch: { [unowned self] in self.relaunches += 1 },
+            bundleIdentifier: { [unowned self] in self.bundleIdentifier })
+        return PermissionManager(trustCheck: { [unowned self] in self.trusted },
+                                 flow: flow,
+                                 actions: actions,
+                                 now: { [unowned self] in self.clock })
+    }
+
+    // MARK: Help after a long wait
+
+    func testHelpAppearsOnlyAfterTenSecondsOfWaiting() {
+        let manager = manager(.systemPrompt)
+        manager.refresh()
+        XCTAssertFalse(manager.showsStaleEntryHelp, "Nobody asked yet")
+
+        clock += 60
+        manager.refresh()
+        XCTAssertFalse(manager.showsStaleEntryHelp, "Time alone is not waiting")
+
+        manager.request()
+        clock += 9
+        manager.refresh()
+        XCTAssertFalse(manager.showsStaleEntryHelp)
+
+        clock += 1
+        manager.refresh()
+        XCTAssertTrue(manager.showsStaleEntryHelp)
+    }
+
+    func testHelpGoesAwayWhenAccessArrives() {
+        let manager = manager(.systemPrompt)
+        manager.request()
+        clock += 30
+        manager.refresh()
+        XCTAssertTrue(manager.showsStaleEntryHelp)
+
+        trusted = true
+        manager.refresh()
+        XCTAssertFalse(manager.showsStaleEntryHelp)
+
+        // Losing access later starts a new wait, not the old one.
+        trusted = false
+        clock += 30
+        manager.refresh()
+        XCTAssertFalse(manager.showsStaleEntryHelp)
+    }
+
+    // MARK: Reset and ask again
+
+    func testResetClearsBothEntriesWithoutAShellAndAsksAgain() {
+        let manager = manager(.systemPrompt)
+        manager.request()
+        XCTAssertEqual(prompts, 1)
+
+        XCTAssertTrue(manager.resetAndRequest())
+        XCTAssertEqual(tools, [URL(fileURLWithPath: "/usr/bin/tccutil"), URL(fileURLWithPath: "/usr/bin/tccutil")])
+        XCTAssertEqual(runs, [["reset", "Accessibility", "com.example.Origami"],
+                              ["reset", "Accessibility", "com.kentywang.Origami"]])
+        XCTAssertEqual(prompts, 2, "The system is asked again, so this copy is registered and its sheet shown")
+        XCTAssertTrue(opened.isEmpty, "Asked afresh; the list is not merely reopened")
+        XCTAssertFalse(manager.resetFailed)
+    }
+
+    func testResetInTheManualFlowAlsoOpensSettings() {
+        let manager = manager(.manualSteps)
+        manager.resetAndRequest()
+        XCTAssertEqual(prompts, 1)
+        XCTAssertEqual(opened.count, 1)
+    }
+
+    func testAFailedResetIsReportedAndStillAsksAgain() {
+        failingRuns = [0]
+        let manager = manager(.systemPrompt)
+        manager.request()
+        XCTAssertFalse(manager.resetAndRequest())
+        XCTAssertTrue(manager.resetFailed)
+        XCTAssertEqual(prompts, 2)
+
+        // A later reset that works clears the message.
+        failingRuns = []
+        XCTAssertTrue(manager.resetAndRequest())
+        XCTAssertFalse(manager.resetFailed)
+    }
+
+    func testAMissingLegacyEntryIsNotAFailure() {
+        failingRuns = [1]
+        let manager = manager(.systemPrompt)
+        XCTAssertTrue(manager.resetAndRequest())
+        XCTAssertFalse(manager.resetFailed)
+    }
+
+    func testWithoutABundleIdentifierNothingIsReset() {
+        bundleIdentifier = nil
+        let manager = manager(.systemPrompt)
+        XCTAssertFalse(manager.resetAndRequest())
+        XCTAssertTrue(runs.isEmpty, "A reset without an identifier would reset every app")
+        XCTAssertTrue(manager.resetFailed)
+        XCTAssertEqual(prompts, 1)
+    }
+
+    func testResetDoesNothingToTheSystemOnceTrustedExceptTheReset() {
+        let manager = manager(.systemPrompt)
+        trusted = true
+        manager.resetAndRequest()
+        XCTAssertEqual(prompts, 0)
+    }
+
+    func testRelaunchIsHandedToTheSystem() {
+        let manager = manager(.systemPrompt)
+        manager.relaunch()
+        XCTAssertEqual(relaunches, 1)
     }
 
     func testSystemPromptFlowIsUnchanged() {
@@ -126,6 +254,99 @@ final class PermissionManagerRequestTests: XCTestCase {
             trusted = true
             manager.refresh()
             XCTAssertTrue(manager.isTrusted, "\(flow)")
+        }
+    }
+}
+
+final class AccessibilityTrustTests: XCTestCase {
+    func testOnlyAnAnsweredCallProvesTrust() {
+        XCTAssertTrue(AccessibilityTrust.provesTrust(.success))
+        XCTAssertTrue(AccessibilityTrust.provesTrust(.noValue))
+
+        for refusal in [AXError.apiDisabled, .cannotComplete, .notImplemented, .failure,
+                        .illegalArgument, .invalidUIElement, .attributeUnsupported,
+                        .notificationUnsupported, .actionUnsupported] {
+            XCTAssertFalse(AccessibilityTrust.provesTrust(refusal), "\(refusal.rawValue)")
+        }
+    }
+
+    func testTheProbeIsSkippedWhenTheProcessIsAlreadyTrusted() {
+        var probes = 0
+        XCTAssertTrue(AccessibilityTrust.isTrusted(processTrusted: true) {
+            probes += 1
+            return .apiDisabled
+        })
+        XCTAssertEqual(probes, 0)
+    }
+
+    func testAWorkingCallCountsWhenTheProcessCheckSaysNo() {
+        XCTAssertTrue(AccessibilityTrust.isTrusted(processTrusted: false) { .success })
+        XCTAssertTrue(AccessibilityTrust.isTrusted(processTrusted: false) { .noValue })
+        XCTAssertFalse(AccessibilityTrust.isTrusted(processTrusted: false) { .apiDisabled })
+        XCTAssertFalse(AccessibilityTrust.isTrusted(processTrusted: false) { .cannotComplete })
+    }
+}
+
+final class PermissionTroubleshootingTests: XCTestCase {
+    private let start = Date(timeIntervalSinceReferenceDate: 500)
+
+    func testHelpNeedsAWaitOfTenSecondsWithoutAccess() {
+        XCTAssertEqual(PermissionTroubleshooting.helpDelay, 10)
+        XCTAssertFalse(PermissionTroubleshooting.showsHelp(isTrusted: false, waitingSince: nil,
+                                                           now: start.addingTimeInterval(100)))
+        XCTAssertFalse(PermissionTroubleshooting.showsHelp(isTrusted: false, waitingSince: start,
+                                                           now: start.addingTimeInterval(9.9)))
+        XCTAssertTrue(PermissionTroubleshooting.showsHelp(isTrusted: false, waitingSince: start,
+                                                          now: start.addingTimeInterval(10)))
+        XCTAssertFalse(PermissionTroubleshooting.showsHelp(isTrusted: true, waitingSince: start,
+                                                           now: start.addingTimeInterval(100)))
+    }
+
+    func testResetCommandsCoverThisAppAndTheOriginalOne() {
+        XCTAssertEqual(PermissionTroubleshooting.legacyBundleIdentifier, "com.kentywang.Origami")
+        XCTAssertEqual(PermissionTroubleshooting.resetTool.path, "/usr/bin/tccutil")
+        XCTAssertEqual(PermissionTroubleshooting.resetCommands(bundleIdentifier: "io.github.example.Origami"),
+                       [["reset", "Accessibility", "io.github.example.Origami"],
+                        ["reset", "Accessibility", "com.kentywang.Origami"]])
+    }
+
+    func testTheLegacyIdentifierIsNotResetTwice() {
+        XCTAssertEqual(PermissionTroubleshooting.resetCommands(bundleIdentifier: "com.kentywang.Origami"),
+                       [["reset", "Accessibility", "com.kentywang.Origami"]])
+    }
+
+    func testNoCommandWithoutAUsableIdentifier() {
+        // "tccutil reset Accessibility" with no identifier resets every app.
+        for bad in [nil, "", " ", "com.example.Origami; rm -rf", "com.example/Origami", "com example"] as [String?] {
+            XCTAssertEqual(PermissionTroubleshooting.resetCommands(bundleIdentifier: bad), [],
+                           String(describing: bad))
+        }
+    }
+
+    func testEveryCommandNamesTheServiceAndOneIdentifier() {
+        for command in PermissionTroubleshooting.resetCommands(bundleIdentifier: Bundle.main.bundleIdentifier) {
+            XCTAssertEqual(command.count, 3)
+            XCTAssertEqual(Array(command.prefix(2)), ["reset", "Accessibility"])
+        }
+    }
+}
+
+final class ModifierChoiceTests: XCTestCase {
+    func testAPresetIsOfferedOnce() {
+        for preset in ModifierCombo.presets {
+            XCTAssertEqual(ModifierCombo.choices(including: preset), ModifierCombo.presets)
+        }
+    }
+
+    func testACustomComboLeadsTheListSoItCanBeShownSelected() {
+        let custom: ModifierCombo = [.shift, .command]
+        XCTAssertFalse(ModifierCombo.presets.contains(custom))
+        XCTAssertEqual(ModifierCombo.choices(including: custom), [custom] + ModifierCombo.presets)
+    }
+
+    func testEveryChoiceHasAtLeastTwoKeys() {
+        for combo in ModifierCombo.choices(including: .default) {
+            XCTAssertGreaterThanOrEqual(combo.rawValue.nonzeroBitCount, 2)
         }
     }
 }

@@ -9,12 +9,29 @@ final class HUDModel: ObservableObject {
     @Published var symbolName = "arrow.up.and.down.and.arrow.left.and.right"
     @Published var text = ""
     @Published var isVisible = false
+    /// The label is showing a size that can be clicked to type another.
+    @Published var isClickable = false
 }
 
-/// A panel that can never take focus or clicks.
+/// A panel that can never take focus. It takes no clicks either, except
+/// while `onClick` is set and `ignoresMouseEvents` is off (see
+/// `HUDController.lingerClickable`): then a click on its visible part is
+/// handed to `onClick` here, at the window, before any view sees it. The
+/// panel is non-activating, so that click does not bring Origami forward or
+/// take the keyboard away from the app being used.
 final class HUDPanel: NSPanel {
+    var onClick: (() -> Void)?
+
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .leftMouseDown, !ignoresMouseEvents, let onClick {
+            onClick()
+            return
+        }
+        super.sendEvent(event)
+    }
 }
 
 struct HUDCapsuleView: View {
@@ -29,6 +46,11 @@ struct HUDCapsuleView: View {
             Image(systemName: model.symbolName)
                 .symbolRenderingMode(.hierarchical)
             Text(verbatim: model.text)
+            if model.isClickable {
+                // Says "this can be edited" while the label can be clicked.
+                Image(systemName: "pencil")
+                    .foregroundColor(.secondary)
+            }
         }
         .font(.callout.weight(.medium).monospacedDigit())
         .foregroundColor(.primary)
@@ -67,6 +89,17 @@ final class HUDController {
     private var orderOutWork: DispatchWorkItem?
     /// The panels are only built the first time there is something to show.
     private var panelsLoaded = false
+    /// The gesture the indicator last showed, to tell a resize that has just
+    /// ended from everything else.
+    private var lastShownGesture: GestureKind?
+    private var lastShownInNotch = false
+
+    /// How long the size stays, and can be clicked, after a resize ends.
+    static let clickableLinger: TimeInterval = 2.0
+
+    /// Called with the indicator's frame (screen coordinates) when the size
+    /// is clicked, so the panel for typing a size can open under it.
+    var onSizeClicked: ((NSRect) -> Void)?
 
     private lazy var labelPanel: HUDPanel = {
         let panel = HUDController.makePanel(size: HUDController.panelSize)
@@ -137,6 +170,13 @@ final class HUDController {
 
     private func update(gesture: GestureKind?, axFrame: CGRect?, snap: SnapTarget?, style: HUDStyle) {
         guard style != .off, let gesture, let axFrame, !axFrame.isEmpty else {
+            let resizeJustEnded = lastShownGesture == .resize && style != .off
+            lastShownGesture = nil
+            if resizeJustEnded {
+                // The size stays for a moment and can be clicked.
+                lingerClickable(inNotch: lastShownInNotch)
+                return
+            }
             hide(immediately: style == .off)
             if style == .off {
                 notch.closeImmediately()
@@ -146,6 +186,7 @@ final class HUDController {
             }
             return
         }
+        lastShownGesture = gesture
 
         let frame = HUDController.appKitRect(fromAX: axFrame)
         let screens = NSScreen.screens
@@ -178,6 +219,8 @@ final class HUDController {
             shownInNotch = notch.show(symbolName: label.0, text: label.1, on: displays[index])
         }
 
+        lastShownInNotch = shownInNotch
+        notch.setClickable(false, onClick: nil)
         if shownInNotch {
             hideLabel(immediately: true)
         } else {
@@ -198,10 +241,75 @@ final class HUDController {
         }
     }
 
+    // MARK: Clickable size
+
+    /// After a resize the size stays for `clickableLinger` and takes a
+    /// click, which opens the panel for typing a size.
+    ///
+    /// This is the only time an indicator panel accepts the mouse. While a
+    /// gesture is running it ignores it, as before, so it can never get
+    /// between the pointer and the window. Only the label's visible shape
+    /// takes the click: the rest of the panel is transparent, and macOS
+    /// passes clicks on transparent parts of a window to whatever is below.
+    private func lingerClickable(inNotch: Bool) {
+        if panelsLoaded { snapPanel.orderOut(nil) }
+        if inNotch {
+            guard notch.isShowing else { return }
+            notch.setClickable(true) { [weak self] in
+                guard let self else { return }
+                let anchor = self.notch.frame
+                self.notch.setClickable(false, onClick: nil)
+                self.notch.closeImmediately()
+                self.onSizeClicked?(anchor)
+            }
+            notch.close(after: HUDController.clickableLinger)
+            return
+        }
+        guard panelsLoaded, labelPanel.isVisible else { return }
+        model.isClickable = true
+        labelPanel.onClick = { [weak self] in
+            guard let self else { return }
+            let anchor = self.labelAnchor
+            self.hideLabel(immediately: true)
+            self.onSizeClicked?(anchor)
+        }
+        labelPanel.ignoresMouseEvents = false
+        hideLabel(immediately: false, after: HUDController.clickableLinger)
+    }
+
+    /// Roughly the capsule inside the label panel: the panel is wider than
+    /// the label so the text can change without resizing it.
+    private var labelAnchor: NSRect {
+        labelPanel.frame.insetBy(dx: 80, dy: 4)
+    }
+
+    private func endClickable() {
+        if model.isClickable { model.isClickable = false }
+        labelPanel.onClick = nil
+        labelPanel.ignoresMouseEvents = true
+    }
+
+    /// Shows the size a window was just given by number, where the label
+    /// for a resize would be, and leaves it clickable like one.
+    func confirmSize(of axFrame: CGRect) {
+        let style = env.settings.hudStyle
+        guard style != .off, !axFrame.isEmpty else { return }
+        let frame = HUDController.appKitRect(fromAX: axFrame)
+        let screens = NSScreen.screens
+        let displays = screens.map(DisplayGeometry.init(screen:))
+        let screen = HUDController.screen(containing: frame, screens: screens, displays: displays)
+        let text = "\u{2066}\(Int(axFrame.width.rounded())) × \(Int(axFrame.height.rounded()))\u{2069}"
+        notch.setClickable(false, onClick: nil)
+        notch.closeImmediately()
+        showLabel(symbolName: "arrow.up.left.and.arrow.down.right", text: text, for: frame, on: screen)
+        lingerClickable(inNotch: false)
+    }
+
     /// The floating label under the window. Text and position change without
     /// animation so nothing lags behind the window.
     private func showLabel(symbolName: String, text: String, for frame: NSRect, on screen: NSScreen?) {
         panelsLoaded = true
+        endClickable()
         hideWork?.cancel()
         hideWork = nil
         orderOutWork?.cancel()
@@ -293,7 +401,7 @@ final class HUDController {
     }
 
     /// The label lingers for 0.4 s after the gesture ends, then fades.
-    private func hideLabel(immediately: Bool) {
+    private func hideLabel(immediately: Bool, after delay: TimeInterval = 0.4) {
         guard panelsLoaded, labelPanel.isVisible || model.isVisible else { return }
 
         if immediately {
@@ -303,6 +411,7 @@ final class HUDController {
             orderOutWork = nil
             model.isVisible = false
             labelPanel.orderOut(nil)
+            endClickable()
             return
         }
         guard hideWork == nil, orderOutWork == nil else { return }
@@ -310,6 +419,8 @@ final class HUDController {
         let fade = DispatchWorkItem { [weak self] in
             guard let self else { return }
             self.hideWork = nil
+            // Fading: no longer a target for clicks.
+            self.endClickable()
             withAnimation(OrigamiMotion.fade) {
                 self.model.isVisible = false
             }
@@ -322,7 +433,7 @@ final class HUDController {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: out)
         }
         hideWork = fade
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: fade)
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: fade)
     }
 
     // MARK: Coordinates

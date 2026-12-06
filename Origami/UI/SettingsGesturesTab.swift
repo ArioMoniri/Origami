@@ -42,28 +42,52 @@ struct GestureSettingsTab: View {
             Section {
                 Toggle(isOn: $settings.snapToEdges) {
                     SettingLabel("Snap to screen edges",
-                                 caption: "Dropping a window against an edge or corner fills that half or quarter of the screen.")
+                                 caption: "Move a window to a screen edge to fill that half, or to a corner for a quarter.",
+                                 help: help(.snapToEdges),
+                                 modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.singleAxisResize) {
                     SettingLabel("Resize one direction at a time",
-                                 caption: "A pinch that runs mostly left and right changes only the width; mostly up and down, only the height.")
+                                 caption: "Pinch sideways to change only the width, or up and down for only the height.",
+                                 help: help(.singleAxis),
+                                 modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.threeFingerSwipes) {
                     SettingLabel("Three-finger swipes",
-                                 caption: "While holding \(settings.modifiers.symbols), swipe left or right to fill that half of the screen, up to fill it all, and down to put the window back.")
+                                 caption: "Hold \(settings.modifiers.symbols) and swipe: left or right for half the screen, up to fill it, down to put the window back.",
+                                 help: help(.swipes),
+                                 modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.mouseFallback) {
                     SettingLabel("Use with a mouse",
-                                 caption: "While holding \(settings.modifiers.symbols), drag with the left button to move a window and with the right button to resize it.")
+                                 caption: "Hold \(settings.modifiers.symbols), then drag with the left button to move a window or with the right button to resize it.",
+                                 help: help(.mouse),
+                                 modifiers: settings.modifiers)
                 }
             }
 
             Section {
+                SizePresetsEditor(settings: settings)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text("Sizes offered in the Origami menu, and when you click the size shown after resizing.")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    SettingHelpButton(help: help(.exactSize), modifiers: settings.modifiers)
+                }
+            } header: {
+                Text("Window sizes")
+            }
+
+            Section {
                 IgnoredAppsEditor(settings: settings)
-                Text("Origami does nothing while the pointer is over these apps' windows.")
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text("Origami does nothing while the pointer is over these apps' windows.")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    SettingHelpButton(help: help(.ignoredApps), modifiers: settings.modifiers)
+                }
             } header: {
                 Text("Ignored apps")
             }
@@ -74,6 +98,10 @@ struct GestureSettingsTab: View {
         .onDisappear {
             testPad.setPracticing(false)
         }
+    }
+
+    private func help(_ topic: SettingHelp.Topic) -> SettingHelp {
+        SettingHelp.content(for: topic, keys: settings.modifiers.symbols)
     }
 
     // MARK: Keys
@@ -96,10 +124,13 @@ struct GestureSettingsTab: View {
             .accessibilityElement(children: .contain)
             .accessibilityLabel(Text("Keys to hold"))
 
-            Text(keyCaption)
-                .font(.footnote)
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                Text(keyCaption)
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                SettingHelpButton(help: help(.keys), modifiers: settings.modifiers)
+            }
         }
         .padding(.vertical, 2)
     }
@@ -174,6 +205,7 @@ struct GestureSettingsTab: View {
                 Text("Hold \(settings.modifiers.symbols) here to test.")
                     .font(.footnote)
                     .foregroundColor(.secondary)
+                SettingHelpButton(help: help(.speed), modifiers: settings.modifiers)
                 Spacer()
                 if !speedIsDefault {
                     Button(action: { settings.resetGestureTuning() }) {
@@ -211,6 +243,115 @@ struct GestureSettingsTab: View {
         }
         .accessibilityLabel(Text(spoken))
         .accessibilityValue(Text("\(value.wrappedValue, specifier: "%.2f") times"))
+    }
+}
+
+// MARK: - Window sizes
+
+/// The list of size presets: rename in place, remove with the minus button,
+/// add by typing a size such as "1280 × 800".
+struct SizePresetsEditor: View {
+    @ObservedObject var settings: AppSettings
+    @State private var newSize = ""
+    @State private var refused = false
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(settings.sizePresets) { preset in
+                        row(preset)
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+            .frame(height: 110)
+            .overlay {
+                if settings.sizePresets.isEmpty {
+                    Text("No sizes yet.")
+                        .foregroundColor(.secondary)
+                }
+            }
+
+            Divider()
+
+            HStack(spacing: 6) {
+                TextField("Add a size, for example 1280 × 800", text: $newSize)
+                    .textFieldStyle(.roundedBorder)
+                    .controlSize(.small)
+                    .onSubmit { add() }
+                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous)
+                        .strokeBorder(Color.red.opacity(refused ? 0.8 : 0), lineWidth: 1))
+                    .accessibilityLabel(Text("Add a size, for example 1280 × 800"))
+                Button(action: { add() }) {
+                    Image(systemName: "plus")
+                        .frame(width: 22, height: 18)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .disabled(settings.sizePresets.count >= SizePreset.limit)
+                .accessibilityLabel(Text("Add this size"))
+                .help(Text("Add this size"))
+            }
+            .padding(4)
+        }
+        .background(Color(nsColor: .controlBackgroundColor))
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(origamiSeparator(contrast), lineWidth: 1))
+    }
+
+    private func row(_ preset: SizePreset) -> some View {
+        HStack(spacing: 8) {
+            TextField("Name", text: name(of: preset))
+                .textFieldStyle(.plain)
+                .accessibilityLabel(Text("Name"))
+            Text(verbatim: ExactSize.label(width: preset.width, height: preset.height))
+                .font(.callout.monospacedDigit())
+                .foregroundColor(.secondary)
+                // Width × height reads left to right in every language.
+                .environment(\.layoutDirection, .leftToRight)
+            Button(action: { remove(preset) }) {
+                Image(systemName: "minus.circle")
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text("Remove this size"))
+            .help(Text("Remove this size"))
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+    }
+
+    private func name(of preset: SizePreset) -> Binding<String> {
+        Binding(
+            get: { settings.sizePresets.first { $0.id == preset.id }?.name ?? "" },
+            set: { newName in
+                guard let index = settings.sizePresets.firstIndex(where: { $0.id == preset.id }),
+                      settings.sizePresets[index].name != newName else { return }
+                settings.sizePresets[index].name = newName
+            }
+        )
+    }
+
+    private func remove(_ preset: SizePreset) {
+        settings.sizePresets = settings.sizePresets.filter { $0.id != preset.id }
+    }
+
+    private func add() {
+        guard let size = ExactSize.parse(newSize) else {
+            refused = !newSize.trimmingCharacters(in: .whitespaces).isEmpty
+            return
+        }
+        let preset = SizePreset(width: size.width, height: size.height)
+        let list = SizePreset.sanitized(settings.sizePresets + [preset])
+        // A size that is too small, or already in the list, changes nothing.
+        refused = list == settings.sizePresets
+        if !refused {
+            settings.sizePresets = list
+            newSize = ""
+        }
     }
 }
 

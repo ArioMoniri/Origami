@@ -29,6 +29,92 @@ import Combine
 /// yields no window under the pointer (`AXWindow.window(at:)` returns `nil`
 /// when its calls are refused), so the gesture does nothing there and works
 /// everywhere else. UNVERIFIED on 27.3 itself.
+/// Decides whether this process may use the Accessibility API.
+///
+/// `AXIsProcessTrusted()` alone has been seen to keep answering "no" after
+/// the switch was turned on, so a second opinion is taken from the API
+/// itself: one real call, whose error says whether the caller is allowed.
+enum AccessibilityTrust {
+    /// Whether the result of a real Accessibility call proves the process is
+    /// trusted.
+    ///
+    ///  * `.success`: the call was answered, so the process is trusted.
+    ///  * `.noValue`: the call was let through and there was simply nothing
+    ///    to report (no app has keyboard focus), so the process is trusted.
+    ///  * `.apiDisabled`: what macOS answers to a process without access.
+    ///  * Everything else (`.cannotComplete`, `.notImplemented`, `.failure`
+    ///    and the rest) can come from a busy or missing target as well as
+    ///    from a refusal, so it proves nothing and counts as "not trusted".
+    ///    A wrong "yes" would move the user on with an app that cannot work;
+    ///    a wrong "no" only keeps waiting until the next check.
+    static func provesTrust(_ result: AXError) -> Bool {
+        result == .success || result == .noValue
+    }
+
+    /// The answer from both sources. The probe is only made when the plain
+    /// check says no, so a trusted app never pays for it.
+    static func isTrusted(processTrusted: Bool, probe: () -> AXError) -> Bool {
+        processTrusted || provesTrust(probe())
+    }
+
+    /// Asks the system-wide element which app has keyboard focus. A process
+    /// without access is refused at once, before any other app is asked, so
+    /// this is cheap exactly when it is made: while access is off. (No
+    /// messaging timeout is set: on the system-wide element that would
+    /// change it for every Accessibility call Origami makes.)
+    static func liveProbe() -> AXError {
+        let systemWide = AXUIElementCreateSystemWide()
+        var value: CFTypeRef?
+        return AXUIElementCopyAttributeValue(systemWide, kAXFocusedApplicationAttribute as CFString, &value)
+    }
+
+    /// The check the app uses.
+    static func current() -> Bool {
+        isTrusted(processTrusted: AXIsProcessTrusted(), probe: liveProbe)
+    }
+}
+
+/// What to do when the switch is on in System Settings and Origami still
+/// has no access. The usual cause is an entry in the Accessibility list that
+/// belongs to another Origami: the original app, or an earlier build with a
+/// different signature. The list shows it as "Origami", it can stay there
+/// after that app is deleted, and switching it on does nothing for this one.
+enum PermissionTroubleshooting {
+    /// How long to wait for the grant before offering help.
+    static let helpDelay: TimeInterval = 10
+
+    /// Bundle identifier of the original Origami (2017). Its row can outlive
+    /// the app in the Accessibility list. It is only ever reset when the
+    /// user clicks "Reset and Ask Again".
+    static let legacyBundleIdentifier = "com.kentywang.Origami"
+
+    static let resetTool = URL(fileURLWithPath: "/usr/bin/tccutil")
+
+    /// Whether the help is shown: access is still off and the user has been
+    /// waiting for it for `helpDelay`.
+    static func showsHelp(isTrusted: Bool, waitingSince: Date?, now: Date) -> Bool {
+        guard !isTrusted, let waitingSince else { return false }
+        return now.timeIntervalSince(waitingSince) >= helpDelay
+    }
+
+    /// The argument lists for `tccutil`, one per run: this app's own entry
+    /// first, then the original Origami's. Empty when the app has no usable
+    /// bundle identifier, because `tccutil reset Accessibility` without one
+    /// would reset every app on the Mac.
+    static func resetCommands(bundleIdentifier: String?) -> [[String]] {
+        guard let own = bundleIdentifier, isBundleIdentifier(own) else { return [] }
+        var identifiers = [own]
+        if own != legacyBundleIdentifier { identifiers.append(legacyBundleIdentifier) }
+        return identifiers.map { ["reset", "Accessibility", $0] }
+    }
+
+    static func isBundleIdentifier(_ text: String) -> Bool {
+        let allowed = CharacterSet(charactersIn:
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-")
+        return !text.isEmpty && text.unicodeScalars.allSatisfy { allowed.contains($0) }
+    }
+}
+
 final class PermissionManager: ObservableObject {
     /// The calls into the system, gathered so tests can replace them.
     struct SystemActions {
@@ -39,6 +125,40 @@ final class PermissionManager: ObservableObject {
         var open: (URL) -> Bool
         /// Shows a file in Finder, selected.
         var reveal: (URL) -> Void
+        /// Runs a tool with arguments and waits for it. Returns whether it
+        /// ran and exited with status 0. No shell is involved.
+        var run: (URL, [String]) -> Bool = SystemActions.runTool
+        /// Opens a second copy of Origami and quits this one.
+        var relaunch: () -> Void = SystemActions.relaunchApp
+        /// This app's bundle identifier.
+        var bundleIdentifier: () -> String? = { Bundle.main.bundleIdentifier }
+
+        static func runTool(_ tool: URL, _ arguments: [String]) -> Bool {
+            let process = Process()
+            process.executableURL = tool
+            process.arguments = arguments
+            process.standardOutput = FileHandle.nullDevice
+            process.standardError = FileHandle.nullDevice
+            do {
+                try process.run()
+            } catch {
+                return false
+            }
+            process.waitUntilExit()
+            return process.terminationStatus == 0
+        }
+
+        static func relaunchApp() {
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.createsNewApplicationInstance = true
+            NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL,
+                                               configuration: configuration) { _, error in
+                // Only quit once the new copy is on its way; if it could not
+                // be opened, this one stays.
+                guard error == nil else { return }
+                DispatchQueue.main.async { NSApp.terminate(nil) }
+            }
+        }
 
         static let live = SystemActions(
             promptForTrust: {
@@ -50,23 +170,35 @@ final class PermissionManager: ObservableObject {
     }
 
     @Published private(set) var isTrusted: Bool
+    /// True once the user has asked for access and waited
+    /// `PermissionTroubleshooting.helpDelay` without getting it. The UI then
+    /// offers `resetAndRequest()` and `relaunch()`.
+    @Published private(set) var showsStaleEntryHelp = false
+    /// The last reset could not be run.
+    @Published private(set) var resetFailed = false
     /// Which set of instructions applies on this Mac.
     let flow: PermissionFlow
 
     private var pollTimer: Timer?
     private var observer: NSObjectProtocol?
+    private var activeObserver: NSObjectProtocol?
     private var hasShownSystemPrompt = false
+    /// When the user first asked for access that has not arrived yet.
+    private var waitingSince: Date?
 
     /// Injected so tests can drive the state without touching TCC.
     private let trustCheck: () -> Bool
     private let actions: SystemActions
+    private let now: () -> Date
 
-    init(trustCheck: @escaping () -> Bool = { AXIsProcessTrusted() },
+    init(trustCheck: @escaping () -> Bool = { AccessibilityTrust.current() },
          flow: PermissionFlow = .current,
-         actions: SystemActions = .live) {
+         actions: SystemActions = .live,
+         now: @escaping () -> Date = { Date() }) {
         self.trustCheck = trustCheck
         self.flow = flow
         self.actions = actions
+        self.now = now
         self.isTrusted = trustCheck()
     }
 
@@ -86,8 +218,19 @@ final class PermissionManager: ObservableObject {
             // TCC updates a moment after the notification is posted.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self?.refresh() }
         }
-        // The notification is not documented, so also poll, cheaply. The
-        // check is a local call that does not wake any other process.
+        // The user comes back from System Settings at exactly this moment,
+        // so look at once and again when TCC has had time to settle.
+        activeObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.refresh()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self?.refresh() }
+        }
+        // The notification is not documented, so also poll, cheaply. While
+        // access is on the check is a local call; while it is off it adds
+        // one short Accessibility call (see `AccessibilityTrust`).
         let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in self?.refresh() }
         timer.tolerance = 0.3
         RunLoop.main.add(timer, forMode: .common)
@@ -102,11 +245,23 @@ final class PermissionManager: ObservableObject {
             DistributedNotificationCenter.default().removeObserver(observer)
         }
         observer = nil
+        if let activeObserver {
+            NotificationCenter.default.removeObserver(activeObserver)
+        }
+        activeObserver = nil
     }
 
     func refresh() {
-        let now = trustCheck()
-        if now != isTrusted { isTrusted = now }
+        let trusted = trustCheck()
+        if trusted != isTrusted { isTrusted = trusted }
+        if trusted {
+            waitingSince = nil
+            if resetFailed { resetFailed = false }
+        }
+        let help = PermissionTroubleshooting.showsHelp(isTrusted: trusted,
+                                                       waitingSince: waitingSince,
+                                                       now: now())
+        if help != showsStaleEntryHelp { showsStaleEntryHelp = help }
     }
 
     /// The single "grant access" action behind the button in onboarding and
@@ -114,6 +269,7 @@ final class PermissionManager: ObservableObject {
     func request() {
         refresh()
         guard !isTrusted else { return }
+        if waitingSince == nil { waitingSince = now() }
         if !hasShownSystemPrompt {
             hasShownSystemPrompt = true
             // Registers Origami in the Accessibility list and shows the
@@ -131,6 +287,42 @@ final class PermissionManager: ObservableObject {
             // means the user dismissed it, so take them there directly.
             openSystemSettings()
         }
+    }
+
+    /// Clears what macOS remembers about Origami's Accessibility access and
+    /// asks again, for when a stale entry is in the way: this app's own
+    /// entry, and the one the original Origami may have left behind (see
+    /// `PermissionTroubleshooting`). With no entry left, macOS treats the
+    /// request that follows as a first one, shows its sheet and lists this
+    /// copy as a new row. Call only in response to a user click.
+    ///
+    /// UNVERIFIED on a real Mac: that the sheet appears again within the
+    /// same launch. If it does not, the next click on the button opens the
+    /// list, where this copy is by then registered.
+    ///
+    /// Returns whether this app's own entry was reset.
+    @discardableResult
+    func resetAndRequest() -> Bool {
+        let commands = PermissionTroubleshooting.resetCommands(bundleIdentifier: actions.bundleIdentifier())
+        var ownEntryReset = false
+        for (position, arguments) in commands.enumerated() {
+            let succeeded = actions.run(PermissionTroubleshooting.resetTool, arguments)
+            // Only the first command, for this app, decides the outcome: the
+            // original Origami usually has no entry to reset.
+            if position == 0 { ownEntryReset = succeeded }
+        }
+        if resetFailed == ownEntryReset { resetFailed = !ownEntryReset }
+        // Ask as if for the first time, so the system sheet is requested
+        // again instead of only opening the list.
+        hasShownSystemPrompt = false
+        request()
+        return ownEntryReset
+    }
+
+    /// Quits Origami and opens it again, for when macOS applies a grant only
+    /// to a newly started process. Call only in response to a user click.
+    func relaunch() {
+        actions.relaunch()
     }
 
     /// Shows Origami itself in Finder, so it can be dragged into the list in

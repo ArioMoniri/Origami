@@ -190,12 +190,23 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         // 3. Ignore the frontmost app
         if let app = env.state.frontmostApp,
-           !app.bundleID.isEmpty,
-           app.bundleID != Bundle.main.bundleIdentifier {
-            let ignore = actionItem(String(localized: "Ignore “\(app.name)”"), #selector(toggleIgnore(_:)))
-            ignore.representedObject = app.bundleID
-            ignore.state = env.settings.excludedBundleIDs.contains(app.bundleID) ? .on : .off
+           let suggestion = IgnoreSuggestion.suggestion(bundleID: app.bundleID,
+                                                        name: app.name,
+                                                        isRegularApp: app.isRegular,
+                                                        ownBundleID: Bundle.main.bundleIdentifier,
+                                                        excluded: env.settings.excludedBundleIDs) {
+            // The title says which way the row goes, so it carries no
+            // checkmark: a tick beside "Turn Back On" would read as "on".
+            let ignore = actionItem(suggestion.title, #selector(toggleIgnore(_:)))
+            ignore.representedObject = suggestion.bundleID
+            ignore.toolTip = suggestion.toolTip
             menu.addItem(ignore)
+        }
+
+        // 4. A size by number, for the window Origami last touched or the
+        // front window of the app the user was in.
+        if trusted {
+            menu.addItem(resizeItem())
         }
 
         menu.addItem(NSMenuItem.separator())
@@ -212,6 +223,23 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         menu.addItem(actionItem(String(localized: "About Origami"), #selector(showAbout(_:))))
         menu.addItem(actionItem(String(localized: "Quit Origami"), #selector(quit(_:)), key: "q"))
+    }
+
+    private func resizeItem() -> NSMenuItem {
+        let submenu = NSMenu()
+        for (index, preset) in env.settings.sizePresets.enumerated() {
+            let item = actionItem(preset.label, #selector(resizeToPreset(_:)))
+            item.tag = index
+            submenu.addItem(item)
+        }
+        if !env.settings.sizePresets.isEmpty {
+            submenu.addItem(NSMenuItem.separator())
+        }
+        submenu.addItem(actionItem(String(localized: "Custom Size…"), #selector(showExactSize(_:))))
+
+        let item = NSMenuItem(title: String(localized: "Resize Window To"), action: nil, keyEquivalent: "")
+        item.submenu = submenu
+        return item
     }
 
     private func disabledItem(_ title: String) -> NSMenuItem {
@@ -237,6 +265,19 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     @objc private func revealInFinder(_ sender: Any?) {
         env.permissions.startMonitoring()
         env.permissions.revealInFinder()
+    }
+
+    @objc private func resizeToPreset(_ sender: NSMenuItem) {
+        let presets = env.settings.sizePresets
+        guard presets.indices.contains(sender.tag) else { return }
+        // The indicator shows the size the window really got.
+        env.actions.applyExactSize(presets[sender.tag].size) { frame in
+            if frame == nil { NSSound.beep() }
+        }
+    }
+
+    @objc private func showExactSize(_ sender: Any?) {
+        env.actions.showExactSizePanel(near: nil)
     }
 
     @objc private func togglePause(_ sender: Any?) {
@@ -267,7 +308,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         } else {
             list.append(bundleID)
         }
-        env.settings.excludedBundleIDs = list
+        if list != env.settings.excludedBundleIDs {
+            env.settings.excludedBundleIDs = list
+        }
     }
 
     @objc private func showWhatsNew(_ sender: Any?) {
