@@ -30,11 +30,48 @@ struct GestureEngine {
         /// Width divided by height of the window being resized. Only used
         /// when `lockAspectRatio` is on.
         var aspectRatio: CGFloat = 1
+        /// Resize along one axis only when the fingers spread or close mainly
+        /// along it. Shift (`lockAspectRatio`) takes precedence.
+        var axisLock = false
+        /// Millimetres the finger spread must change before the engine
+        /// decides whether a resize is single-axis. Until then the resize is
+        /// free, exactly as with `axisLock` off.
+        var axisLockDecisionTravel: CGFloat = 3
+        /// How many times larger the change along one axis must be than
+        /// along the other for the resize to lock to it.
+        var axisLockDominance: CGFloat = 3
+        /// Millimetres of spread change across a locked axis that give the
+        /// lock up, so a deliberate diagonal pinch is never held back.
+        var axisLockReleaseTravel: CGFloat = 8
+    }
+
+    /// The direction a single-axis resize is locked to.
+    enum ResizeAxis: Equatable {
+        /// Width only.
+        case horizontal
+        /// Height only.
+        case vertical
+    }
+
+    private enum AxisState: Equatable {
+        case undecided
+        case free
+        case locked(ResizeAxis)
     }
 
     var configuration: Configuration
 
+    /// The axis the resize in progress is locked to, if any.
+    var lockedAxis: ResizeAxis? {
+        if case .locked(let axis) = axisState { return axis }
+        return nil
+    }
+
     private var previous: [TouchPoint] = []
+    private var axisState = AxisState.undecided
+    /// Change in finger spread, in millimetres: since the two fingers landed
+    /// while undecided, across the locked axis while locked.
+    private var spread = CGSize.zero
     /// Sub-point remainders carried between frames so slow, precise motion is
     /// not rounded away.
     private var carry = WindowDelta()
@@ -47,6 +84,7 @@ struct GestureEngine {
     mutating func reset() {
         previous = []
         carry = .zero
+        resetAxis()
     }
 
     /// Returns the change to apply for this frame, or `nil` when there is
@@ -60,12 +98,14 @@ struct GestureEngine {
 
         guard touches.count == 1 || touches.count == 2 else {
             carry = .zero
+            resetAxis()
             return nil
         }
         // A finger landing or lifting changes which finger is which. Start a
         // fresh baseline instead of interpreting the change as motion.
         guard touches.map(\.id) == previous.map(\.id) else {
             carry = .zero
+            resetAxis()
             return nil
         }
         for (now, before) in zip(touches, previous) {
@@ -96,7 +136,12 @@ struct GestureEngine {
         )
     }
 
-    private func resizeDelta(now: [TouchPoint], before: [TouchPoint], surface: CGSize) -> WindowDelta {
+    private mutating func resetAxis() {
+        axisState = .undecided
+        spread = .zero
+    }
+
+    private mutating func resizeDelta(now: [TouchPoint], before: [TouchPoint], surface: CGSize) -> WindowDelta {
         let gain = configuration.pointsPerMillimetre * configuration.resizeSensitivity
         let a = Box(now), b = Box(before)
 
@@ -119,6 +164,68 @@ struct GestureEngine {
                 let dw = delta.dh * ratio
                 delta.dx += (delta.dw - dw) / 2
                 delta.dw = dw
+            }
+        } else if configuration.axisLock {
+            let widthChange = ((a.maxX - a.minX) - (b.maxX - b.minX)) * surface.width
+            let heightChange = ((a.maxY - a.minY) - (b.maxY - b.minY)) * surface.height
+            delta = axisLocked(delta, widthChange: widthChange, heightChange: heightChange, gain: gain)
+        } else {
+            resetAxis()
+        }
+        return delta
+    }
+
+    /// Applies the single-axis rule to one frame of a resize.
+    ///
+    /// The first few millimetres are let through untouched. If they turn out
+    /// to run along one axis, the small change that leaked into the other is
+    /// taken back and that axis is held from then on: its size stays put and
+    /// only the travel the two fingers share still moves the window.
+    private mutating func axisLocked(_ raw: WindowDelta,
+                                     widthChange: CGFloat,
+                                     heightChange: CGFloat,
+                                     gain: CGFloat) -> WindowDelta {
+        var delta = raw
+        switch axisState {
+        case .free:
+            break
+
+        case .undecided:
+            spread.width += widthChange
+            spread.height += heightChange
+            let width = abs(spread.width), height = abs(spread.height)
+            guard max(width, height) >= configuration.axisLockDecisionTravel else { break }
+            if width >= height * configuration.axisLockDominance {
+                let leaked = spread.height * gain
+                delta.dh -= leaked
+                delta.dy += leaked / 2
+                axisState = .locked(.horizontal)
+            } else if height >= width * configuration.axisLockDominance {
+                let leaked = spread.width * gain
+                delta.dw -= leaked
+                delta.dx += leaked / 2
+                axisState = .locked(.vertical)
+            } else {
+                axisState = .free
+            }
+            spread = .zero
+
+        case .locked(.horizontal):
+            spread.height += heightChange
+            if abs(spread.height) >= configuration.axisLockReleaseTravel {
+                axisState = .free
+            } else {
+                delta.dy += delta.dh / 2
+                delta.dh = 0
+            }
+
+        case .locked(.vertical):
+            spread.width += widthChange
+            if abs(spread.width) >= configuration.axisLockReleaseTravel {
+                axisState = .free
+            } else {
+                delta.dx += delta.dw / 2
+                delta.dw = 0
             }
         }
         return delta

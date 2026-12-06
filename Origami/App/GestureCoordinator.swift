@@ -27,6 +27,8 @@ final class GestureCoordinator {
         var bringToFront = true
         var hapticFeedback = true
         var snapToEdges = false
+        var singleAxisResize = false
+        var threeFingerSwipes = false
         var isPaused = false
         var excludedBundleIDs: Set<String> = []
     }
@@ -74,6 +76,13 @@ final class GestureCoordinator {
     private var awaitingFirstFrame = false
     private var lastTargetFrame: CGRect?
     private var pendingSnap: SnapTarget?
+    private var swipes = SwipeRecognizer()
+    /// Everything applied to the window in the gesture in progress.
+    private var sessionDelta = WindowDelta.zero
+    /// A mouse drag (the mouse fallback) is the gesture in progress.
+    private var pointerActive = false
+    /// Where a mouse drag started, for the duration of its `.began`.
+    private var pointerOrigin: CGPoint?
 
     // Guarded by `uiLock`.
     private let uiLock = NSLock()
@@ -182,6 +191,8 @@ final class GestureCoordinator {
             self.isRunning = false
             self.forcedArmed = false
             self.tracker.cancel().forEach { self.handle($0) }
+            self.endPointerGesture()
+            self.swipes.reset()
             self.publish { $0 = UISnapshot() }
         }
     }
@@ -206,6 +217,30 @@ final class GestureCoordinator {
         }
     }
 
+    // MARK: - Pointer gestures (any thread)
+
+    /// A mouse drag started over the window under `point` (Accessibility
+    /// coordinates). Takes over from any trackpad gesture; until it ends,
+    /// touches are ignored. Does nothing while Origami may not act.
+    func pointerGestureBegan(_ kind: GestureKind, at point: CGPoint) {
+        queue.async { [weak self] in
+            self?.beginPointerGesture(kind, at: point)
+        }
+    }
+
+    func pointerGestureChanged(_ update: GestureUpdate) {
+        queue.async { [weak self] in
+            guard let self, self.pointerActive else { return }
+            self.handle(.changed(update))
+        }
+    }
+
+    func pointerGestureEnded() {
+        queue.async { [weak self] in
+            self?.endPointerGesture()
+        }
+    }
+
     /// Blocks until every frame received so far has been processed. For
     /// tests.
     func waitUntilIdle() {
@@ -220,6 +255,8 @@ final class GestureCoordinator {
                bringToFront: settings.bringToFront,
                hapticFeedback: settings.hapticFeedback,
                snapToEdges: settings.snapToEdges,
+               singleAxisResize: settings.singleAxisResize,
+               threeFingerSwipes: settings.threeFingerSwipes,
                isPaused: settings.isPaused,
                excludedBundleIDs: Set(settings.excludedBundleIDs))
     }
@@ -264,12 +301,29 @@ final class GestureCoordinator {
         configuration.moveSensitivity = tuning.moveSensitivity
         configuration.resizeSensitivity = tuning.resizeSensitivity
         configuration.lockAspectRatio = snapshot.shiftHeld
+        configuration.axisLock = tuning.singleAxisResize
         if let frame = lastTargetFrame, frame.width > 0, frame.height > 0 {
             configuration.aspectRatio = frame.width / frame.height
         }
         if configuration != tracker.configuration { tracker.configuration = configuration }
 
-        tracker.process(frame, armed: armed).forEach { handle($0) }
+        if pointerActive {
+            // A mouse drag owns the window until its button is released.
+            swipes.reset()
+        } else {
+            if tuning.threeFingerSwipes {
+                // Practice never reaches a real window, so it has no swipes.
+                if let swipe = swipes.process(frame, armed: armed && !isPracticing) { perform(swipe) }
+            } else {
+                swipes.reset()
+            }
+            if swipes.isLatched {
+                // The fingers of a swipe do nothing more until they lift.
+                tracker.cancel().forEach { handle($0) }
+            } else {
+                tracker.process(frame, armed: armed).forEach { handle($0) }
+            }
+        }
 
         let minimumSize = configuration.minimumTouchSize
         let owner = tracker.ownerDevice
@@ -290,16 +344,55 @@ final class GestureCoordinator {
         if !armed {
             tracker.cancel().forEach { handle($0) }
         }
+        // A mouse drag is armed by its own events, but it never outlives
+        // being paused, losing the permission, or the start of practice.
+        if pointerActive, !isRunning || tuning.isPaused || !isTrusted || isPracticing {
+            endPointerGesture()
+        }
         publish { ui in
             ui.isArmed = armed
             if !armed { ui.touches = [] }
         }
     }
 
+    private func beginPointerGesture(_ kind: GestureKind, at point: CGPoint) {
+        guard isRunning, !tuning.isPaused, isTrusted, !isPracticing, !pointerActive else { return }
+        tracker.cancel().forEach { handle($0) }
+        pointerActive = true
+        pointerOrigin = point
+        handle(.began(kind))
+        pointerOrigin = nil
+    }
+
+    private func endPointerGesture() {
+        guard pointerActive else { return }
+        pointerActive = false
+        handle(.ended)
+    }
+
+    /// A three-finger swipe: snap the window under the pointer.
+    private func perform(_ swipe: SwipeDirection) {
+        if tracker.isActive, !sessionIsPractice, !sessionDelta.isZero {
+            // Fingers rarely land at the same instant, and the first one may
+            // have nudged the window before the others arrived. Put it back.
+            mover.apply(WindowDelta(dx: -sessionDelta.dx, dy: -sessionDelta.dy,
+                                    dw: -sessionDelta.dw, dh: -sessionDelta.dh))
+        }
+        pendingSnap = nil
+        tracker.cancel().forEach { handle($0) }
+        guard let point = cursorLocation() else { return }
+        mover.snap(at: point,
+                   to: swipe.snap,
+                   bringToFront: tuning.bringToFront,
+                   excluding: tuning.excludedBundleIDs)
+        if tuning.hapticFeedback { haptic() }
+    }
+
     private func setPracticing(_ practicing: Bool) {
         guard practicing != isPracticing else { return }
         // Never let one gesture straddle practice and real windows.
         tracker.cancel().forEach { handle($0) }
+        endPointerGesture()
         isPracticing = practicing
         refreshArmedState()
     }
@@ -310,12 +403,14 @@ final class GestureCoordinator {
             sessionIsPractice = isPracticing
             lastTargetFrame = nil
             pendingSnap = nil
+            sessionDelta = .zero
             if sessionIsPractice {
                 awaitingFirstFrame = false
                 if tuning.hapticFeedback { haptic() }
             } else {
-                awaitingFirstFrame = true
-                if let point = cursorLocation() {
+                // The trackpad's haptic tap would mean nothing to a hand on a mouse.
+                awaitingFirstFrame = !pointerActive
+                if let point = pointerOrigin ?? cursorLocation() {
                     mover.begin(at: point,
                                 bringToFront: tuning.bringToFront,
                                 excluding: tuning.excludedBundleIDs)
@@ -328,6 +423,10 @@ final class GestureCoordinator {
                 enqueuePractice(update)
             } else {
                 mover.apply(update.delta)
+                sessionDelta = WindowDelta(dx: sessionDelta.dx + update.delta.dx,
+                                           dy: sessionDelta.dy + update.delta.dy,
+                                           dw: sessionDelta.dw + update.delta.dw,
+                                           dh: sessionDelta.dh + update.delta.dh)
                 updateSnap(for: update.kind)
             }
             let snap = pendingSnap
@@ -349,6 +448,7 @@ final class GestureCoordinator {
             awaitingFirstFrame = false
             lastTargetFrame = nil
             pendingSnap = nil
+            sessionDelta = .zero
             publish { ui in
                 ui.gesture = nil
                 ui.snap = nil
@@ -370,7 +470,7 @@ final class GestureCoordinator {
     }
 
     private func windowFrameChanged(_ frame: CGRect?) {
-        guard tracker.isActive, !sessionIsPractice else { return }
+        guard tracker.isActive || pointerActive, !sessionIsPractice else { return }
         lastTargetFrame = frame
         if frame != nil, awaitingFirstFrame {
             awaitingFirstFrame = false

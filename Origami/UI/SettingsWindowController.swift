@@ -34,7 +34,7 @@ enum SettingsTab: Int, CaseIterable {
         case .general:
             // The Updates section is only there when the updater is set up.
             return NSSize(width: 460, height: SettingsTab.showsUpdates ? 500 : 320)
-        case .gestures: return NSSize(width: 460, height: 620)
+        case .gestures: return NSSize(width: 460, height: 700)
         case .about: return NSSize(width: 460, height: 330)
         }
     }
