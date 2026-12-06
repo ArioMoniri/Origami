@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import AppKit
+import Combine
+import SwiftUI
+
+enum OnboardingStep: Hashable {
+    case practice
+    case permission
+    case ready
+}
+
+/// State machine behind the onboarding window. One instance per showing.
+final class OnboardingModel: ObservableObject {
+    @Published private(set) var steps: [OnboardingStep]
+    @Published private(set) var index = 0
+    @Published private(set) var isWaiting = false
+    @Published private(set) var granted = false
+    @Published private(set) var skippedPermission = false
+    @Published private(set) var hasTrackpad: Bool
+    @Published var openAtLogin: Bool
+
+    let env: UIEnvironment
+    let practice: PracticeModel
+    /// `false` when reopened from the menu ("How It Works").
+    let isFirstRun: Bool
+
+    /// Called when the flow is complete. The argument asks for Settings to open.
+    var onFinish: ((Bool) -> Void)?
+    /// Called when the window should park itself beside System Settings (or come back).
+    var onWaitingChanged: ((Bool) -> Void)?
+
+    private var cancellables = Set<AnyCancellable>()
+    private var isTornDown = false
+
+    init(env: UIEnvironment) {
+        self.env = env
+        self.practice = PracticeModel(state: env.state)
+        let firstRun = !env.settings.hasCompletedOnboarding
+        self.isFirstRun = firstRun
+        self.hasTrackpad = env.state.hasTrackpad
+
+        let trusted = env.permissions.isTrusted
+        var list: [OnboardingStep] = [.practice]
+        if !trusted { list.append(.permission) }
+        if firstRun { list.append(.ready) }
+        self.steps = list
+
+        #if APPSTORE
+        // Never pre-select launch at login in the App Store flavour.
+        self.openAtLogin = env.loginItem.isEnabled
+        #else
+        self.openAtLogin = firstRun ? true : env.loginItem.isEnabled
+        #endif
+    }
+
+    var step: OnboardingStep {
+        steps[min(index, steps.count - 1)]
+    }
+
+    var isLastStep: Bool {
+        index >= steps.count - 1
+    }
+
+    // MARK: Lifecycle
+
+    func start() {
+        env.permissions.$isTrusted
+            .removeDuplicates()
+            .sink { [weak self] trusted in
+                if trusted { self?.accessGranted() }
+            }
+            .store(in: &cancellables)
+
+        env.state.$hasTrackpad
+            .removeDuplicates()
+            .sink { [weak self] available in
+                guard let self else { return }
+                if self.hasTrackpad != available { self.hasTrackpad = available }
+            }
+            .store(in: &cancellables)
+
+        syncPractice()
+    }
+
+    /// Called when the window goes away for any reason.
+    func teardown() {
+        guard !isTornDown else { return }
+        isTornDown = true
+        cancellables.removeAll()
+        practice.setPracticing(false)
+        practice.stop()
+        if isWaiting {
+            isWaiting = false
+        }
+        // Closing early counts as "Not now": onboarding is never shown twice.
+        if !env.settings.hasCompletedOnboarding {
+            env.settings.hasCompletedOnboarding = true
+        }
+    }
+
+    // MARK: Actions
+
+    func primaryAction() {
+        switch step {
+        case .practice:
+            advance()
+        case .permission:
+            requestAccess()
+        case .ready:
+            finish(openSettings: false)
+        }
+    }
+
+    func notNow() {
+        guard step == .permission, !granted else { return }
+        skippedPermission = true
+        setWaiting(false)
+        advance()
+    }
+
+    func openSettings() {
+        finish(openSettings: true)
+    }
+
+    private func requestAccess() {
+        guard !isWaiting, !granted else { return }
+        env.permissions.startMonitoring()
+        env.permissions.request()
+        if env.permissions.isTrusted {
+            accessGranted()
+        } else {
+            setWaiting(true)
+            Announcer.say(String(localized: "Waiting for Accessibility access"))
+        }
+    }
+
+    private func accessGranted() {
+        guard !isTornDown, !granted else { return }
+        skippedPermission = false
+        if step == .permission {
+            let reduce = OrigamiMotion.systemReduceMotion
+            withAnimation(OrigamiMotion.pick(OrigamiMotion.snappy, reduceMotion: reduce)) {
+                granted = true
+            }
+            setWaiting(false)
+            Announcer.say(String(localized: "Access granted"))
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { [weak self] in
+                guard let self, !self.isTornDown, self.step == .permission else { return }
+                self.advance()
+            }
+        } else if let position = steps.firstIndex(of: .permission), position > index {
+            // Granted before the step was reached: no need to ask.
+            steps.remove(at: position)
+        }
+    }
+
+    private func setWaiting(_ waiting: Bool) {
+        guard isWaiting != waiting else { return }
+        withAnimation(OrigamiMotion.fade) {
+            isWaiting = waiting
+        }
+        onWaitingChanged?(waiting)
+    }
+
+    private func advance() {
+        if isLastStep {
+            finish(openSettings: false)
+            return
+        }
+        let reduce = OrigamiMotion.systemReduceMotion
+        withAnimation(OrigamiMotion.pick(OrigamiMotion.snappy, reduceMotion: reduce)) {
+            index += 1
+        }
+        syncPractice()
+    }
+
+    private func finish(openSettings: Bool) {
+        if isFirstRun, step == .ready, env.loginItem.isEnabled != openAtLogin {
+            // A refusal here is not worth interrupting for; Settings shows the real state.
+            _ = try? env.loginItem.setEnabled(openAtLogin)
+        }
+        env.settings.hasCompletedOnboarding = true
+        onFinish?(openSettings)
+    }
+
+    private func syncPractice() {
+        if step == .practice, !isTornDown {
+            practice.start()
+            practice.setPracticing(true)
+        } else {
+            practice.setPracticing(false)
+            practice.stop()
+        }
+    }
+}

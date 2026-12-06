@@ -1,0 +1,87 @@
+# Changelog
+
+All notable changes to Origami are recorded here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+Nothing yet beyond the 2.0.0 work below.
+
+## [2.0.0] - Unreleased
+
+A ground-up rebuild of the 2017 app. The gestures are the same; almost
+everything underneath them is new.
+
+### Added
+
+- Choice of modifier keys that arm Origami (default ⌥⌘).
+- Separate sensitivity settings for moving and resizing.
+- Pause and resume from the menu bar.
+- Ignored apps: a list of apps Origami never touches.
+- Launch at login.
+- Gesture indicator showing the current gesture and, while resizing, the live
+  window size. Can be switched off.
+- Optional snap to edges: release a window against a screen edge to fill that
+  half, a corner to fill that quarter, or the top edge to fill the screen.
+- Hold Shift while resizing to keep the window's aspect ratio.
+- Haptic feedback on Force Touch trackpads.
+- Magic Trackpad support, several trackpads at once, and hot-plug.
+- Guided onboarding with a practice step that works before any permission has
+  been granted.
+- Option to move background windows without bringing them to the front.
+- Automatic background updates through Sparkle.
+- Settings window and a full menu-bar menu.
+- Unit tests for the gesture maths, snapping and settings.
+
+### Changed
+
+- Requires macOS 13 Ventura or later (was 10.12).
+- Ships as a universal binary for Apple silicon and Intel.
+- Distributed as a signed, notarized DMG from GitHub Releases.
+- Finger travel is measured in millimetres using the trackpad's real size, so
+  the same movement gives the same result on a MacBook trackpad and a Magic
+  Trackpad.
+- Accessibility permission is detected while the app is running. Origami no
+  longer quits and asks to be relaunched after access is granted.
+- The project is generated with XcodeGen and builds with `make`.
+- README, links and downloads now point at this repository.
+
+### Fixed
+
+- Crash at launch on Macs with no built-in trackpad (Mac mini, Mac Studio, an
+  iMac with a mouse).
+- Out-of-bounds read in the touch callback when fewer than two fingers were on
+  the trackpad.
+- Data race between the multi-touch thread and the main thread, which caused
+  occasional window jumps.
+- Window jumping when a finger touched down or lifted.
+- Purely horizontal or vertical drags, and resizes with one finger held still,
+  being ignored.
+- Uneven, jittery movement caused by applying touch deltas on an unrelated
+  60 Hz timer.
+- Slow, precise movements being rounded away to nothing.
+- Light touches being rejected by an over-strict finger-size check, which made
+  the app appear dead.
+- Movement distance depending on a hard-coded trackpad size.
+- External trackpads, and trackpads connected after launch, being ignored.
+- Confusing first-run permission alert that ended in a forced quit.
+- Loss of the Accessibility permission while running going unnoticed.
+- The project not building with a current Xcode.
+
+### Removed
+
+- The old Objective-C login-item helper, replaced by the system's login item
+  service.
+- The storyboard and template leftovers from the original project.
+- The duplicate `Orikogi/` icon folder. The logo source is now
+  `docs/media/logo.svg`.
+
+## 1.0 - 2017
+
+The original release by Kenty Wang: hold ⌥⌘, drag with one finger to move a
+window and with two fingers to resize it.
+
+[Unreleased]: https://github.com/ArioMoniri/Origami/commits/master
+[2.0.0]: https://github.com/ArioMoniri/Origami/releases
