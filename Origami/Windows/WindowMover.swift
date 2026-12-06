@@ -35,12 +35,18 @@ protocol WindowMoving: AnyObject {
 /// slow app gets fewer, larger steps instead of a growing backlog, and a
 /// hung app delays nothing but its own window.
 ///
+/// Stage Manager and tiled windows are allowed for as far as they can be
+/// recognised (see `SystemWindowManagement.swift`): a window in the Stage
+/// Manager strip is not a target, a snapped window is fitted beside the
+/// strip, and a tiled window only leaves its tile on a deliberate gesture.
+///
 /// The pointer is never moved or hidden.
 final class WindowMover: WindowMoving {
     private struct Session {
         let generation: Int
         let window: AXWindow
         var model: WindowFrameModel
+        var breakaway: TileBreakaway
     }
 
     private let queue = DispatchQueue(label: "app.origami.window-mover", qos: .userInteractive)
@@ -129,7 +135,9 @@ final class WindowMover: WindowMoving {
 
     private func startSession(_ id: Int, at point: CGPoint, bringToFront: Bool, excluding: Set<String>) {
         closeSession()
-        guard let window = AXWindow.window(at: point, excluding: excluding),
+        let screens = self.screens
+        let stage = StageManagerState.current()
+        guard let window = AXWindow.window(at: point, excluding: excluding, screens: screens, stage: stage),
               let frame = window.currentFrame() else {
             report(nil)
             return
@@ -140,7 +148,10 @@ final class WindowMover: WindowMoving {
                           window: window,
                           model: WindowFrameModel(frame: frame,
                                                   canMove: window.canMove,
-                                                  canResize: window.canResize))
+                                                  canResize: window.canResize),
+                          breakaway: TileBreakaway(isTiled: WindowTiling.tile(of: frame,
+                                                                              screens: screens,
+                                                                              stage: stage) != nil))
         report(frame)
     }
 
@@ -153,7 +164,13 @@ final class WindowMover: WindowMoving {
             pending = .zero
             return taken
         }
-        guard let delta else { return }
+        guard let taken = delta else { return }
+        guard let delta = current.breakaway.pass(taken) else {
+            // A tiled window, and not enough travel yet to take it out of
+            // its tile.
+            session = current
+            return
+        }
         if let frame = current.model.apply(delta, to: current.window, screens: screens) {
             session = current
             report(frame)
@@ -166,11 +183,14 @@ final class WindowMover: WindowMoving {
 
     private func finishSession(_ id: Int, last: WindowDelta, snapFrame: CGRect?) {
         guard var current = session, current.generation == id else { return }
-        if !last.isZero, current.model.apply(last, to: current.window, screens: screens) != nil {
+        if !last.isZero, let rest = current.breakaway.pass(last),
+           current.model.apply(rest, to: current.window, screens: screens) != nil {
             session = current
         }
         if let snapFrame, current.window.canMove {
-            WindowMover.place(current.window, at: snapFrame.integral)
+            // Beside the Stage Manager strip, when there is one.
+            let target = StageManagerState.current().fit(snapFrame, screens: screens).integral
+            WindowMover.place(current.window, at: target)
         }
         closeSession()
         report(nil)
@@ -178,15 +198,18 @@ final class WindowMover: WindowMoving {
 
     private func performSnap(_ snap: WindowSnap, at point: CGPoint, bringToFront: Bool, excluding: Set<String>) {
         closeSession()
-        guard let window = AXWindow.window(at: point, excluding: excluding), window.canMove,
-              let frame = window.currentFrame() else { return }
+        let screens = self.screens
+        let stage = StageManagerState.current()
+        guard let window = AXWindow.window(at: point, excluding: excluding, screens: screens, stage: stage),
+              window.canMove, let frame = window.currentFrame() else { return }
         let key = WindowKey(element: window.element)
 
         let goal: CGRect
         switch snap {
         case .target(let target):
             guard let screen = screens.screen(forWindow: frame) else { return }
-            goal = target.frame(in: screen.visibleFrame).integral
+            // Beside the Stage Manager strip, when there is one.
+            goal = stage.fit(target.frame(in: screen.visibleFrame), in: screen.visibleFrame).integral
         case .restore:
             guard let original = snapMemory.takeOriginal(for: key, current: frame) else { return }
             goal = original

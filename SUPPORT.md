@@ -13,6 +13,11 @@
   only.
 - Windows in full screen cannot be moved or resized, and a few windows (some
   dialogs and system panels) cannot be moved by any app.
+- A window that fills a half, a quarter or the whole of a screen needs a
+  slightly longer movement before it starts to follow.
+- On macOS 27.3 and later the setting is under Privacy & Security › System &
+  App Protection Override, and Origami has to be added with the + button.
+  **How It Works** in the Origami menu shows the steps while access is off.
 
 **Origami is switched on in Accessibility but still says access is off.**
 

@@ -31,9 +31,13 @@ Ticked items are in the 2.0 development branch.
 - [ ] Resilient window updates: writes off the main thread with a short timeout,
       so an unresponsive app cannot stall Origami
 - [ ] Multi-display checks on real hardware: mixed scale factors, displays
-      arranged on every side, dragging across displays
-- [ ] Onboarding for the reworked permission flow in macOS 27.3 (in beta at the
-      time of writing, and still changing)
+      arranged on every side, dragging across displays. The coordinate
+      handling is now unit-tested for displays on every side, and dragging
+      across stacked displays is fixed; a second display has still not been
+      tried
+- [x] Onboarding for the reworked permission flow in macOS 27.3: manual steps
+      and a button to reveal the app in Finder. Written from beta reports;
+      still to be checked against the shipping release
 
 ## Next
 
@@ -49,9 +53,12 @@ Ticked items are in the 2.0 development branch.
 
 ## Later
 
-- [ ] Shortcuts and App Intents: pause, resume, toggle, snap the front window
-- [ ] Stage Manager and native-tiling awareness. There is no public API for
-      either, so this would be best effort
+- [x] Shortcuts and App Intents: pause, resume, toggle and status
+- [ ] A Shortcuts action to snap the front window
+- [x] Stage Manager and native-tiling awareness. There is no public API for
+      either, so this is best effort: snapped windows keep clear of the Stage
+      Manager strip, and a tiled window only leaves its tile on a deliberate
+      gesture. Not yet tried on hardware
 - [x] Three-finger gestures, as an option: swipe to fill a half or the whole
       screen, and to put the window back
 - [ ] More three-finger gestures, such as throwing a window to the next display

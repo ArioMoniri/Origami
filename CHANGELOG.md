@@ -9,6 +9,22 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Shortcuts actions: **Pause Origami**, **Resume Origami**, **Toggle Origami**
+  and **Get Origami Status**. They are available in the Shortcuts app and in
+  Spotlight without any setup, run in the background, and work in Focus
+  automations.
+- Onboarding for macOS 27.3 and later, where macOS no longer offers to add an
+  app to the list itself: numbered steps for adding Origami by hand, and a
+  **Reveal Origami in Finder** button for dragging it into the list. Origami
+  still continues on its own as soon as access is on. macOS 13 to 27.2 keep the
+  existing flow. Written from reports about the 27.3 betas and not yet checked
+  on that release.
+- Stage Manager awareness: with Stage Manager showing its strip of recent apps,
+  a snapped window is fitted beside the strip instead of over it, and the strip
+  itself is never treated as a window to move.
+- Tiled windows stay put through a brush of the trackpad: a window that fills a
+  half, a quarter or the whole of a display only leaves its place once the
+  gesture has travelled about 12 points.
 - Notch indicator: on a MacBook with a camera housing, gesture feedback (Move,
   the live size, the pending snap zone, and Paused or Resumed) appears as a
   small pill that grows out of the notch. Other displays, and full-screen
@@ -32,6 +48,13 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     with the right button to resize it from the nearest corner. The drag is kept
     from the app under the pointer; a plain click with the keys held still
     reaches it. Snap to edges works for mouse moves too.
+
+### Fixed
+
+- A window dragged slowly towards a display above or below the current one
+  stopping at the menu bar or the Dock instead of crossing over.
+- A narrow window dragged slowly towards a display to the side stopping at the
+  shared edge.
 
 ## [2.0.0] - Unreleased
 
