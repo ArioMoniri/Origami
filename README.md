@@ -241,6 +241,16 @@ external display, or while an app is in full screen, the floating label is used.
 </details>
 
 <details>
+<summary><b>Which languages does it speak?</b></summary>
+
+English, German, French, Spanish, Italian, Japanese, Simplified Chinese,
+Turkish, Persian and Arabic. Everything but English is a machine-drafted
+translation that no native speaker has reviewed yet; corrections are welcome,
+see [Translating](CONTRIBUTING.md#translating).
+
+</details>
+
+<details>
 <summary><b>How do I uninstall it or revoke its access?</b></summary>
 
 Quit Origami from its menu and move it to the Trash, or run

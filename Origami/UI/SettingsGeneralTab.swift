@@ -146,7 +146,7 @@ struct GeneralSettingsTab: View {
                     Text("Off")
                         .foregroundColor(.orange)
                     Button(action: { requestAccess() }) {
-                        Text("Open System Settings…")
+                        Text(SystemSettingsName.openEllipsis)
                     }
                 }
                 Text("Origami can't move windows until it's turned on. If Origami is already switched on in the list, remove it with the minus button and add it again.")

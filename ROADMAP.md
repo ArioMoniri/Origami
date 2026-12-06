@@ -48,7 +48,12 @@ Ticked items are in the 2.0 development branch.
 - [x] Gesture indicator in the notch on MacBooks that have one
 - [ ] Notch indicator checked on real hardware: every notched model and
       display scaling, and a notched display beside an external one
-- [ ] Localisation with String Catalogs
+- [x] Localisation with String Catalogs: German, French, Spanish, Italian,
+      Japanese, Simplified Chinese, Turkish, Persian and Arabic. The
+      translations are machine-drafted and not yet reviewed by native speakers,
+      and no one has yet checked the layouts in these languages
+- [ ] Translations reviewed by native speakers, and the interface checked for
+      truncation and right-to-left layout in each language
 - [ ] Richer snap targets with a preview outline (for example thirds)
 
 ## Later

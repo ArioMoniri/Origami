@@ -190,7 +190,7 @@ struct OnboardingView: View {
             // opened again; the spinner beside it shows Origami is waiting.
             return model.isWaiting && !model.usesManualSteps
                 ? String(localized: "Waiting for access…")
-                : String(localized: "Open System Settings")
+                : SystemSettingsName.open
         case .ready:
             return String(localized: "Done")
         }

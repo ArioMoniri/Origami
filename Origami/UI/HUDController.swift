@@ -160,7 +160,10 @@ final class HUDController {
             text = String(localized: "Move")
         case .resize:
             symbolName = "arrow.up.left.and.arrow.down.right"
-            text = "\(Int(axFrame.width.rounded())) × \(Int(axFrame.height.rounded()))"
+            // Width × height reads left to right in every language. The
+            // isolate marks keep a right-to-left interface from showing the
+            // two numbers the other way round.
+            text = "\u{2066}\(Int(axFrame.width.rounded())) × \(Int(axFrame.height.rounded()))\u{2069}"
         }
 
         let placement = NotchLayout.gesturePlacement(style: style,

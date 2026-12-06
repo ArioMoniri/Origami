@@ -15,6 +15,12 @@ options:
   deploymentTarget:
     macOS: "12.0"
   createIntermediateGroups: true
+  # English is the source language of the String Catalogs in
+  # Origami/Resources (*.xcstrings). XcodeGen adds them as resources and reads
+  # the project's known regions from the languages they contain, so adding a
+  # language means adding it to the catalogs, to CFBundleLocalizations in
+  # Info.plist and to scripts/check-strings.py.
+  developmentLanguage: en
 
 packages:
   Sparkle:
