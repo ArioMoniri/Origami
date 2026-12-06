@@ -70,6 +70,11 @@ A few details:
   fills the screen.
 - A small indicator shows what is happening, including the live window size
   while you resize. You can turn it off.
+- A window that fills a half, a quarter or the whole of a screen (tiled by
+  macOS, by Origami or by another tool) needs a slightly longer movement before
+  it lets go, so a stray touch does not knock it out of place.
+- With Stage Manager showing recent apps at the side, snapped windows leave
+  that strip uncovered.
 
 ## Permissions
 
@@ -81,6 +86,12 @@ windows that belong to other apps. There is no narrower permission for this.
 
 The walkthrough takes you to the right pane, and Origami notices as soon as you
 flip the switch. You do not have to relaunch it.
+
+From macOS 27.3 the setting is called **System & App Protection Override**, and
+macOS no longer offers to add an app for you. There the walkthrough lists the
+steps instead: open that pane, add Origami with the + button (or drag it in;
+**Reveal Origami in Finder** shows you where it is), and choose **Override
+System Protections**. Origami still carries on by itself once access is on.
 
 What Origami does with that access:
 
@@ -124,6 +135,14 @@ Open **Settings…** from the menu-bar icon.
 The menu also has **Pause Origami**, for when you want it out of the way for a
 while, and **How It Works**, which reopens the practice step.
 
+### Shortcuts
+
+Origami adds four actions to the Shortcuts app: **Pause Origami**, **Resume
+Origami**, **Toggle Origami** and **Get Origami Status**. Use them from
+Shortcuts, Spotlight or a Focus automation, for example to pause Origami while
+a game or a presentation is running. They work in the background and never
+bring Origami to the front.
+
 ## FAQ
 
 **Which macOS versions are supported?**
@@ -149,6 +168,17 @@ happens, expect an update or a note in the [changelog](CHANGELOG.md).
 Make sure Origami is switched on under Privacy & Security › Accessibility, that
 it is not paused, and that the app you are pointing at is not in the ignored
 list. Windows in full screen cannot be moved or resized. More in [SUPPORT.md](SUPPORT.md).
+
+**Does it work with Stage Manager and with macOS window tiling?**
+Yes, as far as macOS allows: neither has an interface other apps can use, so
+Origami goes by what it can observe. Moving or resizing a window that macOS has
+tiled takes it out of its tile, as dragging it would. The thumbnails in the
+Stage Manager strip are not windows Origami can move. Origami's own **Snap to
+edges** is separate from the tiling built into macOS.
+
+**Can I pause Origami automatically?**
+Yes. Use the **Pause Origami** and **Resume Origami** actions in the Shortcuts
+app, for instance in a Focus automation.
 
 **How do I uninstall it or revoke its access?**
 Quit Origami from its menu and move it to the Trash. To revoke access without

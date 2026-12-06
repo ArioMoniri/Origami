@@ -16,6 +16,13 @@ leaves your computer.
   under the pointer, and which app owns it, so that it can move the window and
   honour the ignored list. It does not read window titles, text, or anything
   else on screen.
+- **Stage Manager and Dock settings.** Origami reads whether Stage Manager is
+  on, whether it shows recent apps, and which edge the Dock is on, so that
+  snapped windows keep clear of the Stage Manager strip. These are read from
+  your macOS preferences when a gesture needs them and are not stored.
+- **Shortcuts.** The Pause, Resume, Toggle and Status actions run inside
+  Origami on your Mac. They change or report the pause setting and nothing
+  else.
 
 ## The Accessibility permission
 
