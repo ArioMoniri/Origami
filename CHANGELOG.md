@@ -7,7 +7,14 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet beyond the 2.0.0 work below.
+### Added
+
+- Notch indicator: on a MacBook with a camera housing, gesture feedback (Move,
+  the live size, the pending snap zone, and Paused or Resumed) appears as a
+  small pill that grows out of the notch. Other displays, and full-screen
+  spaces, keep the floating label. Settings › General offers Automatic,
+  Floating only and Off on Macs with a notch; an indicator that was switched
+  off stays off.
 
 ## [2.0.0] - Unreleased
 
