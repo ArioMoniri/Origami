@@ -7,6 +7,11 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The disk image window is redesigned: larger, with a tile under each icon and
+  a one-line hint on how to start.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added
@@ -139,8 +144,8 @@ everything underneath them is new.
 - The old Objective-C login-item helper, replaced by the system's login item
   service.
 - The storyboard and template leftovers from the original project.
-- The duplicate `Orikogi/` icon folder. The logo source is now
-  `docs/media/logo.svg`.
+- The duplicate `Orikogi/` icon folder. The icon source is
+  `design/app-icon.svg`.
 
 ## 1.0 - 2017
 

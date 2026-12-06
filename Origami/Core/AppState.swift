@@ -40,7 +40,7 @@ protocol AppActions: AnyObject {
     func showSettings()
     func showAbout()
     func checkForUpdates()
-    /// `false` in builds where updates are handled elsewhere (Mac App Store).
+    /// `false` in builds with no update feed configured (local and CI builds).
     var canCheckForUpdates: Bool { get }
     var automaticallyChecksForUpdates: Bool { get set }
     func quit()

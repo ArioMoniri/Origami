@@ -25,7 +25,7 @@ enum SettingsTab: Int, CaseIterable {
     }
 
     /// Whether General lists the Updates section. Set before the window is
-    /// built; a build with no update feed (local, CI, App Store) has none.
+    /// built; a build with no update feed (local or CI) has none.
     static var showsUpdates = false
 
     /// Content size of the tab. Forms scroll if a translation runs longer.

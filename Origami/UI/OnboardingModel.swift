@@ -46,12 +46,7 @@ final class OnboardingModel: ObservableObject {
         if firstRun { list.append(.ready) }
         self.steps = list
 
-        #if APPSTORE
-        // Never pre-select launch at login in the App Store flavour.
-        self.openAtLogin = env.loginItem.isEnabled
-        #else
         self.openAtLogin = firstRun ? true : env.loginItem.isEnabled
-        #endif
     }
 
     var step: OnboardingStep {
