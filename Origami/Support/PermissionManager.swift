@@ -40,7 +40,7 @@ enum AccessibilityTrust {
     ///
     ///  * `.success`: the call was answered, so the process is trusted.
     ///  * `.noValue`: the call was let through and there was simply nothing
-    ///    to report (no app has keyboard focus), so the process is trusted.
+    ///    to report, so the process is trusted.
     ///  * `.apiDisabled`: what macOS answers to a process without access.
     ///  * Everything else (`.cannotComplete`, `.notImplemented`, `.failure`
     ///    and the rest) can come from a busy or missing target as well as
@@ -57,15 +57,42 @@ enum AccessibilityTrust {
         processTrusted || provesTrust(probe())
     }
 
-    /// Asks the system-wide element which app has keyboard focus. A process
-    /// without access is refused at once, before any other app is asked, so
-    /// this is cheap exactly when it is made: while access is off. (No
-    /// messaging timeout is set: on the system-wide element that would
-    /// change it for every Accessibility call Origami makes.)
+    /// Apps that are always running and always answer, in the order they are
+    /// tried as the target of the probe.
+    static let probeTargets = ["com.apple.dock", "com.apple.finder", "com.apple.systemuiserver"]
+
+    /// The process the probe is sent to: the first of `probeTargets` that is
+    /// running, and never Origami itself.
+    ///
+    /// The target has to be another process. macOS answers an app's
+    /// Accessibility calls about itself without any permission, and that
+    /// includes asking the system-wide element for the focused app while
+    /// Origami is the focused app, which is exactly when its onboarding
+    /// window is open. Such a call succeeds and proves nothing.
+    static func probeTarget(running: [(bundleIdentifier: String?, pid: pid_t)], ownPID: pid_t) -> pid_t? {
+        for identifier in probeTargets {
+            if let match = running.first(where: { $0.bundleIdentifier == identifier && $0.pid != ownPID }) {
+                return match.pid
+            }
+        }
+        return nil
+    }
+
+    /// Asks another app (the Dock, normally) for its role. A process without
+    /// access is refused with `.apiDisabled` before the Dock is ever asked,
+    /// so this is cheap exactly when it is made: while access is off. The
+    /// short messaging timeout applies to this one element only.
     static func liveProbe() -> AXError {
-        let systemWide = AXUIElementCreateSystemWide()
+        let running = NSWorkspace.shared.runningApplications.map {
+            (bundleIdentifier: $0.bundleIdentifier, pid: $0.processIdentifier)
+        }
+        guard let pid = probeTarget(running: running, ownPID: ProcessInfo.processInfo.processIdentifier) else {
+            return .cannotComplete
+        }
+        let target = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(target, 0.5)
         var value: CFTypeRef?
-        return AXUIElementCopyAttributeValue(systemWide, kAXFocusedApplicationAttribute as CFString, &value)
+        return AXUIElementCopyAttributeValue(target, kAXRoleAttribute as CFString, &value)
     }
 
     /// The check the app uses.

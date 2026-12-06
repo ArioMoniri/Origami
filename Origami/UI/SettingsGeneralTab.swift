@@ -135,7 +135,9 @@ struct GeneralSettingsTab: View {
         }
         .origamiGroupedForm()
         .frame(width: SettingsTab.general.contentSize.width,
-               height: SettingsTab.general.contentSize.height)
+               height: SettingsTab.generalHeight(showsUpdates: env.actions.canCheckForUpdates,
+                                                 accessIsOff: !permissions.isTrusted,
+                                                 showsAccessHelp: permissions.showsStaleEntryHelp))
         .onAppear {
             openAtLogin = env.loginItem.isEnabled
             updatesAutomatically = env.actions.automaticallyChecksForUpdates

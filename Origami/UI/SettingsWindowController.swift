@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import AppKit
+import Combine
 import SwiftUI
 
 enum SettingsTab: Int, CaseIterable {
@@ -27,13 +28,31 @@ enum SettingsTab: Int, CaseIterable {
     /// Whether General lists the Updates section. Set before the window is
     /// built; a build with no update feed (local or CI) has none.
     static var showsUpdates = false
+    /// Accessibility access is off, so General's permission row carries its
+    /// button and explanation. Kept current by `SettingsWindowController`.
+    static var accessIsOff = false
+    /// The row also shows the help offered after a long wait for access.
+    static var showsAccessHelp = false
+
+    /// Height of the General pane for what it currently shows, so the window
+    /// fits its rows without scrolling.
+    static func generalHeight(showsUpdates: Bool, accessIsOff: Bool, showsAccessHelp: Bool) -> CGFloat {
+        var height: CGFloat = 348
+        // The Updates section is only there when the updater is set up.
+        if showsUpdates { height += 180 }
+        if accessIsOff { height += 44 }
+        if accessIsOff, showsAccessHelp { height += 62 }
+        return height
+    }
 
     /// Content size of the tab. Forms scroll if a translation runs longer.
     var contentSize: NSSize {
         switch self {
         case .general:
-            // The Updates section is only there when the updater is set up.
-            return NSSize(width: 460, height: SettingsTab.showsUpdates ? 500 : 320)
+            return NSSize(width: 460,
+                          height: SettingsTab.generalHeight(showsUpdates: SettingsTab.showsUpdates,
+                                                            accessIsOff: SettingsTab.accessIsOff,
+                                                            showsAccessHelp: SettingsTab.showsAccessHelp))
         case .gestures: return NSSize(width: 460, height: 700)
         case .about: return NSSize(width: 460, height: 330)
         }
@@ -89,6 +108,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     /// Owned here so the practice routing can be released when the window
     /// closes, even if SwiftUI never reports the pane as gone.
     private let testPad: PracticeModel
+    private var cancellables = Set<AnyCancellable>()
 
     init(env: UIEnvironment) {
         self.env = env
@@ -97,6 +117,23 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
                                      defaultSize: CGSize(width: 96, height: 60),
                                      announces: false)
         super.init()
+        notePermission(trusted: env.permissions.isTrusted, help: env.permissions.showsStaleEntryHelp)
+        // General's permission row grows while access is off; the window
+        // follows it.
+        Publishers.CombineLatest(env.permissions.$isTrusted, env.permissions.$showsStaleEntryHelp)
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] trusted, help in
+                guard let self else { return }
+                self.notePermission(trusted: trusted, help: help)
+                self.tabController?.resizeWindow(animated: !OrigamiMotion.systemReduceMotion)
+            }
+            .store(in: &cancellables)
+    }
+
+    private func notePermission(trusted: Bool, help: Bool) {
+        SettingsTab.accessIsOff = !trusted
+        SettingsTab.showsAccessHelp = help && !trusted
     }
 
     func show() {

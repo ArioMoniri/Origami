@@ -279,6 +279,18 @@ final class AccessibilityTrustTests: XCTestCase {
         XCTAssertEqual(probes, 0)
     }
 
+    func testTheProbeIsNeverSentToOrigamiItself() {
+        // An app's calls about itself are answered without permission, so a
+        // probe of the focused app while Origami is focused proves nothing.
+        let dock = (bundleIdentifier: Optional("com.apple.dock"), pid: pid_t(11))
+        let finder = (bundleIdentifier: Optional("com.apple.finder"), pid: pid_t(12))
+        let own = (bundleIdentifier: Optional("com.ariomoniri.Origami"), pid: pid_t(13))
+        XCTAssertEqual(AccessibilityTrust.probeTarget(running: [own, finder, dock], ownPID: 13), 11)
+        XCTAssertEqual(AccessibilityTrust.probeTarget(running: [own, finder], ownPID: 13), 12)
+        XCTAssertNil(AccessibilityTrust.probeTarget(running: [own], ownPID: 13))
+        XCTAssertNil(AccessibilityTrust.probeTarget(running: [dock], ownPID: 11))
+    }
+
     func testAWorkingCallCountsWhenTheProcessCheckSaysNo() {
         XCTAssertTrue(AccessibilityTrust.isTrusted(processTrusted: false) { .success })
         XCTAssertTrue(AccessibilityTrust.isTrusted(processTrusted: false) { .noValue })

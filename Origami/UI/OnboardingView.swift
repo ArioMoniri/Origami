@@ -573,18 +573,30 @@ struct MenuBarFacsimile: View {
         .accessibilityHidden(true)
     }
 
+    private enum MenuRow {
+        case status(String)
+        case item(String)
+        case submenu(String)
+        case separator
+    }
+
     /// The real items of the status menu, in the order it shows them.
-    private var menuRows: [(title: String, isStatus: Bool)] {
-        var rows: [(title: String, isStatus: Bool)] = []
+    private var menuRows: [MenuRow] {
+        var rows: [MenuRow] = []
         if hasAccess {
-            rows.append((String(localized: "Origami is on — hold \(modifiers.symbols)"), true))
+            rows.append(.status(String(localized: "Origami is on — hold \(modifiers.symbols)")))
+            rows.append(.item(String(localized: "Pause Origami")))
+            rows.append(.submenu(String(localized: "Resize Window To")))
         } else {
-            rows.append((String(localized: "Accessibility access needed"), true))
-            rows.append((SystemSettingsName.turnOn, false))
+            rows.append(.status(String(localized: "Accessibility access needed")))
+            rows.append(.item(SystemSettingsName.turnOn))
+            rows.append(.item(String(localized: "Pause Origami")))
         }
-        rows.append((String(localized: "Pause Origami"), false))
-        rows.append((String(localized: "How It Works"), false))
-        rows.append((String(localized: "Settings…"), false))
+        rows.append(.separator)
+        rows.append(.item(String(localized: "How It Works")))
+        rows.append(.item(String(localized: "Settings…")))
+        rows.append(.separator)
+        rows.append(.item(String(localized: "Quit Origami")))
         return rows
     }
 
@@ -592,21 +604,49 @@ struct MenuBarFacsimile: View {
         let shape = RoundedRectangle(cornerRadius: 8, style: .continuous)
         return VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(menuRows.enumerated()), id: \.offset) { item in
-                Text(item.element.title)
-                    .font(.system(size: 12))
-                    .foregroundColor(item.element.isStatus ? Color.secondary : Color.primary)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .frame(height: 20)
+                menuRow(item.element)
             }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 5)
-        .frame(minWidth: 190, maxWidth: 236, alignment: .leading)
+        .frame(width: 214, alignment: .leading)
         .background(shape.fill(Color(nsColor: .textBackgroundColor)))
         .overlay(shape.strokeBorder(origamiSeparator(contrast), lineWidth: 1))
         .shadow(color: Color.black.opacity(0.12), radius: 8, x: 0, y: 2)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder
+    private func menuRow(_ row: MenuRow) -> some View {
+        switch row {
+        case .status(let title):
+            menuText(title, color: .secondary)
+        case .item(let title):
+            menuText(title, color: .primary)
+        case .submenu(let title):
+            HStack(spacing: 4) {
+                menuText(title, color: .primary)
+                Image(systemName: "chevron.forward")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundColor(.secondary)
+            }
+        case .separator:
+            Rectangle()
+                .fill(origamiSeparator(contrast))
+                .frame(height: 1)
+                .padding(.vertical, 4)
+        }
+    }
+
+    private func menuText(_ title: String, color: Color) -> some View {
+        Text(title)
+            .font(.system(size: 12))
+            .foregroundColor(color)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .truncationMode(.tail)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: 19)
     }
 }
 
