@@ -18,8 +18,10 @@ be agreed before you spend time on it.
 
 ## Setup
 
-You need a Mac running macOS 13 or later, a recent Xcode, and
-[Homebrew](https://brew.sh).
+You need a Mac with a recent Xcode and [Homebrew](https://brew.sh). The app
+itself runs on macOS 12 or later: anything newer than macOS 12 has to sit behind
+`if #available` or `@available` with a fallback, and the compiler rejects it
+otherwise.
 
 ```sh
 git clone https://github.com/ArioMoniri/Origami.git

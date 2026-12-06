@@ -9,14 +9,21 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Support for macOS 12 Monterey, in the same universal app. On macOS 12 the
+  Shortcuts actions are not offered, **Open at login** uses a launch agent in
+  `~/Library/LaunchAgents` instead of a login item (Origami swaps it for the
+  login item after an upgrade to macOS 13 or later), and the settings panes use
+  the plain form layout. Built and tested on macOS 26 only: macOS 12 to 25 are
+  supported by the build but have not been run by the maintainers.
+
 - Shortcuts actions: **Pause Origami**, **Resume Origami**, **Toggle Origami**
   and **Get Origami Status**. They are available in the Shortcuts app and in
   Spotlight without any setup, run in the background, and work in Focus
-  automations.
+  automations. They need macOS 13 or later.
 - Onboarding for macOS 27.3 and later, where macOS no longer offers to add an
   app to the list itself: numbered steps for adding Origami by hand, and a
   **Reveal Origami in Finder** button for dragging it into the list. Origami
-  still continues on its own as soon as access is on. macOS 13 to 27.2 keep the
+  still continues on its own as soon as access is on. macOS 12 to 27.2 keep the
   existing flow. Written from reports about the 27.3 betas and not yet checked
   on that release.
 - Stage Manager awareness: with Stage Manager showing its strip of recent apps,
@@ -84,7 +91,7 @@ everything underneath them is new.
 
 ### Changed
 
-- Requires macOS 13 Ventura or later (was 10.12).
+- Requires macOS 12 Monterey or later (was 10.12).
 - Ships as a universal binary for Apple silicon and Intel.
 - Distributed as a signed, notarized DMG from GitHub Releases.
 - Finger travel is measured in millimetres using the trackpad's real size, so

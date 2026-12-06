@@ -23,7 +23,7 @@ cask "origami" do
 
   # Origami updates itself with Sparkle.
   auto_updates true
-  depends_on macos: ">= :ventura"
+  depends_on macos: ">= :monterey"
 
   app "Origami.app"
 
@@ -32,6 +32,7 @@ cask "origami" do
   zap trash: [
     "~/Library/Caches/com.ariomoniri.Origami",
     "~/Library/HTTPStorages/com.ariomoniri.Origami",
+    "~/Library/LaunchAgents/com.ariomoniri.Origami.login.plist",
     "~/Library/Preferences/com.ariomoniri.Origami.plist",
   ]
 end

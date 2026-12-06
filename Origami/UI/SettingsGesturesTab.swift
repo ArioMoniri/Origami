@@ -68,7 +68,7 @@ struct GestureSettingsTab: View {
                 Text("Ignored apps")
             }
         }
-        .formStyle(.grouped)
+        .origamiGroupedForm()
         .frame(width: SettingsTab.gestures.contentSize.width,
                height: SettingsTab.gestures.contentSize.height)
         .onDisappear {

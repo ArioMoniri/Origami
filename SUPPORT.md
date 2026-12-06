@@ -49,7 +49,9 @@ Choose a different combination in **Settings › Keys to hold**.
 2. In System Settings › Privacy & Security › Accessibility, select Origami and
    press the minus button.
 3. If it is listed under System Settings › General › Login Items, remove it
-   there.
+   there. On macOS 12, **Open at login** is a launch agent instead: switch it
+   off in Origami's settings before quitting, or delete
+   `~/Library/LaunchAgents/com.ariomoniri.Origami.login.plist`.
 4. To delete its preferences, run this in Terminal **before** moving the app to
    the Trash:
 

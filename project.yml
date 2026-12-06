@@ -13,7 +13,7 @@ name: Origami
 options:
   bundleIdPrefix: com.ariomoniri
   deploymentTarget:
-    macOS: "13.0"
+    macOS: "12.0"
   createIntermediateGroups: true
 
 packages:
@@ -24,7 +24,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    MACOSX_DEPLOYMENT_TARGET: "12.0"
     # Version shown to users, and the build number Sparkle compares. The release
     # workflow overrides both: MARKETING_VERSION from the tag and
     # CURRENT_PROJECT_VERSION from the commit count, so it always increases.
@@ -50,7 +50,7 @@ targets:
   Origami:
     type: application
     platform: macOS
-    deploymentTarget: "13.0"
+    deploymentTarget: "12.0"
     sources:
       - path: Origami
         excludes:
@@ -99,7 +99,7 @@ targets:
   OrigamiTests:
     type: bundle.unit-test
     platform: macOS
-    deploymentTarget: "13.0"
+    deploymentTarget: "12.0"
     sources:
       - path: OrigamiTests
     dependencies:
