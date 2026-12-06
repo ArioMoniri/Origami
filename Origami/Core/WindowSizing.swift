@@ -111,7 +111,7 @@ enum ExactSize {
     /// many apps refuse anyway.
     static let minimum = CGSize(width: 100, height: 60)
 
-    enum Problem: Equatable {
+    enum Problem: Error, Equatable {
         /// A field is empty or is not a number.
         case notANumber
         /// Below `minimum`.
