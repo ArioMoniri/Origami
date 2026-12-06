@@ -66,7 +66,7 @@ brew install --cask origami
 <tr>
 <td align="center"><img src="docs/media/onboarding-1.png" width="270" alt="Practice step"></td>
 <td align="center"><img src="docs/media/onboarding-2.png" width="270" alt="Accessibility step"></td>
-<td align="center"><img src="docs/media/settings-general.png" width="270" alt="Settings window"></td>
+<td align="center"><img src="docs/media/settings-preview.png" width="270" alt="Gestures settings: keys to hold and speed"></td>
 </tr>
 <tr>
 <td align="center"><sub>1. Practise on a sample sheet</sub></td>
