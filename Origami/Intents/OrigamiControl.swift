@@ -3,7 +3,7 @@
 import Foundation
 
 /// What Origami is doing, as Shortcuts sees it.
-enum OrigamiStatus: String, Equatable, CaseIterable {
+enum OrigamiStatus: String, Equatable, CaseIterable, Sendable {
     /// Listening for the modifier keys.
     case active
     /// Paused by the user, from the menu or from a shortcut.
