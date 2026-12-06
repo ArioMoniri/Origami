@@ -1,6 +1,12 @@
+<p align="center"><img src="docs/media/banner.png" alt="Origami: windows that follow your fingers" width="100%"></p>
+
 <h1><img src="docs/media/logo.svg" alt="" height="28"> Origami</h1>
 
 Move and resize any Mac window from the trackpad: hold two keys, then drag or pinch.
+
+![Diagram: hold Option and Command, drag one finger to move a window, pinch two fingers to resize it](docs/media/hero.gif)
+
+Watch the [30-second launch video](docs/media/launch.mp4).
 
 ![Origami moving and resizing a window with trackpad gestures](docs/media/demo.gif)
 
