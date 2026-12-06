@@ -66,6 +66,8 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Gestures settings pane no longer extends under the Dock on small screens.
+
 - A window dragged slowly towards a display above or below the current one
   stopping at the menu bar or the Dock instead of crossing over.
 - A narrow window dragged slowly towards a display to the side stopping at the

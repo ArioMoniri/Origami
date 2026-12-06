@@ -60,6 +60,22 @@ final class SettingsTabViewController: NSTabViewController {
         // Keep the title bar where it is; grow or shrink downwards.
         frame.origin.x = current.minX
         frame.origin.y = current.maxY - frame.height
+        // A tall pane must not run under the Dock or off a small screen:
+        // cap it to the space available (its form scrolls) and nudge it up.
+        if let visible = (window.screen ?? NSScreen.main)?.visibleFrame {
+            let margin: CGFloat = 12
+            let maxHeight = visible.height - margin * 2
+            if frame.height > maxHeight {
+                frame.origin.y += frame.height - maxHeight
+                frame.size.height = maxHeight
+            }
+            if frame.minY < visible.minY + margin {
+                frame.origin.y = visible.minY + margin
+            }
+            if frame.maxY > visible.maxY {
+                frame.origin.y = visible.maxY - frame.height
+            }
+        }
         if frame != current {
             window.setFrame(frame, display: true, animate: animated && window.isVisible)
         }
