@@ -16,6 +16,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private var isMenuOpen = false
     private var resumeTimer: Timer?
     private var finishObserver: NSObjectProtocol?
+    private var externalPauseObserver: NSObjectProtocol?
 
     init(env: UIEnvironment) {
         self.env = env
@@ -59,11 +60,25 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             self?.pulse()
         }
 
+        // A shortcut that pauses or resumes replaces a timed pause started
+        // here, so the timer must not flip the state back later.
+        externalPauseObserver = NotificationCenter.default.addObserver(
+            forName: .origamiPauseSetExternally,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.resumeTimer?.invalidate()
+            self?.resumeTimer = nil
+        }
+
         stateChanged()
     }
 
     deinit {
         resumeTimer?.invalidate()
+        if let externalPauseObserver {
+            NotificationCenter.default.removeObserver(externalPauseObserver)
+        }
         if let finishObserver {
             NotificationCenter.default.removeObserver(finishObserver)
         }
