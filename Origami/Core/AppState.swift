@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import Combine
+import CoreGraphics
+import Foundation
+
+/// Live, non-persistent state the UI observes. Mutate on the main thread only.
+final class AppState: ObservableObject {
+    /// Whether macOS currently lets Origami move other apps' windows.
+    @Published var hasAccessibilityAccess = false
+    /// `false` on Macs with no trackpad attached.
+    @Published var hasTrackpad = true
+    /// The modifier combo is held and Origami is listening for fingers.
+    @Published var isArmed = false
+    /// The gesture in progress, if any. Drives the HUD.
+    @Published var activeGesture: GestureKind?
+    /// Normalized finger positions for the HUD, bottom-left origin.
+    @Published var hudTouches: [CGPoint] = []
+    /// Frame of the window being manipulated, AX coordinates (top-left origin).
+    @Published var targetFrame: CGRect?
+    /// Snap zone the window would land in if released now.
+    @Published var pendingSnap: SnapTarget?
+    /// Set once after an update so the menu can show a quiet "what's new" row.
+    @Published var justUpdatedToVersion: String?
+}
+
+/// Services the UI needs from the rest of the app. The app delegate owns the
+/// real implementation; previews and tests can pass a stub.
+protocol AppActions: AnyObject {
+    func showOnboarding()
+    func showSettings()
+    func showAbout()
+    func checkForUpdates()
+    /// `false` in builds where updates are handled elsewhere (Mac App Store).
+    var canCheckForUpdates: Bool { get }
+    var automaticallyChecksForUpdates: Bool { get set }
+    func quit()
+}
+
+/// Launch-at-login, abstracted so it can be stubbed.
+protocol LoginItemControlling: AnyObject {
+    var isEnabled: Bool { get }
+    /// Returns the state after the change; throws if macOS refused it.
+    @discardableResult func setEnabled(_ enabled: Bool) throws -> Bool
+}
