@@ -278,14 +278,12 @@ volume and the window background.
 
 ## Homebrew cask
 
-`packaging/homebrew/origami.rb` is a cask template. To offer
-`brew install --cask origami` from your own tap:
+`Casks/origami.rb` in this repository is the cask, and the repository itself
+is the tap: users run `brew tap ariomoniri/origami https://github.com/ArioMoniri/Origami`
+and then `brew install --cask origami`.
 
-1. Create a public repository named `ArioMoniri/homebrew-tap`.
-2. Copy the template to `Casks/origami.rb` in it.
-3. Set `version`, and set `sha256` to the value printed in the summary of the
-   Release workflow run (or run `shasum -a 256 Origami-2.0.0.dmg`).
-4. Users then run `brew install --cask ariomoniri/tap/origami`.
+After a release, set `version` in that file, and set `sha256` to the value
+printed in the summary of the Release workflow run.
 
 Because Origami updates itself, the cask declares `auto_updates true` and
 only needs touching when you want new installs to start from a newer version.

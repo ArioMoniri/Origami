@@ -48,14 +48,14 @@ jobs:
         run: make project
 
       - name: Build (Debug)
-        run: make build
+        run: make build 2>&1 | scripts/ci-annotate.sh
 
       - name: Test
-        run: make test
+        run: make test 2>&1 | scripts/ci-annotate.sh
 
       - name: Build (Release, universal)
         run: |
-          make build CONFIGURATION=Release
+          make build CONFIGURATION=Release 2>&1 | scripts/ci-annotate.sh
           archs="$(lipo -archs build/DerivedData/Build/Products/Release/Origami.app/Contents/MacOS/Origami)"
           echo "architectures: $archs"
           [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]

@@ -39,7 +39,7 @@ Ticked items are in the 2.0 development branch.
 
 - [ ] Single-axis resize (width only or height only)
 - [ ] Mouse fallback: hold the modifier keys and move the mouse, for Macs without a trackpad
-- [ ] Homebrew cask
+- [x] Homebrew cask (tap served from this repository)
 - [ ] Localisation with String Catalogs
 - [ ] Richer snap targets with a preview outline (for example thirds)
 
