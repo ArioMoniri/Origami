@@ -138,10 +138,9 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
             } else if left >= leftEdge {
                 frame.origin.x = left
             } else {
-                // No room on either side: take the edge that hides less.
-                let roomRight = visible.maxX - settings.maxX
-                let roomLeft = settings.minX - visible.minX
-                frame.origin.x = roomRight >= roomLeft ? rightEdge : leftEdge
+                // No room on either side. The switches are on the right of
+                // System Settings, so overlap its sidebar instead.
+                frame.origin.x = leftEdge
             }
             let centred = settings.midY - frame.height / 2
             frame.origin.y = min(max(centred, visible.minY + margin), visible.maxY - frame.height - margin)
