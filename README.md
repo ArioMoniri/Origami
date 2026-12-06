@@ -64,6 +64,8 @@ A few details:
 
 ## Permissions
 
+<p align="center"><img src="docs/media/onboarding-2.png" alt="The first-launch window asking for Accessibility access" width="420"></p>
+
 Origami needs one permission: **Accessibility** (System Settings › Privacy &
 Security › Accessibility). macOS requires it before any app may move or resize
 windows that belong to other apps. There is no narrower permission for this.
@@ -90,6 +92,11 @@ it to. The source is all here, and the release builds are produced from it by
 the public workflow described in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Settings
+
+<p align="center">
+<img src="docs/media/settings-gestures.png" alt="The Gestures tab of Settings: keys to hold, speed, snapping and ignored apps" width="320">
+<img src="docs/media/menu.png" alt="The menu bar menu, with Pause, Ignore, How It Works and Settings" width="260">
+</p>
 
 Open **Settings…** from the menu-bar icon.
 

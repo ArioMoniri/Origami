@@ -37,6 +37,10 @@ FOLD_LIGHT = (255, 255, 255)      # mountain side of a crease
 INK = (72, 68, 62)                # caption
 INK_SOFT = (150, 143, 131)        # arrow
 
+PLATE = (122, 116, 106)           # behind the icon names; see label_plates()
+PLATE_SIZE = (132, 28)            # points
+PLATE_OFFSET = 81                 # icon centre to the middle of its name
+
 CAPTION = "Drag Origami to Applications"
 
 FONT_CANDIDATES = [
@@ -164,11 +168,31 @@ def caption(image: Image.Image, scale: float) -> None:
     )
 
 
+def label_plates(image: Image.Image, scale: float) -> None:
+    """A mid-tone plate under each icon's name.
+
+    Finder draws the names in black in the light appearance and in white in
+    the dark one, and has no setting for it. On bare paper the white names
+    disappear, so each sits on a plate dark enough for white text and light
+    enough for black (both about 4.5:1).
+    """
+    draw = ImageDraw.Draw(image)
+    w, h = PLATE_SIZE
+    for cx, cy in (APP_CENTER, APPS_CENTER):
+        y = cy + PLATE_OFFSET
+        draw.rounded_rectangle(
+            ((cx - w / 2) * scale, (y - h / 2) * scale, (cx + w / 2) * scale, (y + h / 2) * scale),
+            radius=h / 2 * scale,
+            fill=PLATE,
+        )
+
+
 def render(factor: int) -> Image.Image:
     scale = factor * SUPERSAMPLE
     image = paper(WIDTH * scale, HEIGHT * scale)
     image = folds(image, scale)
     arrow(image, scale)
+    label_plates(image, scale)
     caption(image, scale)
     image = image.convert("RGB").resize((WIDTH * factor, HEIGHT * factor), Image.LANCZOS)
     return image

@@ -80,3 +80,6 @@ scripts/dmg/background.tiff
 
 .DS_Store
 __pycache__/
+
+## Coverage data written when the app binary is run directly
+*.profraw
