@@ -38,6 +38,10 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   switch on there.
 - The keys to hold can be changed on the practice step of onboarding: click the
   key caps to choose another combination.
+- The menu item that ignores the app you were just in now reads **Turn Off in
+  "App"** (and **Turn Back On in "App"** once it is ignored), with a tooltip
+  that says what it does. It is no longer offered for System Settings, the
+  login window, other system agents or background apps.
 - The one-line descriptions under the gesture settings are reworded to start
   with what to do.
 - The last onboarding step shows Origami's menu open under its menu bar icon

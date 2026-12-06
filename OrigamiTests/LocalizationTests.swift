@@ -205,7 +205,8 @@ final class LocalizationTests: XCTestCase {
             "Hold \(text) and touch the trackpad over a window.",
             "Hold \(text) here to test.",
             "Origami is on — hold \(text)",
-            "Ignore “\(text)”",
+            "Turn Off in “\(text)”",
+            "Turn Back On in “\(text)”",
             "What's New in \(text)",
         ]
         for resource in resources {

@@ -183,7 +183,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         guard let app, let bundleID = app.bundleIdentifier else { return }
         guard bundleID != Bundle.main.bundleIdentifier,
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
-        state.frontmostApp = (bundleID: bundleID, name: app.localizedName ?? bundleID)
+        state.frontmostApp = (bundleID: bundleID,
+                              name: app.localizedName ?? bundleID,
+                              isRegular: app.activationPolicy == .regular)
     }
 
     private func playDemo() {

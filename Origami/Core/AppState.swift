@@ -28,9 +28,10 @@ final class AppState: ObservableObject {
     @Published var isPracticing = false
     /// Gesture deltas for the onboarding practice sheet. Sent on the main thread.
     let practiceUpdates = PassthroughSubject<GestureUpdate, Never>()
-    /// Bundle identifier and name of the app that was frontmost before the
-    /// menu opened, for the "Ignore <app>" menu row.
-    @Published var frontmostApp: (bundleID: String, name: String)?
+    /// The app that was frontmost before the menu opened, for the menu row
+    /// that switches Origami off in it (see `IgnoreSuggestion`). `isRegular`
+    /// is false for background and menu-bar-only apps.
+    @Published var frontmostApp: (bundleID: String, name: String, isRegular: Bool)?
 }
 
 /// Services the UI needs from the rest of the app. The app delegate owns the

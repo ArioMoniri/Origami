@@ -112,6 +112,10 @@ for when your hand is already on the mouse.
 
 This is useful for apps that use the same keys themselves.
 
+The Origami menu offers a shortcut for the app you were just in: **Turn Off in
+"App"** adds it to this list, and **Turn Back On in "App"** takes it off again.
+The row is not shown for System Settings, the login window or background apps.
+
 ## Gesture indicator
 
 *Settings › General › Show gesture indicator*

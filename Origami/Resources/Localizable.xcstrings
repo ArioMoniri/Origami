@@ -4356,71 +4356,6 @@
         }
       }
     },
-    "Ignore “%@”" : {
-      "comment" : "Menu item. %@ is the name of the frontmost app.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تجاهل «⁨%@⁩»"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ ignorieren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignore “%@”"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignorar “%@”"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نادیده گرفتن «⁨%@⁩»"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignorer « %@ »"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignora “%@”"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@”を無視"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” Uygulamasını Yok Say"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "忽略“%@”"
-          }
-        }
-      }
-    },
     "Ignored apps" : {
       "comment" : "Section title.",
       "localizations" : {
@@ -7151,6 +7086,71 @@
         }
       }
     },
+    "Origami is leaving this app's windows alone. Change it any time in Settings › Gestures › Ignored apps." : {
+      "comment" : "Tooltip of the menu item Turn Back On in app. Settings, Gestures and Ignored apps are Origami's own names.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يترك Origami حاليًا نوافذ هذا التطبيق وشأنها. يمكنك تغيير ذلك متى شئت من الإعدادات › الإيماءات › التطبيقات المتجاهَلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami lässt die Fenster dieser App derzeit in Ruhe. Jederzeit änderbar unter Einstellungen › Gesten › Ignorierte Apps."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami is leaving this app's windows alone. Change it any time in Settings › Gestures › Ignored apps."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami está dejando en paz las ventanas de esta app. Cámbialo cuando quieras en Ajustes › Gestos › Apps ignoradas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami اکنون به پنجره‌های این برنامه کاری ندارد. هر وقت خواستید در تنظیمات › حرکت‌ها › برنامه‌های نادیده‌گرفته تغییرش دهید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ne touche pas aux fenêtres de cette app. Modifiable à tout moment dans Réglages › Gestes › Apps ignorées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami sta lasciando stare le finestre di questa app. Puoi cambiarlo quando vuoi in Impostazioni › Gesti › App ignorate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiはこのアプリのウインドウに触れていません。“設定”›“ジェスチャ”›“無視するアプリ”でいつでも変更できます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami şu anda bu uygulamanın pencerelerine dokunmuyor. Ayarlar › Hareketler › Yok sayılan uygulamalar’dan istediğiniz zaman değiştirebilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 目前不处理此 App 的窗口。可随时在“设置”›“手势”›“忽略的 App”中更改。"
+          }
+        }
+      }
+    },
     "Origami is on — hold %@" : {
       "comment" : "Disabled menu item showing the state. %@ is the key glyphs.",
       "localizations" : {
@@ -7667,6 +7667,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "首次按住 %@ 时，Origami 会再次请求权限。在此之前它不会打扰你。"
+          }
+        }
+      }
+    },
+    "Origami will leave this app's windows alone. Change it any time in Settings › Gestures › Ignored apps." : {
+      "comment" : "Tooltip of the menu item Turn Off in app. Settings, Gestures and Ignored apps are Origami's own names.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيترك Origami نوافذ هذا التطبيق وشأنها. يمكنك تغيير ذلك متى شئت من الإعدادات › الإيماءات › التطبيقات المتجاهَلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami lässt die Fenster dieser App in Ruhe. Jederzeit änderbar unter Einstellungen › Gesten › Ignorierte Apps."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami will leave this app's windows alone. Change it any time in Settings › Gestures › Ignored apps."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami dejará en paz las ventanas de esta app. Cámbialo cuando quieras en Ajustes › Gestos › Apps ignoradas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami به پنجره‌های این برنامه کاری نخواهد داشت. هر وقت خواستید در تنظیمات › حرکت‌ها › برنامه‌های نادیده‌گرفته تغییرش دهید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ne touchera plus aux fenêtres de cette app. Modifiable à tout moment dans Réglages › Gestes › Apps ignorées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami lascerà stare le finestre di questa app. Puoi cambiarlo quando vuoi in Impostazioni › Gesti › App ignorate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiはこのアプリのウインドウに触れなくなります。“設定”›“ジェスチャ”›“無視するアプリ”でいつでも変更できます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami bu uygulamanın pencerelerine dokunmaz. Ayarlar › Hareketler › Yok sayılan uygulamalar’dan istediğiniz zaman değiştirebilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 将不再处理此 App 的窗口。可随时在“设置”›“手势”›“忽略的 App”中更改。"
           }
         }
       }
@@ -11177,6 +11242,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "右上角"
+          }
+        }
+      }
+    },
+    "Turn Back On in “%@”" : {
+      "comment" : "Menu item. Switches Origami back on in an app it was ignoring. %@ is the app's name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التشغيل في «⁦%@⁩»"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In „%@“ wieder einschalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Back On in “%@”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a activar en «%@»"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روشن کردن دوباره در «⁦%@⁩»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réactiver dans « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riattiva in “%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”で再びオンにする"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” İçinde Yeniden Aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“%@”中重新打开"
+          }
+        }
+      }
+    },
+    "Turn Off in “%@”" : {
+      "comment" : "Menu item. Switches Origami off in the app the user was just in. %@ is the app's name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف في «⁦%@⁩»"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In „%@“ ausschalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off in “%@”"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar en «%@»"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خاموش کردن در «⁦%@⁩»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver dans « %@ »"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva in “%@”"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”でオフにする"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” İçinde Kapat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“%@”中关闭"
           }
         }
       }

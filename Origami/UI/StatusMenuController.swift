@@ -190,11 +190,16 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         // 3. Ignore the frontmost app
         if let app = env.state.frontmostApp,
-           !app.bundleID.isEmpty,
-           app.bundleID != Bundle.main.bundleIdentifier {
-            let ignore = actionItem(String(localized: "Ignore “\(app.name)”"), #selector(toggleIgnore(_:)))
-            ignore.representedObject = app.bundleID
-            ignore.state = env.settings.excludedBundleIDs.contains(app.bundleID) ? .on : .off
+           let suggestion = IgnoreSuggestion.suggestion(bundleID: app.bundleID,
+                                                        name: app.name,
+                                                        isRegularApp: app.isRegular,
+                                                        ownBundleID: Bundle.main.bundleIdentifier,
+                                                        excluded: env.settings.excludedBundleIDs) {
+            // The title says which way the row goes, so it carries no
+            // checkmark: a tick beside "Turn Back On" would read as "on".
+            let ignore = actionItem(suggestion.title, #selector(toggleIgnore(_:)))
+            ignore.representedObject = suggestion.bundleID
+            ignore.toolTip = suggestion.toolTip
             menu.addItem(ignore)
         }
 
@@ -267,7 +272,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         } else {
             list.append(bundleID)
         }
-        env.settings.excludedBundleIDs = list
+        if list != env.settings.excludedBundleIDs {
+            env.settings.excludedBundleIDs = list
+        }
     }
 
     @objc private func showWhatsNew(_ sender: Any?) {
