@@ -297,7 +297,6 @@ trackpad, launch with `-OrigamiDemo YES`. More in [CONTRIBUTING.md](CONTRIBUTING
 - [Roadmap](ROADMAP.md) and how Origami compares with other window tools
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Security](SECURITY.md)
-- [30-second video](docs/media/launch.mp4)
 
 ## Credits
 

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Draw the Origami DMG window background.
 
-Writes background.png (660x400) and background@2x.png (1320x800) next to this
+Writes background.png (680x420) and background@2x.png (1360x840) next to this
 script. build-dmg.sh combines the two into the multi-representation
 background.tiff that Finder needs for a sharp Retina background:
 
     tiffutil -cathidpicheck background.png background@2x.png -out background.tiff
 
-The layout is in points and must match build-dmg.sh: 660x400 window, 128 pt
-icons centred at (165, 200) for Origami.app and (495, 200) for Applications.
-Nothing important is drawn in the bottom 40 pt, because the window title bar
-takes about 28 pt of the window height.
+The layout is in points and must match build-dmg.sh: a 680x448 window (the
+title bar takes 28 pt, leaving 680x420 for this picture), 128 pt icons centred
+at (180, 232) for Origami.app and (500, 232) for Applications. Nothing
+important is drawn in the bottom 50 pt, so a Finder path bar or status bar can
+cover it without hiding anything.
 
 Requires Pillow:  python3 -m pip install Pillow
 """
@@ -24,9 +25,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-WIDTH, HEIGHT = 660, 400          # points
-APP_CENTER = (165, 200)
-APPS_CENTER = (495, 200)
+WIDTH, HEIGHT = 680, 420          # points
+APP_CENTER = (180, 232)
+APPS_CENTER = (500, 232)
 ICON_SIZE = 128
 SUPERSAMPLE = 2                   # draw each output at 2x, then downsample
 
@@ -37,11 +38,11 @@ FOLD_LIGHT = (255, 255, 255)      # mountain side of a crease
 INK = (72, 68, 62)                # caption
 INK_SOFT = (150, 143, 131)        # arrow
 
-PLATE = (122, 116, 106)           # behind the icon names; see label_plates()
-PLATE_SIZE = (132, 28)            # points
-PLATE_OFFSET = 81                 # icon centre to the middle of its name
+ACCENT = (198, 86, 58)            # vermilion, used once
+TILE_SIZE = 184                   # the soft tile each icon sits on
 
 CAPTION = "Drag Origami to Applications"
+SUBCAPTION = "Then open it and hold Option + Command over any window"
 
 FONT_CANDIDATES = [
     # macOS
@@ -49,6 +50,7 @@ FONT_CANDIDATES = [
     "/System/Library/Fonts/HelveticaNeue.ttc",
     "/System/Library/Fonts/Helvetica.ttc",
     # Linux
+    "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf",
     "/usr/share/fonts/opentype/inter/Inter-Medium.otf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -128,71 +130,93 @@ def folds(image: Image.Image, scale: float) -> Image.Image:
         calm_draw.ellipse(
             (pt(cx - r, cy - r + 8), pt(cx + r, cy + r + 8)), fill=0
         )
-    calm_draw.rounded_rectangle((pt(170, 44), pt(490, 100)), radius=28 * scale, fill=0)
-    calm_draw.rounded_rectangle((pt(238, 176), pt(422, 224)), radius=24 * scale, fill=0)
+    calm_draw.rounded_rectangle((pt(120, 40), pt(560, 118)), radius=30 * scale, fill=0)
+    calm_draw.rounded_rectangle((pt(250, 170), pt(430, 250)), radius=30 * scale, fill=0)
     calm = calm.filter(ImageFilter.GaussianBlur(14 * scale))
     alpha = Image.composite(layer.getchannel("A"), Image.new("L", image.size, 0), calm)
     layer.putalpha(alpha)
     return Image.alpha_composite(image.convert("RGBA"), layer)
 
 
+def tiles(image: Image.Image, scale: float) -> Image.Image:
+    """A soft raised tile under each icon, so the pair reads as two places."""
+    base = image.convert("RGBA")
+    shadow = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow)
+    top = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    tdraw = ImageDraw.Draw(top)
+    half = TILE_SIZE / 2
+    for cx, cy in (APP_CENTER, APPS_CENTER):
+        cy = cy + 10                      # the icon name sits below the icon
+        box = ((cx - half) * scale, (cy - half) * scale, (cx + half) * scale, (cy + half) * scale)
+        lower = (box[0], box[1] + 6 * scale, box[2], box[3] + 6 * scale)
+        sdraw.rounded_rectangle(lower, radius=34 * scale, fill=(96, 84, 62, 46))
+        tdraw.rounded_rectangle(box, radius=34 * scale, fill=(255, 253, 248, 150),
+                                outline=(255, 255, 255, 220), width=max(1, round(scale)))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(12 * scale))
+    return Image.alpha_composite(Image.alpha_composite(base, shadow), top)
+
+
 def arrow(image: Image.Image, scale: float) -> None:
+    """A dashed arc from the app to the folder, like the path of a thrown plane."""
     draw = ImageDraw.Draw(image)
-    y = APP_CENTER[1]
-    x0 = APP_CENTER[0] + ICON_SIZE / 2 + 36
-    x1 = APPS_CENTER[0] - ICON_SIZE / 2 - 36
-    stroke = round(2.5 * scale)
-    head = 9
+    y = APP_CENTER[1] + 4
+    x0 = APP_CENTER[0] + TILE_SIZE / 2 + 16
+    x1 = APPS_CENTER[0] - TILE_SIZE / 2 - 16
+    cx, cy = (x0 + x1) / 2, y - 44
+    stroke = round(2.6 * scale)
 
-    def pt(px: float, py: float):
-        return (px * scale, py * scale)
+    def at(t: float):
+        u = 1 - t
+        return (u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y + 2 * u * t * cy + t * t * y)
 
-    draw.line([pt(x0, y), pt(x1, y)], fill=INK_SOFT, width=stroke)
-    draw.line(
-        [pt(x1 - head, y - head), pt(x1, y), pt(x1 - head, y + head)],
-        fill=INK_SOFT,
-        width=stroke,
-        joint="curve",
-    )
+    steps = 240
+    points = [at(i / steps) for i in range(steps + 1)]
+    dash, gap = 9.0, 7.0
+    travelled, pen_down, start = 0.0, True, points[0]
+    for a, b in zip(points, points[1:]):
+        seg = math.hypot(b[0] - a[0], b[1] - a[1])
+        travelled += seg
+        limit = dash if pen_down else gap
+        if travelled >= limit:
+            if pen_down:
+                draw.line([(start[0] * scale, start[1] * scale), (b[0] * scale, b[1] * scale)],
+                          fill=INK_SOFT, width=stroke)
+            pen_down, travelled, start = not pen_down, 0.0, b
+    # arrowhead along the curve's end direction
+    ex, ey = points[-1]
+    px, py = points[-8]
+    ang = math.atan2(ey - py, ex - px)
+    head = 11
+    for side in (-1, 1):
+        hx = ex - head * math.cos(ang + side * 0.5)
+        hy = ey - head * math.sin(ang + side * 0.5)
+        draw.line([(hx * scale, hy * scale), (ex * scale, ey * scale)], fill=ACCENT, width=stroke)
     r = stroke / 2
-    for px, py in ((x0, y), (x1 - head, y - head), (x1 - head, y + head), (x1, y)):
-        cx, cy = pt(px, py)
-        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=INK_SOFT)
+    draw.ellipse((ex * scale - r, ey * scale - r, ex * scale + r, ey * scale + r), fill=ACCENT)
 
 
 def caption(image: Image.Image, scale: float) -> None:
     draw = ImageDraw.Draw(image)
-    font = load_font(19 * scale)
-    draw.text(
-        (WIDTH / 2 * scale, 72 * scale), CAPTION, font=font, fill=INK, anchor="mm"
-    )
-
-
-def label_plates(image: Image.Image, scale: float) -> None:
-    """A mid-tone plate under each icon's name.
-
-    Finder draws the names in black in the light appearance and in white in
-    the dark one, and has no setting for it. On bare paper the white names
-    disappear, so each sits on a plate dark enough for white text and light
-    enough for black (both about 4.5:1).
-    """
-    draw = ImageDraw.Draw(image)
-    w, h = PLATE_SIZE
-    for cx, cy in (APP_CENTER, APPS_CENTER):
-        y = cy + PLATE_OFFSET
-        draw.rounded_rectangle(
-            ((cx - w / 2) * scale, (y - h / 2) * scale, (cx + w / 2) * scale, (y + h / 2) * scale),
-            radius=h / 2 * scale,
-            fill=PLATE,
-        )
+    draw.text((WIDTH / 2 * scale, 66 * scale), CAPTION, font=load_font(23 * scale),
+              fill=INK, anchor="mm")
+    small = None
+    for candidate in ("/usr/share/fonts/opentype/inter/Inter-Regular.otf",
+                      "/System/Library/Fonts/SFNS.ttf"):
+        if Path(candidate).exists():
+            small = ImageFont.truetype(candidate, round(12.5 * scale))
+            break
+    small = small or load_font(12.5 * scale)
+    draw.text((WIDTH / 2 * scale, 95 * scale), SUBCAPTION, font=small,
+              fill=INK_SOFT, anchor="mm")
 
 
 def render(factor: int) -> Image.Image:
     scale = factor * SUPERSAMPLE
     image = paper(WIDTH * scale, HEIGHT * scale)
     image = folds(image, scale)
+    image = tiles(image, scale)
     arrow(image, scale)
-    label_plates(image, scale)
     caption(image, scale)
     image = image.convert("RGB").resize((WIDTH * factor, HEIGHT * factor), Image.LANCZOS)
     return image

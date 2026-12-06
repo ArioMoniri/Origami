@@ -41,13 +41,14 @@ DMG_ASSETS="$ROOT/scripts/dmg"
 ENTITLEMENTS="$ROOT/Origami/Resources/Origami.entitlements"
 
 # Window layout, in points. Must match scripts/dmg/make-background.py.
-WINDOW_WIDTH=660
-WINDOW_HEIGHT=400
+# The window is 28 pt taller than the picture: that is the title bar.
+WINDOW_WIDTH=680
+WINDOW_HEIGHT=448
 ICON_SIZE=128
-APP_ICON_X=165
-APP_ICON_Y=200
-APPLICATIONS_X=495
-APPLICATIONS_Y=200
+APP_ICON_X=180
+APP_ICON_Y=232
+APPLICATIONS_X=500
+APPLICATIONS_Y=232
 
 IDENTITY="${DEVELOPER_ID_IDENTITY:-}"
 REQUIRE_SIGNING="${REQUIRE_SIGNING:-0}"
