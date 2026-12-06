@@ -189,6 +189,11 @@ rm ~/Desktop/DeveloperID.p12 ~/Desktop/sparkle_private_key.txt ~/Downloads/AuthK
    git tag v2.0.0 && git push --tags
    ```
 
+   Without a local checkout, push a branch named `release/v2.0.0` at the commit to
+   release instead (GitHub's branch menu can create it). The workflow then creates
+   the tag itself. Delete the branch afterwards.
+
+
 3. Watch the **Release** workflow under the repository's **Actions** tab. It
    takes roughly ten to fifteen minutes, most of it waiting for Apple's notary
    service. It:
