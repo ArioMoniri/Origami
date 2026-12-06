@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Draw the Origami DMG window background.
 
-Writes background.png (680x440) and background@2x.png (1360x880) next to this
+Writes background.png (680x420) and background@2x.png (1360x840) next to this
 script. build-dmg.sh combines the two into the multi-representation
 background.tiff that Finder needs for a sharp Retina background:
 
     tiffutil -cathidpicheck background.png background@2x.png -out background.tiff
 
-The layout is in points and must match build-dmg.sh: a 680x468 window (the
-title bar takes 28 pt, leaving 680x440 for this picture), 128 pt icons centred
+The layout is in points and must match build-dmg.sh: a 680x448 window (the
+title bar takes 28 pt, leaving 680x420 for this picture), 128 pt icons centred
 at (180, 232) for Origami.app and (500, 232) for Applications. Nothing
-important is drawn in the bottom 60 pt, so a Finder path bar or status bar can
+important is drawn in the bottom 50 pt, so a Finder path bar or status bar can
 cover it without hiding anything.
 
 Requires Pillow:  python3 -m pip install Pillow
@@ -25,7 +25,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-WIDTH, HEIGHT = 680, 440          # points
+WIDTH, HEIGHT = 680, 420          # points
 APP_CENTER = (180, 232)
 APPS_CENTER = (500, 232)
 ICON_SIZE = 128
