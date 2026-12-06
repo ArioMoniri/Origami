@@ -287,15 +287,21 @@ jobs:
           APPCAST_PATH: ${{ steps.appcast.outputs.appcast_path }}
           SHA256: ${{ steps.dmg.outputs.sha256 }}
         run: |
+          # A second copy under a fixed name, so that
+          #   releases/latest/download/Origami.dmg
+          # always downloads the newest release. The appcast keeps pointing
+          # at the versioned file.
+          STABLE_DMG="$RUNNER_TEMP/Origami.dmg"
+          cp "$DMG_PATH" "$STABLE_DMG"
           if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
             # Re-run for a tag that already has a release: replace the assets.
-            gh release upload "$TAG" "$DMG_PATH" "$APPCAST_PATH" --repo "$REPO" --clobber
+            gh release upload "$TAG" "$DMG_PATH" "$STABLE_DMG" "$APPCAST_PATH" --repo "$REPO" --clobber
           else
             flags=(--title "Origami $VERSION" --generate-notes --target "$GITHUB_SHA")
             [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease)
             # gh uploads the assets before it publishes the release, so
             # "latest" never points at a release without its appcast.
-            gh release create "$TAG" "$DMG_PATH" "$APPCAST_PATH" --repo "$REPO" "${flags[@]}"
+            gh release create "$TAG" "$DMG_PATH" "$STABLE_DMG" "$APPCAST_PATH" --repo "$REPO" "${flags[@]}"
           fi
           {
             echo "### Origami $VERSION"
