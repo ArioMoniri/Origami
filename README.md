@@ -40,8 +40,16 @@ brew tap ariomoniri/origami https://github.com/ArioMoniri/Origami
 ```
 
 ```bash
+brew trust ariomoniri/origami
+```
+
+```bash
 brew install --cask origami
 ```
+
+The `brew trust` step is needed on current Homebrew, which does not load casks
+from a third-party tap until you trust it. Older Homebrew versions do not have
+that command; skip it there.
 
 ## Usage
 
@@ -126,7 +134,7 @@ Open **Settings…** from the menu-bar icon.
 | Move speed, Resize speed | How far a window travels for a given finger movement, set separately for each gesture. |
 | Snap to edges | Fill a half, a quarter or the whole screen when a window is released against an edge. Off by default. |
 | Bring window to front | Raise the window you are moving. Turn it off to rearrange background windows without changing focus. |
-| Gesture indicator | The small on-screen label shown during a gesture. |
+| Gesture indicator | The small on-screen label shown during a gesture. On a MacBook with a notch it can appear in the notch instead: choose Automatic, Floating only or Off. |
 | Haptic feedback | A light tap on Force Touch trackpads, for example when a window reaches a snap zone. |
 | Ignored apps | Apps Origami leaves alone. Useful for games, virtual machines and remote-desktop clients. |
 | Open at login | Start Origami when you log in. |
@@ -179,6 +187,12 @@ edges** is separate from the tiling built into macOS.
 **Can I pause Origami automatically?**
 Yes. Use the **Pause Origami** and **Resume Origami** actions in the Shortcuts
 app, for instance in a Focus automation.
+
+**Why does the indicator sometimes float instead of sitting in the notch?**
+The notch is used only for windows on the built-in display of a MacBook that
+has one. On an external display, or while an app is in full screen, the
+floating label is shown instead. To always use the floating label, set
+**Gesture indicator** to **Floating only** in Settings › General.
 
 **How do I uninstall it or revoke its access?**
 Quit Origami from its menu and move it to the Trash. To revoke access without

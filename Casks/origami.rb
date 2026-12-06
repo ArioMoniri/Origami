@@ -1,6 +1,7 @@
 # Homebrew cask for Origami, served from this repository as a tap:
 #
 #   brew tap ariomoniri/origami https://github.com/ArioMoniri/Origami
+#   brew trust ariomoniri/origami      (current Homebrew only)
 #   brew install --cask origami
 #
 # After a release, set `version` and `sha256` (the SHA-256 is printed in the

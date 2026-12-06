@@ -52,14 +52,16 @@ struct HUDCapsuleView: View {
     }
 }
 
-/// The small label that follows the window being moved or resized, and the
-/// translucent preview of where it would snap. Purely visual: both panels
-/// ignore the mouse and never become key.
+/// The small label that follows the window being moved or resized, the pill
+/// that replaces it on a display with a notch, and the translucent preview of
+/// where the window would snap. Purely visual: every panel ignores the mouse
+/// and never becomes key.
 final class HUDController {
     private static let panelSize = NSSize(width: 320, height: 48)
 
     private let env: UIEnvironment
     private let model = HUDModel()
+    private let notch = NotchHUDPresenter()
     private var cancellables = Set<AnyCancellable>()
     private var hideWork: DispatchWorkItem?
     private var orderOutWork: DispatchWorkItem?
@@ -92,9 +94,19 @@ final class HUDController {
         Publishers.CombineLatest4(env.state.$activeGesture,
                                   env.state.$targetFrame,
                                   env.state.$pendingSnap,
-                                  env.settings.$showHUD)
-            .sink { [weak self] gesture, frame, snap, enabled in
-                self?.update(gesture: gesture, axFrame: frame, snap: snap, enabled: enabled)
+                                  env.settings.$hudStyle)
+            .sink { [weak self] gesture, frame, snap, style in
+                self?.update(gesture: gesture, axFrame: frame, snap: snap, style: style)
+            }
+            .store(in: &cancellables)
+
+        // `dropFirst` skips the value stored at launch: only a change made
+        // while running is worth confirming.
+        env.settings.$isPaused
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] paused in
+                self?.confirmPause(paused)
             }
             .store(in: &cancellables)
     }
@@ -123,31 +135,77 @@ final class HUDController {
 
     // MARK: Updates
 
-    private func update(gesture: GestureKind?, axFrame: CGRect?, snap: SnapTarget?, enabled: Bool) {
-        guard enabled, let gesture, let axFrame, !axFrame.isEmpty else {
-            hide(immediately: !enabled)
+    private func update(gesture: GestureKind?, axFrame: CGRect?, snap: SnapTarget?, style: HUDStyle) {
+        guard style != .off, let gesture, let axFrame, !axFrame.isEmpty else {
+            hide(immediately: style == .off)
+            if style == .off {
+                notch.closeImmediately()
+            } else {
+                // The same 0.4 s linger as the floating label.
+                notch.close(after: 0.4)
+            }
             return
         }
 
+        let frame = HUDController.appKitRect(fromAX: axFrame)
+        let screens = NSScreen.screens
+        let displays = screens.map(DisplayGeometry.init(screen:))
+        let screen = HUDController.screen(containing: frame, screens: screens, displays: displays)
+
+        let symbolName: String
+        let text: String
+        switch gesture {
+        case .move:
+            symbolName = "arrow.up.and.down.and.arrow.left.and.right"
+            text = String(localized: "Move")
+        case .resize:
+            symbolName = "arrow.up.left.and.arrow.down.right"
+            text = "\(Int(axFrame.width.rounded())) × \(Int(axFrame.height.rounded()))"
+        }
+
+        let placement = NotchLayout.gesturePlacement(style: style,
+                                                     windowFrame: frame,
+                                                     displays: displays,
+                                                     isFullScreen: HUDController.isFullScreenActive)
+        var shownInNotch = false
+        if case .notch(let index) = placement {
+            // The pill is not next to the window, so it also names the snap
+            // zone the window is about to land in.
+            let label = snap.map(HUDController.notchLabel(for:)) ?? (symbolName, text)
+            shownInNotch = notch.show(symbolName: label.0, text: label.1, on: displays[index])
+        }
+
+        if shownInNotch {
+            hideLabel(immediately: true)
+        } else {
+            notch.closeImmediately()
+            showLabel(symbolName: symbolName, text: text, for: frame, on: screen)
+        }
+
+        // Snap preview.
+        if let snap, let screen {
+            let visibleAX = HUDController.axRect(fromAppKit: screen.visibleFrame)
+            // The same fit the window mover applies on release, so the
+            // preview shows where the window will really land.
+            let landing = StageManagerState.current().fit(snap.frame(in: visibleAX), in: visibleAX)
+            let target = HUDController.appKitRect(fromAX: landing)
+            showSnapPreview(target.insetBy(dx: 6, dy: 6))
+        } else if panelsLoaded {
+            snapPanel.orderOut(nil)
+        }
+    }
+
+    /// The floating label under the window. Text and position change without
+    /// animation so nothing lags behind the window.
+    private func showLabel(symbolName: String, text: String, for frame: NSRect, on screen: NSScreen?) {
         panelsLoaded = true
         hideWork?.cancel()
         hideWork = nil
         orderOutWork?.cancel()
         orderOutWork = nil
 
-        let frame = HUDController.appKitRect(fromAX: axFrame)
-        let screen = HUDController.screen(containing: frame)
-
-        // Label. Text and position change without animation so nothing lags
-        // behind the window.
-        switch gesture {
-        case .move:
-            model.symbolName = "arrow.up.and.down.and.arrow.left.and.right"
-            model.text = String(localized: "Move")
-        case .resize:
-            model.symbolName = "arrow.up.left.and.arrow.down.right"
-            model.text = "\(Int(axFrame.width.rounded())) × \(Int(axFrame.height.rounded()))"
-        }
+        model.symbolName = symbolName
+        model.text = text
 
         let size = HUDController.panelSize
         var origin = NSPoint(x: frame.midX - size.width / 2, y: frame.minY + 16 - 5)
@@ -164,18 +222,43 @@ final class HUDController {
                 model.isVisible = true
             }
         }
+    }
 
-        // Snap preview.
-        if let snap, let screen {
-            let visibleAX = HUDController.axRect(fromAppKit: screen.visibleFrame)
-            // The same fit the window mover applies on release, so the
-            // preview shows where the window will really land.
-            let landing = StageManagerState.current().fit(snap.frame(in: visibleAX), in: visibleAX)
-            let target = HUDController.appKitRect(fromAX: landing)
-            showSnapPreview(target.insetBy(dx: 6, dy: 6))
-        } else {
-            snapPanel.orderOut(nil)
+    /// "Paused" and "Resumed" are confirmed in the notch only. Elsewhere the
+    /// menu-bar icon already shows the state and there is no window to hang
+    /// a label on.
+    private func confirmPause(_ paused: Bool) {
+        let displays = NSScreen.screens.map(DisplayGeometry.init(screen:))
+        let placement = NotchLayout.statusPlacement(style: env.settings.hudStyle,
+                                                    displays: displays,
+                                                    isFullScreen: HUDController.isFullScreenActive)
+        guard case .notch(let index) = placement else { return }
+        let shown = notch.show(symbolName: paused ? "pause.fill" : "play.fill",
+                               text: paused ? String(localized: "Paused") : String(localized: "Resumed"),
+                               on: displays[index])
+        if shown {
+            notch.close(after: 1.2)
         }
+    }
+
+    private static func notchLabel(for snap: SnapTarget) -> (String, String) {
+        switch snap {
+        case .leftHalf: return ("rectangle.lefthalf.filled", String(localized: "Left Half"))
+        case .rightHalf: return ("rectangle.righthalf.filled", String(localized: "Right Half"))
+        case .topHalf: return ("rectangle.tophalf.filled", String(localized: "Top Half"))
+        case .bottomHalf: return ("rectangle.bottomhalf.filled", String(localized: "Bottom Half"))
+        case .topLeft: return ("rectangle.inset.topleft.filled", String(localized: "Top Left"))
+        case .topRight: return ("rectangle.inset.topright.filled", String(localized: "Top Right"))
+        case .bottomLeft: return ("rectangle.inset.bottomleft.filled", String(localized: "Bottom Left"))
+        case .bottomRight: return ("rectangle.inset.bottomright.filled", String(localized: "Bottom Right"))
+        case .maximize: return ("rectangle.inset.filled", String(localized: "Fill Screen"))
+        }
+    }
+
+    /// A full-screen space is in front: the menu bar is hidden and the area
+    /// beside the notch belongs to that app.
+    private static var isFullScreenActive: Bool {
+        NSApplication.shared.currentSystemPresentationOptions.contains(.fullScreen)
     }
 
     private func showSnapPreview(_ rect: NSRect) {
@@ -183,6 +266,9 @@ final class HUDController {
             snapPanel.orderOut(nil)
             return
         }
+        // The preview can be the first panel shown when the label is in the
+        // notch; `hide` must still know there is something to take down.
+        panelsLoaded = true
         let accent = NSColor.controlAccentColor
         let reduceTransparency = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
         snapView.layer?.backgroundColor = accent.withAlphaComponent(reduceTransparency ? 0.35 : 0.18).cgColor
@@ -197,11 +283,15 @@ final class HUDController {
         }
     }
 
-    /// The label lingers for 0.4 s after the gesture ends, then fades.
     private func hide(immediately: Bool) {
         guard panelsLoaded else { return }
         snapPanel.orderOut(nil)
-        guard labelPanel.isVisible || model.isVisible else { return }
+        hideLabel(immediately: immediately)
+    }
+
+    /// The label lingers for 0.4 s after the gesture ends, then fades.
+    private func hideLabel(immediately: Bool) {
+        guard panelsLoaded, labelPanel.isVisible || model.isVisible else { return }
 
         if immediately {
             hideWork?.cancel()
@@ -256,22 +346,14 @@ final class HUDController {
                height: rect.height)
     }
 
-    private static func screen(containing rect: NSRect) -> NSScreen? {
-        let centre = NSPoint(x: rect.midX, y: rect.midY)
-        if let hit = NSScreen.screens.first(where: { $0.frame.contains(centre) }) {
-            return hit
+    /// The screen holding the window's centre or, when it is mostly
+    /// off-screen, the one it overlaps most.
+    private static func screen(containing rect: NSRect,
+                               screens: [NSScreen],
+                               displays: [DisplayGeometry]) -> NSScreen? {
+        if let index = NotchLayout.displayIndex(containing: rect, in: displays) {
+            return screens[index]
         }
-        // Mostly off-screen: take the screen it overlaps most.
-        var best: NSScreen?
-        var bestArea: CGFloat = 0
-        for candidate in NSScreen.screens {
-            let overlap = candidate.frame.intersection(rect)
-            let area = overlap.isNull ? 0 : overlap.width * overlap.height
-            if area > bestArea {
-                bestArea = area
-                best = candidate
-            }
-        }
-        return best ?? NSScreen.main ?? NSScreen.screens.first
+        return NSScreen.main ?? screens.first
     }
 }

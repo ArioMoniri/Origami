@@ -25,6 +25,12 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Tiled windows stay put through a brush of the trackpad: a window that fills a
   half, a quarter or the whole of a display only leaves its place once the
   gesture has travelled about 12 points.
+- Notch indicator: on a MacBook with a camera housing, gesture feedback (Move,
+  the live size, the pending snap zone, and Paused or Resumed) appears as a
+  small pill that grows out of the notch. Other displays, and full-screen
+  spaces, keep the floating label. Settings › General offers Automatic,
+  Floating only and Off on Macs with a notch; an indicator that was switched
+  off stays off.
 
 ### Fixed
 
