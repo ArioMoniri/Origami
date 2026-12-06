@@ -1,4 +1,70 @@
 {
-  "video": null,
-  "images": []
+  "video": {
+    "file": "demo.mp4",
+    "width": 1280,
+    "height": 800,
+    "seconds": 8.4
+  },
+  "images": [
+    {
+      "file": "hud.png",
+      "width": 640,
+      "height": 300
+    },
+    {
+      "file": "settings-gestures.png",
+      "width": 572,
+      "height": 820
+    },
+    {
+      "file": "onboarding-1.png",
+      "width": 632,
+      "height": 532
+    },
+    {
+      "file": "menu.png",
+      "width": 300,
+      "height": 250
+    },
+    {
+      "file": "settings-general.png",
+      "width": 572,
+      "height": 520
+    },
+    {
+      "file": "onboarding-2.png",
+      "width": 632,
+      "height": 532
+    },
+    {
+      "file": "onboarding-3.png",
+      "width": 632,
+      "height": 532
+    },
+    {
+      "file": "settings-about.png",
+      "width": 572,
+      "height": 530
+    },
+    {
+      "file": "dmg.png",
+      "width": 772,
+      "height": 512
+    },
+    {
+      "file": "fullscreen-1.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "fullscreen-2.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "fullscreen-3.png",
+      "width": 1440,
+      "height": 900
+    }
+  ]
 }

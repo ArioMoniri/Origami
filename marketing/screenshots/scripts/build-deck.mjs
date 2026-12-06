@@ -3,6 +3,7 @@
 // header. Real captures from docs/media/ are used when they exist; a slide
 // whose capture is missing falls back to the drawn stand-in desktop
 // (public/screenshots/standin/, rendered by marketing/video/scripts/stills.sh).
+import {execFileSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -27,6 +28,19 @@ const pick = (candidates, standin) => {
   return `/screenshots/standin/${standin}.png`;
 };
 
+// A mid-resize frame of the real screen recording, as a second desktop shot.
+const demoFrame = () => {
+  const video = join(media, 'demo.mp4');
+  if (!existsSync(video)) return null;
+  try {
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', '4', '-i', video, '-frames:v', '1', join(macDir, 'demo-resize.png')]);
+    used.push('demo.mp4 (frame at 4 s)');
+    return '/screenshots/apple/mac/{locale}/demo-resize.png';
+  } catch {
+    return null;
+  }
+};
+
 const en = (text) => ({en: text});
 const W = 2880;
 const H = 1800;
@@ -43,7 +57,7 @@ const seal = (x, y, size = 150) => ({
   transform: {x, y, width: size, height: size, zIndex: 30},
 });
 
-const settingsPath = pick(['settings-gestures.png', 'settings-general.png'], '');
+const settingsPath = pick(['fullscreen-3.png', 'settings-gestures.png', 'settings-general.png'], '');
 const settings = settingsPath.includes('/standin/') ? null : settingsPath;
 
 const mac = [
@@ -68,7 +82,7 @@ const mac = [
     layout: 'device-top',
     label: en('ALL FOUR EDGES'),
     headline: en('Every edge follows\nyour fingers.'),
-    screenshot: pick(['fullscreen-3.png', 'hud.png'], 'spread'),
+    screenshot: demoFrame() ?? pick(['hud.png'], 'spread'),
     inverted: true,
   },
   // With a Settings capture this slide sells the configurable keys; without

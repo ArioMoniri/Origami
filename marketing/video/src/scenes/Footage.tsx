@@ -50,13 +50,18 @@ const Frame: React.FC<{
  */
 export const Footage: React.FC = () => {
   const f = useCurrentFrame();
-  const {width, height, fps} = useVideoConfig();
+  const {width, height, fps, durationInFrames} = useVideoConfig();
   const u = width / 1920;
   const head = rise(f, 2, fps);
   const body = rise(f, 8, fps);
   const top = 236 * u;
   const maxW = width - 300 * u;
   const maxH = height - top - 96 * u;
+
+  // Play the whole capture within the scene, never slower than real time.
+  const videoRate = captures.video
+    ? Math.max(1, (captures.video.seconds * fps) / (durationInFrames - 6))
+    : 1;
 
   let content: React.ReactNode;
   if (captures.video) {
@@ -65,6 +70,7 @@ export const Footage: React.FC = () => {
       <Frame {...size} u={u}>
         <OffthreadVideo
           muted
+          playbackRate={videoRate}
           src={staticFile(`captures/${captures.video.file}`)}
           style={{width: '100%', height: '100%', objectFit: 'cover'}}
         />

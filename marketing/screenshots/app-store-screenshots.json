@@ -39,7 +39,7 @@
         "headline": {
           "en": "Resize a window\nlike a photo."
         },
-        "screenshot": "/screenshots/standin/resize.png",
+        "screenshot": "/screenshots/apple/mac/{locale}/fullscreen-2.png",
         "imageElements": [
           {
             "id": "ground",
@@ -64,7 +64,7 @@
         "headline": {
           "en": "Move it from\nanywhere."
         },
-        "screenshot": "/screenshots/standin/move.png",
+        "screenshot": "/screenshots/apple/mac/{locale}/fullscreen-1.png",
         "imageElements": [
           {
             "id": "ground",
@@ -89,19 +89,19 @@
         "headline": {
           "en": "Every edge follows\nyour fingers."
         },
-        "screenshot": "/screenshots/standin/spread.png",
+        "screenshot": "/screenshots/apple/mac/{locale}/demo-resize.png",
         "inverted": true
       },
       {
-        "id": "mac-one-edge",
+        "id": "mac-tune",
         "layout": "split-landscape",
         "label": {
-          "en": "ONE SIDE AT A TIME"
+          "en": "YOURS TO TUNE"
         },
         "headline": {
-          "en": "Rest one finger.\nPull one edge."
+          "en": "Pick the keys\nyou hold."
         },
-        "screenshot": "/screenshots/standin/edge.png",
+        "screenshot": "/screenshots/apple/mac/{locale}/fullscreen-3.png",
         "imageElements": [
           {
             "id": "ground",
