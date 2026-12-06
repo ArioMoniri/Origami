@@ -4,17 +4,20 @@
 
 # Origami
 
-**Move and resize any Mac window from the trackpad.**<br>
-Hold <kbd>⌥</kbd> <kbd>⌘</kbd>, then drag one finger to move the window under the pointer, or pinch two fingers to resize it.
+**Resize any Mac window the way you zoom a photo.**<br>
+Hold <kbd>⌥</kbd> <kbd>⌘</kbd> and pinch on the trackpad to resize the window under the pointer, or drag one finger to move it. No clicking, no hunting for edges.
 
-[![Download the latest DMG](https://img.shields.io/github/v/release/ArioMoniri/Origami?style=for-the-badge&label=Download%20DMG&logo=macos&logoColor=white&color=111111)](https://github.com/ArioMoniri/Origami/releases/latest/download/Origami.dmg)
-[![Install with Homebrew](https://img.shields.io/badge/Homebrew-cask-FBB040?style=for-the-badge&logo=homebrew&logoColor=white)](#homebrew)
-[![All versions](https://img.shields.io/badge/All%20versions-releases-444444?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ArioMoniri/Origami/releases)
+<a href="https://github.com/ArioMoniri/Origami/releases/latest/download/Origami.dmg"><img src="docs/media/buttons/download-dmg.svg" height="48" alt="Download the Mac DMG"></a>&nbsp;
+<a href="#homebrew"><img src="docs/media/buttons/homebrew.svg" height="48" alt="Install with Homebrew"></a>&nbsp;
+<a href="https://github.com/ArioMoniri/Origami/releases"><img src="docs/media/buttons/releases.svg" height="48" alt="All versions on GitHub"></a>
 
+[![Latest release](https://img.shields.io/github/v/release/ArioMoniri/Origami?label=latest&color=2ea043)](https://github.com/ArioMoniri/Origami/releases/latest)
+![macOS 12 or later](https://img.shields.io/badge/macOS-12%20Monterey%20or%20later-555)
+![Apple silicon and Intel](https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-555)
 [![CI](https://github.com/ArioMoniri/Origami/actions/workflows/ci.yml/badge.svg)](https://github.com/ArioMoniri/Origami/actions/workflows/ci.yml)
-![macOS 12 or later](https://img.shields.io/badge/macOS-12%2B-blue)
-![Apple silicon and Intel](https://img.shields.io/badge/CPU-Apple%20silicon%20%7C%20Intel-blue)
-[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
+[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-555)](LICENSE)
+
+Free and open source. Signed and notarized by Apple. Updates itself.
 
 <img src="docs/media/demo.gif" width="720" alt="A TextEdit window being moved, then resized, with Option and Command held">
 
@@ -45,6 +48,8 @@ published version stays available on the [releases page](https://github.com/Ario
 
 ### Download
 
+Or install with [Homebrew](#homebrew).
+
 1. Download [Origami.dmg](https://github.com/ArioMoniri/Origami/releases/latest/download/Origami.dmg), which is always the newest version ([release notes](https://github.com/ArioMoniri/Origami/releases/latest)).
 2. Open it and drag Origami to Applications.
 3. Launch it. A short walkthrough lets you try the gestures, then asks for the
@@ -60,13 +65,15 @@ brew trust ariomoniri/origami   # current Homebrew only; skip if the command doe
 brew install --cask origami
 ```
 
+Upgrade later with `brew upgrade --cask origami`, or let Origami update itself.
+
 ## First launch
 
 <table>
 <tr>
 <td align="center"><img src="docs/media/onboarding-1.png" width="270" alt="Practice step"></td>
 <td align="center"><img src="docs/media/onboarding-2.png" width="270" alt="Accessibility step"></td>
-<td align="center"><img src="docs/media/settings-general.png" width="270" alt="Settings window"></td>
+<td align="center"><img src="docs/media/settings-preview.png" width="270" alt="Gestures settings: keys to hold and speed"></td>
 </tr>
 <tr>
 <td align="center"><sub>1. Practise on a sample sheet</sub></td>
