@@ -24,15 +24,16 @@ enum SettingsTab: Int, CaseIterable {
         }
     }
 
+    /// Whether General lists the Updates section. Set before the window is
+    /// built; a build with no update feed (local, CI, App Store) has none.
+    static var showsUpdates = false
+
     /// Content size of the tab. Forms scroll if a translation runs longer.
     var contentSize: NSSize {
         switch self {
         case .general:
-            #if APPSTORE
-            return NSSize(width: 460, height: 380)
-            #else
-            return NSSize(width: 460, height: 500)
-            #endif
+            // The Updates section is only there when the updater is set up.
+            return NSSize(width: 460, height: SettingsTab.showsUpdates ? 500 : 320)
         case .gestures: return NSSize(width: 460, height: 620)
         case .about: return NSSize(width: 460, height: 330)
         }
@@ -75,6 +76,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
 
     init(env: UIEnvironment) {
         self.env = env
+        SettingsTab.showsUpdates = env.actions.canCheckForUpdates
         self.testPad = PracticeModel(state: env.state,
                                      defaultSize: CGSize(width: 96, height: 60),
                                      announces: false)
