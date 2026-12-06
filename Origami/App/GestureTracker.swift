@@ -38,7 +38,8 @@ struct GestureTracker {
 
     private var engine: GestureEngine
     private var resizeLatched = false
-    private var ownerDevice: Int?
+    /// The trackpad whose fingers are down, if any.
+    private(set) var ownerDevice: Int?
     private var ownerLastSeen: TimeInterval = 0
 
     init(configuration: GestureEngine.Configuration = GestureEngine.Configuration()) {

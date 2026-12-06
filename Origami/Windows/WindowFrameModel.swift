@@ -84,11 +84,14 @@ struct WindowFrameModel {
         mutating func reconcile(writtenOrigin: CGFloat, actualOrigin: CGFloat, actualLength: CGFloat) {
             let error = targetLength - actualLength
             if abs(error) <= 1 {
-                pendingLength = 0
-                pendingOrigin = 0
+                // Accepted. A one-point rounding difference is carried so
+                // the origin does not step back and forth around it.
+                pendingLength = error
+                pendingOrigin = error * leadingShare
                 if abs(actualOrigin - writtenOrigin) > 1 {
                     // The position was refused (menu bar, a pinned window).
-                    origin = actualOrigin
+                    // Follow the window so the model cannot run away from it.
+                    origin = actualOrigin - pendingOrigin
                 }
             } else if abs(error) > WindowFrameModel.softRefusalSlack {
                 // A real limit. Remember it and freeze the axis there.

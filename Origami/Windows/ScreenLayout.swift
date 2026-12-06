@@ -56,12 +56,35 @@ struct ScreenLayout: Equatable {
         screens.first { $0.frame.contains(point) }
     }
 
+    /// The display a window belongs to: the one holding its centre, else
+    /// the one it overlaps most. Same rule as the HUD's snap preview.
+    func screen(forWindow frame: CGRect) -> Screen? {
+        let centre = CGPoint(x: frame.midX, y: frame.midY)
+        if let hit = screen(containing: centre) { return hit }
+        var best: Screen?
+        var bestArea: CGFloat = 0
+        for candidate in screens {
+            let overlap = candidate.frame.intersection(frame)
+            let area = overlap.isNull ? 0 : overlap.width * overlap.height
+            if area > bestArea {
+                bestArea = area
+                best = candidate
+            }
+        }
+        return best ?? screens.first
+    }
+
     // MARK: - Snapping
 
     /// The snap zone under `point`, and the frame a window dropped there
-    /// should take. Edges shared with a neighbouring display do not snap:
-    /// the pointer crosses those on its way to the other screen.
-    func snap(at point: CGPoint, margin: CGFloat = 12) -> (target: SnapTarget, frame: CGRect)? {
+    /// should take. The zone is judged against the display the pointer is
+    /// on; the window lands on the display it is on (`windowFrame`), which
+    /// is where the HUD draws the preview. Edges shared with a neighbouring
+    /// display do not snap: the pointer crosses those on its way to the
+    /// other screen.
+    func snap(at point: CGPoint,
+              windowFrame: CGRect? = nil,
+              margin: CGFloat = 12) -> (target: SnapTarget, frame: CGRect)? {
         guard let screen = screen(containing: point) else { return nil }
         let reach = margin + 2
         let far: CGFloat = 100_000
@@ -86,7 +109,8 @@ struct ScreenLayout: Equatable {
             edges.size.height += far
         }
         guard let target = SnapDetector.target(for: point, in: edges, margin: margin) else { return nil }
-        return (target, target.frame(in: screen.visibleFrame))
+        let destination = windowFrame.flatMap { self.screen(forWindow: $0) } ?? screen
+        return (target, target.frame(in: destination.visibleFrame))
     }
 
     // MARK: - Keeping windows reachable
