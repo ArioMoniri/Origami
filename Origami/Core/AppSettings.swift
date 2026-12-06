@@ -62,6 +62,9 @@ final class AppSettings: ObservableObject {
         static let hudStyle = "hudStyle"
         static let hapticFeedback = "hapticFeedback"
         static let snapToEdges = "snapToEdges"
+        static let singleAxisResize = "singleAxisResize"
+        static let threeFingerSwipes = "threeFingerSwipes"
+        static let mouseFallback = "mouseFallback"
         static let excludedBundleIDs = "excludedBundleIDs"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let isPaused = "isPaused"
@@ -102,6 +105,15 @@ final class AppSettings: ObservableObject {
     @Published var hapticFeedback: Bool { didSet { defaults.set(hapticFeedback, forKey: Key.hapticFeedback) } }
     /// Dropping a window against a screen edge fills that half or corner.
     @Published var snapToEdges: Bool { didSet { defaults.set(snapToEdges, forKey: Key.snapToEdges) } }
+    /// A pinch that runs mainly left-right or up-down changes only the
+    /// width or only the height.
+    @Published var singleAxisResize: Bool { didSet { defaults.set(singleAxisResize, forKey: Key.singleAxisResize) } }
+    /// A three-finger swipe while armed snaps the window under the pointer:
+    /// left or right to a half, up to fill the screen, down to put it back.
+    @Published var threeFingerSwipes: Bool { didSet { defaults.set(threeFingerSwipes, forKey: Key.threeFingerSwipes) } }
+    /// Holding the modifier keys and dragging with a mouse button moves
+    /// (left button) or resizes (right button) the window under the pointer.
+    @Published var mouseFallback: Bool { didSet { defaults.set(mouseFallback, forKey: Key.mouseFallback) } }
     /// Apps Origami never touches, by bundle identifier.
     @Published var excludedBundleIDs: [String] { didSet { defaults.set(excludedBundleIDs, forKey: Key.excludedBundleIDs) } }
     @Published var hasCompletedOnboarding: Bool { didSet { defaults.set(hasCompletedOnboarding, forKey: Key.hasCompletedOnboarding) } }
@@ -119,6 +131,9 @@ final class AppSettings: ObservableObject {
             Key.showHUD: true,
             Key.hapticFeedback: true,
             Key.snapToEdges: false,
+            Key.singleAxisResize: false,
+            Key.threeFingerSwipes: false,
+            Key.mouseFallback: false,
         ])
         let storedModifiers = ModifierCombo(rawValue: defaults.integer(forKey: Key.modifiers))
         modifiers = storedModifiers.isEmpty ? .default : storedModifiers
@@ -128,6 +143,9 @@ final class AppSettings: ObservableObject {
         hudStyle = AppSettings.storedHUDStyle(in: defaults)
         hapticFeedback = defaults.bool(forKey: Key.hapticFeedback)
         snapToEdges = defaults.bool(forKey: Key.snapToEdges)
+        singleAxisResize = defaults.bool(forKey: Key.singleAxisResize)
+        threeFingerSwipes = defaults.bool(forKey: Key.threeFingerSwipes)
+        mouseFallback = defaults.bool(forKey: Key.mouseFallback)
         excludedBundleIDs = defaults.stringArray(forKey: Key.excludedBundleIDs) ?? []
         hasCompletedOnboarding = defaults.bool(forKey: Key.hasCompletedOnboarding)
         isPaused = defaults.bool(forKey: Key.isPaused)

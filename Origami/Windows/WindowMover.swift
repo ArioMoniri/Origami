@@ -20,6 +20,10 @@ protocol WindowMoving: AnyObject {
     func apply(_ delta: WindowDelta)
     /// End the gesture. With `snapFrame`, the window is placed there.
     func end(snappingTo snapFrame: CGRect?)
+    /// In one step, outside any gesture: place the window under `point` as
+    /// `snap` says, on the display it is on. A window that cannot be found,
+    /// or that has nothing to be restored to, is left alone.
+    func snap(at point: CGPoint, to snap: WindowSnap, bringToFront: Bool, excluding excludedBundleIDs: Set<String>)
 }
 
 /// Moves and resizes other apps' windows.
@@ -56,6 +60,16 @@ final class WindowMover: WindowMoving {
 
     // Only touched on `queue`.
     private var session: Session?
+    private var snapMemory = SnapMemory<WindowKey>()
+
+    /// Identifies a window across gestures.
+    private struct WindowKey: Equatable {
+        let element: AXUIElement
+
+        static func == (lhs: WindowKey, rhs: WindowKey) -> Bool {
+            CFEqual(lhs.element, rhs.element)
+        }
+    }
 
     init() {}
 
@@ -103,6 +117,17 @@ final class WindowMover: WindowMoving {
         }
         queue.async { [weak self] in
             self?.finishSession(id, last: last, snapFrame: snapFrame)
+        }
+    }
+
+    func snap(at point: CGPoint, to snap: WindowSnap, bringToFront: Bool, excluding excludedBundleIDs: Set<String>) {
+        // Anything still pending belongs to a gesture that is over.
+        locked {
+            generation += 1
+            pending = .zero
+        }
+        queue.async { [weak self] in
+            self?.performSnap(snap, at: point, bringToFront: bringToFront, excluding: excludedBundleIDs)
         }
     }
 
@@ -165,12 +190,45 @@ final class WindowMover: WindowMoving {
         if let snapFrame, current.window.canMove {
             // Beside the Stage Manager strip, when there is one.
             let target = StageManagerState.current().fit(snapFrame, screens: screens).integral
-            if current.window.canResize { current.window.setSize(target.size) }
-            current.window.setOrigin(target.origin)
-            if current.window.canResize { current.window.setSize(target.size) }
+            WindowMover.place(current.window, at: target)
         }
         closeSession()
         report(nil)
+    }
+
+    private func performSnap(_ snap: WindowSnap, at point: CGPoint, bringToFront: Bool, excluding: Set<String>) {
+        closeSession()
+        let screens = self.screens
+        let stage = StageManagerState.current()
+        guard let window = AXWindow.window(at: point, excluding: excluding, screens: screens, stage: stage),
+              window.canMove, let frame = window.currentFrame() else { return }
+        let key = WindowKey(element: window.element)
+
+        let goal: CGRect
+        switch snap {
+        case .target(let target):
+            guard let screen = screens.screen(forWindow: frame) else { return }
+            // Beside the Stage Manager strip, when there is one.
+            goal = stage.fit(target.frame(in: screen.visibleFrame), in: screen.visibleFrame).integral
+        case .restore:
+            guard let original = snapMemory.takeOriginal(for: key, current: frame) else { return }
+            goal = original
+        }
+
+        window.suspendEnhancedUserInterface()
+        if bringToFront { window.raise() }
+        WindowMover.place(window, at: goal)
+        if case .target = snap, let landed = window.currentFrame() {
+            snapMemory.remember(key, from: frame, landed: landed)
+        }
+        window.resumeEnhancedUserInterface()
+    }
+
+    /// Size, position, size: see `WindowFrameModel.apply`.
+    private static func place(_ window: AXWindow, at frame: CGRect) {
+        if window.canResize { window.setSize(frame.size) }
+        window.setOrigin(frame.origin)
+        if window.canResize { window.setSize(frame.size) }
     }
 
     private func closeSession() {

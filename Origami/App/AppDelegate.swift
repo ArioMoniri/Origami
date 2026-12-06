@@ -42,6 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private var modifierMonitor: ModifierMonitor?
     private var windowMover: WindowMover?
     private var coordinator: GestureCoordinator?
+    private var mouseFallback: MouseFallbackController?
     private var demoSource: SyntheticTouchSource?
 
     private var statusMenu: StatusMenuController?
@@ -97,6 +98,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     func applicationWillTerminate(_ notification: Notification) {
         // Ends any gesture in progress, which also restores anything changed
         // on the target app for its duration.
+        mouseFallback?.stop()
         coordinator?.stop()
         permissions.stopMonitoring()
     }
@@ -141,6 +143,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         modifierMonitor = modifiers
         windowMover = mover
         self.coordinator = coordinator
+
+        // Does nothing, and installs nothing, until the setting is on.
+        let mouse = MouseFallbackController(settings: settings,
+                                            state: state,
+                                            permissions: permissions,
+                                            sink: coordinator)
+        mouse.start()
+        mouseFallback = mouse
     }
 
     /// Flags the first launch of a new version so the menu can mention it

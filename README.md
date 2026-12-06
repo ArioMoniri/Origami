@@ -27,6 +27,8 @@ Hold <kbd>⌥</kbd> <kbd>⌘</kbd>, then drag one finger to move the window unde
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Drag **one finger** | Moves the window under the pointer |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Pinch or spread **two fingers** | Resizes it; each edge follows the nearest finger |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>⇧</kbd> | Pinch or spread | Resizes and keeps the aspect ratio |
+| <kbd>⌥</kbd> <kbd>⌘</kbd> | Swipe **three fingers** (optional) | Left or right fills that half, up fills the screen, down puts the window back |
+| <kbd>⌥</kbd> <kbd>⌘</kbd> | Drag with the **mouse** (optional) | Left button moves the window, right button resizes it from the nearest corner |
 
 You never click, and you never aim for a title bar or an edge: Origami acts on
 whichever window the pointer is over. Keep one finger still and only the other
@@ -112,6 +114,9 @@ and **How It Works**, which reopens the practice step.
 | Keys to hold | The modifier combination that arms Origami. <kbd>⌥</kbd><kbd>⌘</kbd> by default. |
 | Move speed, Resize speed | How far a window travels for a given finger movement, set separately. |
 | Snap to edges | Releasing a window against an edge fills that half, a corner that quarter, the top the whole screen. Off by default. |
+| Resize one direction at a time | A pinch that runs mostly along one direction changes only the width or only the height. Off by default. |
+| Three-finger swipes | With the keys held, swipe left or right for a half, up to fill the screen, down to put the window back. Off by default. |
+| Use with a mouse | With the keys held, left-drag moves the window under the pointer and right-drag resizes it from the nearest corner. Off by default. |
 | Bring window to front | Raise the window you are moving. Turn it off to rearrange background windows. |
 | Gesture indicator | A small label with the live window size. On a MacBook with a notch it can appear in the notch: Automatic, Floating only or Off. |
 | Haptic feedback | A light tap on Force Touch trackpads, for example at a snap zone. |
@@ -145,8 +150,8 @@ never makes the gesture stutter.
 <summary><b>Does it work with an external trackpad?</b></summary>
 
 Yes. Built-in trackpads and Magic Trackpads are supported, several at once, and
-one connected after launch is picked up without a restart. A mouse on its own is
-not enough yet; see the [roadmap](ROADMAP.md).
+one connected after launch is picked up without a restart. A mouse on its own
+works once **Use with a mouse** is switched on in Settings.
 
 </details>
 

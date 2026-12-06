@@ -44,6 +44,18 @@ struct GestureSettingsTab: View {
                     SettingLabel("Snap to screen edges",
                                  caption: "Dropping a window against an edge or corner fills that half or quarter of the screen.")
                 }
+                Toggle(isOn: $settings.singleAxisResize) {
+                    SettingLabel("Resize one direction at a time",
+                                 caption: "A pinch that runs mostly left and right changes only the width; mostly up and down, only the height.")
+                }
+                Toggle(isOn: $settings.threeFingerSwipes) {
+                    SettingLabel("Three-finger swipes",
+                                 caption: "While holding \(settings.modifiers.symbols), swipe left or right to fill that half of the screen, up to fill it all, and down to put the window back.")
+                }
+                Toggle(isOn: $settings.mouseFallback) {
+                    SettingLabel("Use with a mouse",
+                                 caption: "While holding \(settings.modifiers.symbols), drag with the left button to move a window and with the right button to resize it.")
+                }
             }
 
             Section {
