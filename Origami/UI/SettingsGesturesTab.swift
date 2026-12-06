@@ -91,6 +91,8 @@ struct GestureSettingsTab: View {
                     .accessibilityLabel(Text(key.spokenName))
                 }
             }
+            // Key caps keep Apple's order, fn ⌃ ⌥ ⇧ ⌘, in right-to-left languages.
+            .environment(\.layoutDirection, .leftToRight)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(Text("Keys to hold"))
 

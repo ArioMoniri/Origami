@@ -68,6 +68,55 @@ permissions.
 If you change the gesture engine, add or update a test. If you fix a bug in it,
 add a test that fails without your fix.
 
+## Translating
+
+Origami's text lives in `Origami/Resources`: the String Catalog
+`Localizable.xcstrings` for the app, and one `AppShortcuts.strings` in each
+language's `.lproj` folder for the phrases that run its Shortcuts actions (a
+catalog for those needs macOS 14). English is the source language. The others
+are German, French, Spanish, Italian, Japanese, Simplified Chinese,
+Turkish, Persian and Arabic.
+
+**Every translation was drafted by machine and none has been reviewed by a
+native speaker.** Nobody has yet seen the app running in these languages
+either, so text that is too long for its window, and mistakes in the
+right-to-left layout for Persian and Arabic, are still to be found. If you
+speak one of these languages, a correction is one of the most useful things
+you can send. A pull request that fixes a single word is welcome.
+
+To correct or add a translation, open the catalog in Xcode, or edit the JSON
+directly. Then:
+
+- Use the names macOS itself uses in that language for System Settings (System
+  Preferences on macOS 12, which has its own strings), Privacy & Security,
+  Accessibility, the trackpad, the menu bar and the modifier keys. macOS has no
+  Persian localisation, so the Persian text keeps those names in English.
+- Leave "Origami" and the key glyphs (⌥ ⌘ ⇧ ⌃ fn) as they are.
+- Keep every placeholder (`%@`, `%lld`, `%.2f`, `${applicationName}`). To change
+  their order, number them: `%2$@ … %1$lld`. In Persian and Arabic a `%@` that
+  stands for key glyphs or a version number is wrapped in the invisible
+  characters U+2066 and U+2069, so it is not reordered inside right-to-left
+  text; keep them around it.
+- Keep it short and plain, with no exclamation marks. The walkthrough window is
+  520 points wide and the settings window 460.
+- The names of the panes in the steps for macOS 27.3 come from reports about
+  the betas. They are unverified in every language, English included.
+
+Run `python3 scripts/check-strings.py` before you commit. It checks that every
+string has every language, that nothing is empty and that no placeholder was
+lost; CI runs it, and the unit tests make the same checks.
+
+If you change or add text in the code, add its key to the catalog with all
+nine translations. Text passed to `Text`, `Button` and the like, and to
+`String(localized:)`, is looked up automatically; an interpolation becomes
+`%@` (text), `%lld` (whole number) or the specifier you gave. A plain `String`
+handed to AppKit is not looked up, so wrap it in `String(localized:)`.
+
+To add a language, add it to the catalog, give it an `AppShortcuts.strings`,
+and add it to `CFBundleLocalizations` in `Origami/Resources/Info.plist` and to
+the language lists in `scripts/check-strings.py` and
+`OrigamiTests/LocalizationTests.swift`.
+
 ## Branches and pull requests
 
 1. Fork the repository and create a branch from `master`. Name it for what it

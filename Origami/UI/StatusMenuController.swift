@@ -162,7 +162,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             needed.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: nil)
             needed.toolTip = String(localized: "Origami can't move windows until it's turned on.")
             menu.addItem(needed)
-            menu.addItem(actionItem(String(localized: "Turn On in System Settings…"),
+            menu.addItem(actionItem(SystemSettingsName.turnOn,
                                     #selector(requestAccess(_:))))
             if env.permissions.flow == .manualSteps {
                 // Where macOS no longer lists Origami by itself, the user

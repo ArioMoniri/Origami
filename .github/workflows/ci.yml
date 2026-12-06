@@ -104,4 +104,7 @@ jobs:
         run: shellcheck scripts/*.sh
 
       - name: Python syntax
-        run: python3 -m py_compile scripts/dmg/make-background.py
+        run: python3 -m py_compile scripts/dmg/make-background.py scripts/check-strings.py
+
+      - name: Translations
+        run: python3 scripts/check-strings.py

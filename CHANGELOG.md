@@ -9,6 +9,12 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Translations: German, French, Spanish, Italian, Japanese, Simplified Chinese,
+  Turkish, Persian and Arabic, the last two right to left. Origami follows the
+  language order in System Settings › General › Language & Region, and the
+  Shortcuts actions are translated too. The translations are machine-drafted
+  and have not yet been reviewed by native speakers or checked on screen;
+  corrections are welcome, see CONTRIBUTING.md.
 - Support for macOS 12 Monterey, in the same universal app. On macOS 12 the
   Shortcuts actions are not offered, **Open at login** uses a launch agent in
   `~/Library/LaunchAgents` instead of a login item (Origami swaps it for the

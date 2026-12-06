@@ -41,11 +41,11 @@ struct ModifierCombo: OptionSet, Codable, Hashable {
     /// Spoken name, for VoiceOver and menus.
     var spokenName: String {
         var parts: [String] = []
-        if contains(.function) { parts.append("Function") }
-        if contains(.control) { parts.append("Control") }
-        if contains(.option) { parts.append("Option") }
-        if contains(.shift) { parts.append("Shift") }
-        if contains(.command) { parts.append("Command") }
+        if contains(.function) { parts.append(String(localized: "Function")) }
+        if contains(.control) { parts.append(String(localized: "Control")) }
+        if contains(.option) { parts.append(String(localized: "Option")) }
+        if contains(.shift) { parts.append(String(localized: "Shift")) }
+        if contains(.command) { parts.append(String(localized: "Command")) }
         return parts.joined(separator: " + ")
     }
 }

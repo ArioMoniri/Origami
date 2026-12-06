@@ -323,6 +323,8 @@ struct HeldKeyCaps: View {
                 KeyCap(glyph: key.symbols, isOn: model.heldModifiers.contains(key))
             }
         }
+        // Key caps keep Apple's order, fn ⌃ ⌥ ⇧ ⌘, in right-to-left languages.
+        .environment(\.layoutDirection, .leftToRight)
         .animation(OrigamiMotion.pick(OrigamiMotion.snappy, reduceMotion: reduceMotion),
                    value: model.heldModifiers)
         .accessibilityElement(children: .ignore)
