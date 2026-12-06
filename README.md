@@ -7,7 +7,7 @@
 **Move and resize any Mac window from the trackpad.**<br>
 Hold <kbd>⌥</kbd> <kbd>⌘</kbd>, then drag one finger to move the window under the pointer, or pinch two fingers to resize it.
 
-[![Download the latest DMG](https://img.shields.io/github/v/release/ArioMoniri/Origami?style=for-the-badge&label=Download%20DMG&logo=macos&logoColor=white&color=111111)](https://github.com/ArioMoniri/Origami/releases/latest)
+[![Download the latest DMG](https://img.shields.io/github/v/release/ArioMoniri/Origami?style=for-the-badge&label=Download%20DMG&logo=macos&logoColor=white&color=111111)](https://github.com/ArioMoniri/Origami/releases/latest/download/Origami.dmg)
 [![Install with Homebrew](https://img.shields.io/badge/Homebrew-cask-FBB040?style=for-the-badge&logo=homebrew&logoColor=white)](#homebrew)
 [![All versions](https://img.shields.io/badge/All%20versions-releases-444444?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ArioMoniri/Origami/releases)
 
@@ -45,7 +45,7 @@ published version stays available on the [releases page](https://github.com/Ario
 
 ### Download
 
-1. Get the DMG from the [latest release](https://github.com/ArioMoniri/Origami/releases/latest).
+1. Download [Origami.dmg](https://github.com/ArioMoniri/Origami/releases/latest/download/Origami.dmg), which is always the newest version ([release notes](https://github.com/ArioMoniri/Origami/releases/latest)).
 2. Open it and drag Origami to Applications.
 3. Launch it. A short walkthrough lets you try the gestures, then asks for the
    one permission it needs.
