@@ -1,0 +1,67 @@
+# Getting help
+
+## First, the usual suspects
+
+**Nothing happens when I hold the keys and touch the trackpad.**
+
+- Open the Origami menu. If it says access is off, choose the option to grant
+  it, or switch Origami on in System Settings › Privacy & Security ›
+  Accessibility.
+- Check that Origami is not paused.
+- Check that the app under the pointer is not in **Settings › Ignored apps**.
+- Check **Settings › Keys to hold**. Origami responds to that combination
+  only.
+- Windows in full screen cannot be moved or resized, and a few windows (some
+  dialogs and system panels) cannot be moved by any app.
+
+**Origami is switched on in Accessibility but still says access is off.**
+
+This can happen when the app's signature has changed, most often after running
+a build you compiled yourself. Select Origami in the Accessibility list, remove
+it with the minus button, then grant access again from Origami's menu.
+
+**The window resizes too fast or too slowly.**
+
+Adjust **Move speed** and **Resize speed** in Settings.
+
+**A window will not resize, or stops at a certain size.**
+
+Some windows have a fixed or minimum size set by their app. Origami can move
+them but cannot make them smaller than the app allows.
+
+**It does not respond to my Magic Trackpad.**
+
+Disconnect and reconnect the trackpad, or pause and resume Origami. If that
+fixes it, please report it as a bug: it should be picked up automatically.
+
+**⌥⌘ clashes with a shortcut I use.**
+
+Choose a different combination in **Settings › Keys to hold**.
+
+## Removing Origami completely
+
+1. Quit Origami from its menu and move it from Applications to the Trash.
+2. In System Settings › Privacy & Security › Accessibility, select Origami and
+   press the minus button.
+3. If it is listed under System Settings › General › Login Items, remove it
+   there.
+4. To delete its preferences, run this in Terminal **before** moving the app to
+   the Trash:
+
+   ```sh
+   defaults delete "$(osascript -e 'id of app "Origami"')"
+   ```
+
+## Asking a question or reporting a problem
+
+- **Bugs and feature requests:** open an issue using the
+  [issue forms](https://github.com/ArioMoniri/Origami/issues/new/choose). Search
+  existing issues first.
+- **Security problems:** do not open an issue. Follow [SECURITY.md](SECURITY.md).
+- **Conduct concerns:** see the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+A good bug report says which Origami version (menu › About Origami), which
+macOS version, which Mac and trackpad, and what you did, expected and saw.
+
+Origami is maintained by volunteers. There is no guaranteed response time, but
+clear reports get answered faster.

@@ -1,0 +1,167 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Shared visual vocabulary: named animations, the key cap, small helpers.
+
+import AppKit
+import SwiftUI
+
+/// The four named animations from the design spec.
+enum OrigamiMotion {
+    static let snappy = Animation.spring(response: 0.30, dampingFraction: 0.86)
+    static let settle = Animation.spring(response: 0.45, dampingFraction: 0.78)
+    static let follow = Animation.interactiveSpring(response: 0.15, dampingFraction: 0.90)
+    static let fade = Animation.easeOut(duration: 0.18)
+    /// What every animation collapses to when Reduce Motion is on.
+    static let reduced = Animation.easeOut(duration: 0.15)
+
+    /// System-wide Reduce Motion, for code that runs outside a SwiftUI view.
+    static var systemReduceMotion: Bool {
+        NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+    }
+
+    static func pick(_ animation: Animation, reduceMotion: Bool) -> Animation {
+        reduceMotion ? reduced : animation
+    }
+}
+
+enum OrigamiLinks {
+    static let repository = URL(string: "https://github.com/ArioMoniri/Origami")!
+    static let releases = URL(string: "https://github.com/ArioMoniri/Origami/releases")!
+    static let licence = URL(string: "https://github.com/ArioMoniri/Origami/blob/HEAD/LICENSE")!
+}
+
+enum AppInfo {
+    static var version: String {
+        (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? "2.0"
+    }
+
+    static var build: String {
+        (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String) ?? ""
+    }
+
+    static var copyright: String {
+        (Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String) ?? ""
+    }
+}
+
+enum Announcer {
+    /// Speaks a short status change through VoiceOver, if it is running.
+    static func say(_ text: String) {
+        let info: [NSAccessibility.NotificationUserInfoKey: Any] = [
+            .announcement: text,
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ]
+        NSAccessibility.post(element: NSApplication.shared,
+                             notification: .announcementRequested,
+                             userInfo: info)
+    }
+}
+
+extension ModifierCombo {
+    /// Single keys in the order Apple writes them.
+    static let capOrder: [ModifierCombo] = [.function, .control, .option, .shift, .command]
+
+    init(eventFlags: NSEvent.ModifierFlags) {
+        var raw = 0
+        if eventFlags.contains(.function) { raw |= ModifierCombo.function.rawValue }
+        if eventFlags.contains(.control) { raw |= ModifierCombo.control.rawValue }
+        if eventFlags.contains(.option) { raw |= ModifierCombo.option.rawValue }
+        if eventFlags.contains(.shift) { raw |= ModifierCombo.shift.rawValue }
+        if eventFlags.contains(.command) { raw |= ModifierCombo.command.rawValue }
+        self.init(rawValue: raw)
+    }
+
+    /// The single keys contained in this combo, in display order.
+    var keys: [ModifierCombo] {
+        ModifierCombo.capOrder.filter { contains($0) }
+    }
+}
+
+/// 1 pt hairline colour that strengthens under Increase Contrast.
+func origamiSeparator(_ contrast: ColorSchemeContrast) -> Color {
+    contrast == .increased ? Color.primary.opacity(0.5) : Color(nsColor: .separatorColor)
+}
+
+/// A keyboard key, 36 pt square. Display-only; `KeyCapToggleStyle` turns it
+/// into a control.
+struct KeyCap: View {
+    let glyph: String
+    let isOn: Bool
+    var flashRed: Bool = false
+
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
+        Text(glyph)
+            .font(.system(size: glyph.count > 1 ? 12 : 15, weight: .medium, design: .rounded))
+            .foregroundColor(isOn ? Color(nsColor: .alternateSelectedControlTextColor) : Color.primary)
+            .frame(width: 36, height: 36)
+            .background(shape.fill(isOn ? Color.accentColor : Color(nsColor: .controlBackgroundColor)))
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(Color.primary.opacity(0.14))
+                    .frame(height: 1)
+            }
+            .clipShape(shape)
+            .overlay(
+                // Selection is never carried by colour alone.
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .stroke(isOn ? Color.white.opacity(0.45) : Color.clear, lineWidth: 2)
+                    .padding(3)
+            )
+            .overlay(
+                shape.strokeBorder(flashRed ? Color.red : origamiSeparator(contrast),
+                                   lineWidth: flashRed ? 2 : 1)
+            )
+    }
+}
+
+/// Makes a `Toggle` look like a key cap. The toggle's label must be a
+/// `Text` holding the glyph. Space toggles it and it keeps the system focus
+/// ring because it is an ordinary button underneath.
+struct KeyCapToggleStyle: ToggleStyle {
+    let glyph: String
+    var flashRed: Bool = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        Button(action: { configuration.isOn.toggle() }) {
+            KeyCap(glyph: glyph, isOn: configuration.isOn, flashRed: flashRed)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(configuration.isOn ? Text("on") : Text("off"))
+    }
+}
+
+/// Horizontal refusal shake: two quick oscillations that end at rest.
+struct ShakeEffect: GeometryEffect {
+    var animatableData: CGFloat
+
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        let x = -5 * sin(animatableData * CGFloat.pi * 4)
+        return ProjectionTransform(CGAffineTransform(translationX: x, y: 0))
+    }
+}
+
+/// A window that closes on ⌘W (the app has no main menu to provide it) and,
+/// optionally, on Esc.
+final class OrigamiWindow: NSWindow {
+    var closesOnEscape = true
+
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if super.performKeyEquivalent(with: event) { return true }
+        let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+        if flags == .command, event.charactersIgnoringModifiers == "w" {
+            performClose(nil)
+            return true
+        }
+        return false
+    }
+
+    override func cancelOperation(_ sender: Any?) {
+        if closesOnEscape {
+            performClose(sender)
+        }
+    }
+}

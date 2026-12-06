@@ -1,0 +1,8 @@
+node_modules/
+out/
+.remotion/
+*.log
+
+# Copies of docs/media made by `npm run captures`; only the manifest is tracked.
+public/captures/*
+!public/captures/manifest.json

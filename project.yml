@@ -1,0 +1,112 @@
+# XcodeGen spec. Origami.xcodeproj is generated from this file and is not
+# committed:
+#
+#   brew install xcodegen
+#   make project        # or: xcodegen generate
+#
+# The defaults build with no Apple account and no secrets (ad-hoc signing).
+# Release signing, notarization and the Sparkle key are layered on top by
+# scripts/build-dmg.sh and .github/workflows/release.yml. See docs/RELEASING.md.
+
+name: Origami
+
+options:
+  bundleIdPrefix: com.ariomoniri
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.6.0
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    # Version shown to users, and the build number Sparkle compares. The release
+    # workflow overrides both: MARKETING_VERSION from the tag and
+    # CURRENT_PROJECT_VERSION from the commit count, so it always increases.
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Universal binary (arm64 + x86_64). Debug builds only the active
+    # architecture for speed.
+    ARCHS: $(ARCHS_STANDARD)
+    # Ad-hoc signing ("-") so the project builds on any Mac and on CI with no
+    # certificate. Release builds are re-signed with Developer ID by
+    # scripts/build-dmg.sh.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    PROVISIONING_PROFILE_SPECIFIER: ""
+  configs:
+    Debug:
+      ONLY_ACTIVE_ARCH: "YES"
+    Release:
+      ONLY_ACTIVE_ARCH: "NO"
+
+targets:
+  Origami:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: Origami
+        excludes:
+          - Resources/Origami.entitlements
+    dependencies:
+      - package: Sparkle
+    settings:
+      base:
+        PRODUCT_NAME: Origami
+        PRODUCT_BUNDLE_IDENTIFIER: com.ariomoniri.Origami
+        INFOPLIST_FILE: Origami/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGN_ENTITLEMENTS: Origami/Resources/Origami.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OBJC_BRIDGING_HEADER: Origami/Input/Origami-Bridging-Header.h
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        # MultitouchSupport is a private framework. The SDK ships a link stub
+        # for it; weak-link so the app still launches (and can report the
+        # problem) if a future macOS removes or renames the framework.
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SDKROOT)/System/Library/PrivateFrameworks"
+        OTHER_LDFLAGS: "$(inherited) -weak_framework MultitouchSupport"
+        # Sparkle. Info.plist reads these as $(ORIGAMI_APPCAST_URL) and
+        # $(ORIGAMI_SPARKLE_PUBLIC_KEY). The release workflow uploads
+        # appcast.xml to every GitHub Release, so this URL always resolves to
+        # the newest one.
+        ORIGAMI_APPCAST_URL: "https://github.com/ArioMoniri/Origami/releases/latest/download/appcast.xml"
+        # Base64 EdDSA public key printed by Sparkle's generate_keys. Empty for
+        # local and CI builds; the release workflow passes the repository
+        # variable SPARKLE_ED_PUBLIC_KEY. An app built without it cannot
+        # verify, and therefore will not install, updates.
+        ORIGAMI_SPARKLE_PUBLIC_KEY: ""
+      configs:
+        Debug:
+          # Off in Debug: library validation would stop the ad-hoc signed
+          # test bundle from loading into the app when running unit tests.
+          ENABLE_HARDENED_RUNTIME: "NO"
+        Release:
+          ENABLE_HARDENED_RUNTIME: "YES"
+          # No get-task-allow in shipped builds; notarization rejects it.
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: "NO"
+    scheme:
+      testTargets:
+        - OrigamiTests
+      gatherCoverageData: true
+
+  OrigamiTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: OrigamiTests
+    dependencies:
+      # Makes Origami.app the test host: XcodeGen derives TEST_HOST from this.
+      - target: Origami
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ariomoniri.OrigamiTests
+        GENERATE_INFOPLIST_FILE: "YES"
+        BUNDLE_LOADER: $(TEST_HOST)

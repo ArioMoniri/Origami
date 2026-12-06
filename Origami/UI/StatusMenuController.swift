@@ -1,0 +1,296 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import AppKit
+import Combine
+import QuartzCore
+
+/// Owns the menu-bar item and its menu. A plain `NSMenu`: the least
+/// surprising thing for a utility, with keyboard and VoiceOver support built in.
+final class StatusMenuController: NSObject, NSMenuDelegate {
+    private let env: UIEnvironment
+    private let statusItem: NSStatusItem
+    private let menu = NSMenu()
+    private let dot = NSView(frame: NSRect(x: 0, y: 0, width: 5, height: 5))
+
+    private var cancellables = Set<AnyCancellable>()
+    private var isMenuOpen = false
+    private var resumeTimer: Timer?
+    private var finishObserver: NSObjectProtocol?
+
+    init(env: UIEnvironment) {
+        self.env = env
+        self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        super.init()
+
+        menu.autoenablesItems = false
+        menu.delegate = self
+        statusItem.menu = menu
+
+        if let button = statusItem.button {
+            let image = NSImage(named: "StatusBarItemImage")
+            image?.isTemplate = true
+            image?.size = NSSize(width: 16, height: 16)
+            button.image = image
+            button.imagePosition = .imageOnly
+            button.setAccessibilityTitle("Origami")
+
+            dot.wantsLayer = true
+            dot.layer?.cornerRadius = 2.5
+            dot.isHidden = true
+            button.addSubview(dot)
+        }
+
+        // `@Published` fires before the value is stored, so refresh on the
+        // next turn of the run loop, when every source is up to date.
+        let refresh: () -> Void = { [weak self] in
+            DispatchQueue.main.async { self?.stateChanged() }
+        }
+        env.settings.$isPaused.sink { _ in refresh() }.store(in: &cancellables)
+        env.settings.$modifiers.sink { _ in refresh() }.store(in: &cancellables)
+        env.settings.$excludedBundleIDs.sink { _ in refresh() }.store(in: &cancellables)
+        env.permissions.$isTrusted.sink { _ in refresh() }.store(in: &cancellables)
+        env.state.$justUpdatedToVersion.sink { _ in refresh() }.store(in: &cancellables)
+
+        finishObserver = NotificationCenter.default.addObserver(
+            forName: .origamiOnboardingFinished,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.pulse()
+        }
+
+        stateChanged()
+    }
+
+    deinit {
+        resumeTimer?.invalidate()
+        if let finishObserver {
+            NotificationCenter.default.removeObserver(finishObserver)
+        }
+    }
+
+    // MARK: NSMenuDelegate
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        rebuildMenu()
+    }
+
+    func menuWillOpen(_ menu: NSMenu) {
+        isMenuOpen = true
+    }
+
+    func menuDidClose(_ menu: NSMenu) {
+        isMenuOpen = false
+    }
+
+    // MARK: State
+
+    private func stateChanged() {
+        updateIcon()
+        // An open menu is rebuilt the next time it opens, not under the pointer.
+        if !isMenuOpen {
+            rebuildMenu()
+        }
+    }
+
+    private func updateIcon() {
+        guard let button = statusItem.button else { return }
+        let trusted = env.permissions.isTrusted
+        let paused = env.settings.isPaused
+        let updated = env.state.justUpdatedToVersion != nil
+
+        button.appearsDisabled = paused || !trusted
+
+        let dotColor: NSColor?
+        if !trusted {
+            dotColor = NSColor.systemOrange
+        } else if updated && !paused {
+            dotColor = NSColor.controlAccentColor
+        } else {
+            dotColor = nil
+        }
+        if let dotColor {
+            let bounds = button.bounds
+            let y: CGFloat = button.isFlipped ? bounds.maxY - 5 - 3 : 3
+            dot.frame = NSRect(x: bounds.maxX - 5 - 3, y: y, width: 5, height: 5)
+            dot.layer?.backgroundColor = dotColor.cgColor
+            dot.isHidden = false
+        } else {
+            dot.isHidden = true
+        }
+
+        let value: String
+        if !trusted {
+            value = String(localized: "Accessibility access is off")
+        } else if paused {
+            value = String(localized: "Paused")
+        } else if updated {
+            value = String(localized: "Updated")
+        } else {
+            value = String(localized: "On")
+        }
+        button.setAccessibilityValue(value)
+        button.toolTip = nil
+    }
+
+    // MARK: Menu
+
+    private func rebuildMenu() {
+        menu.removeAllItems()
+
+        let trusted = env.permissions.isTrusted
+        let paused = env.settings.isPaused
+
+        // 1. Status
+        if !trusted {
+            let needed = disabledItem(String(localized: "Accessibility access needed"))
+            needed.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: nil)
+            needed.toolTip = String(localized: "Origami can't move windows until it's turned on.")
+            menu.addItem(needed)
+            menu.addItem(actionItem(String(localized: "Turn On in System Settings…"),
+                                    #selector(requestAccess(_:))))
+        } else if paused {
+            menu.addItem(disabledItem(String(localized: "Paused")))
+        } else {
+            let keys = env.settings.modifiers.symbols
+            menu.addItem(disabledItem(String(localized: "Origami is on — hold \(keys)")))
+        }
+
+        // 2. Pause
+        if paused {
+            menu.addItem(actionItem(String(localized: "Resume Origami"), #selector(togglePause(_:))))
+        } else {
+            menu.addItem(actionItem(String(localized: "Pause Origami"), #selector(togglePause(_:))))
+            let hour = actionItem(String(localized: "Pause for 1 Hour"), #selector(pauseForAnHour(_:)))
+            hour.isAlternate = true
+            hour.keyEquivalentModifierMask = [.option]
+            menu.addItem(hour)
+        }
+
+        // 3. Ignore the frontmost app
+        if let app = env.state.frontmostApp,
+           !app.bundleID.isEmpty,
+           app.bundleID != Bundle.main.bundleIdentifier {
+            let ignore = actionItem(String(localized: "Ignore “\(app.name)”"), #selector(toggleIgnore(_:)))
+            ignore.representedObject = app.bundleID
+            ignore.state = env.settings.excludedBundleIDs.contains(app.bundleID) ? .on : .off
+            menu.addItem(ignore)
+        }
+
+        menu.addItem(NSMenuItem.separator())
+
+        // 5. What's new, only after an update
+        if let version = env.state.justUpdatedToVersion {
+            menu.addItem(actionItem(String(localized: "What's New in \(version)"), #selector(showWhatsNew(_:))))
+        }
+
+        menu.addItem(actionItem(String(localized: "How It Works"), #selector(showOnboarding(_:))))
+        menu.addItem(actionItem(String(localized: "Settings…"), #selector(showSettings(_:)), key: ","))
+
+        menu.addItem(NSMenuItem.separator())
+
+        menu.addItem(actionItem(String(localized: "About Origami"), #selector(showAbout(_:))))
+        menu.addItem(actionItem(String(localized: "Quit Origami"), #selector(quit(_:)), key: "q"))
+    }
+
+    private func disabledItem(_ title: String) -> NSMenuItem {
+        let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+        item.isEnabled = false
+        return item
+    }
+
+    private func actionItem(_ title: String, _ action: Selector, key: String = "") -> NSMenuItem {
+        let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
+        item.target = self
+        item.isEnabled = true
+        return item
+    }
+
+    // MARK: Actions
+
+    @objc private func requestAccess(_ sender: Any?) {
+        env.permissions.startMonitoring()
+        env.permissions.request()
+    }
+
+    @objc private func togglePause(_ sender: Any?) {
+        resumeTimer?.invalidate()
+        resumeTimer = nil
+        env.settings.isPaused.toggle()
+    }
+
+    @objc private func pauseForAnHour(_ sender: Any?) {
+        resumeTimer?.invalidate()
+        env.settings.isPaused = true
+        let timer = Timer(timeInterval: 3600, repeats: false) { [weak self] _ in
+            guard let self else { return }
+            self.resumeTimer = nil
+            if self.env.settings.isPaused {
+                self.env.settings.isPaused = false
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        resumeTimer = timer
+    }
+
+    @objc private func toggleIgnore(_ sender: NSMenuItem) {
+        guard let bundleID = sender.representedObject as? String else { return }
+        var list = env.settings.excludedBundleIDs
+        if list.contains(bundleID) {
+            list.removeAll { $0 == bundleID }
+        } else {
+            list.append(bundleID)
+        }
+        env.settings.excludedBundleIDs = list
+    }
+
+    @objc private func showWhatsNew(_ sender: Any?) {
+        if let version = env.state.justUpdatedToVersion {
+            env.settings.lastSeenVersion = version
+        }
+        env.state.justUpdatedToVersion = nil
+        NSWorkspace.shared.open(OrigamiLinks.releases)
+    }
+
+    @objc private func showOnboarding(_ sender: Any?) {
+        env.actions.showOnboarding()
+    }
+
+    @objc private func showSettings(_ sender: Any?) {
+        env.actions.showSettings()
+    }
+
+    @objc private func showAbout(_ sender: Any?) {
+        env.actions.showAbout()
+    }
+
+    @objc private func quit(_ sender: Any?) {
+        env.actions.quit()
+    }
+
+    // MARK: Pulse
+
+    /// One 1.0 → 1.15 → 1.0 pulse so the eye finds the icon after onboarding.
+    private func pulse() {
+        guard !OrigamiMotion.systemReduceMotion, let button = statusItem.button else { return }
+        button.wantsLayer = true
+        guard let layer = button.layer else { return }
+
+        // Scale about the centre whatever the layer's anchor point is.
+        let bounds = layer.bounds
+        let pivotX = (0.5 - layer.anchorPoint.x) * bounds.width
+        let pivotY = (0.5 - layer.anchorPoint.y) * bounds.height
+        let transforms: [CATransform3D] = [1.0, 1.15, 1.0].map { (scale: CGFloat) -> CATransform3D in
+            var transform = CATransform3DMakeTranslation(pivotX, pivotY, 0)
+            transform = CATransform3DScale(transform, scale, scale, 1)
+            return CATransform3DTranslate(transform, -pivotX, -pivotY, 0)
+        }
+
+        let animation = CAKeyframeAnimation(keyPath: "transform")
+        animation.values = transforms.map { NSValue(caTransform3D: $0) }
+        animation.keyTimes = [0, 0.5, 1]
+        animation.duration = 0.4
+        animation.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        layer.add(animation, forKey: "origami.pulse")
+    }
+}

@@ -1,19 +1,197 @@
-# Origami ![](https://github.com/kentywang/Origami/blob/master/Orikogi/24x24.png) 
+<p align="center"><img src="docs/media/banner.png" alt="Origami: windows that follow your fingers" width="100%"></p>
 
-### 👩‍💻 Pinch to resize any window
-![](https://github.com/kentywang/Origami/blob/master/demo.gif)
+<h1><img src="docs/media/logo.svg" alt="" height="28"> Origami</h1>
 
-On macOS, there are plenty of trackpad gestures for navigating the desktop environment, such as switching between Spaces or viewing all windows open. But manually resizing a window still requires placing the cursor over the edge of a window and dragging. And if I wanted to also resize in another direction, I would have to place the cursor over the other edge and drag again. Considering the technology available, I think this is pretty unrefined.
+Move and resize any Mac window from the trackpad: hold two keys, then drag or pinch.
 
-I built this app so that I could resize windows the same way I zoom in and out when looking at photos: by spreading and pinching with two fingers. This means that windows can be resized in all four directions simultaneously and independently.
+![Diagram: hold Option and Command, drag one finger to move a window, pinch two fingers to resize it](docs/media/hero.gif)
 
-### Usage
-Hold down <kbd>⌥ Option</kbd> and <kbd>⌘ Command</kbd> and use one finger to drag the entire window or two fingers to resize it.
+Watch the [30-second launch video](docs/media/launch.mp4).
 
-### Download
-The latest build can be found under [releases](https://github.com/kentywang/Origami/releases/).
+![Origami moving and resizing a window with trackpad gestures](docs/media/demo.gif)
 
-### Acknowledgments
-Thanks goes to [jnordberg](https://github.com/jnordberg) for building a solution to retrieve raw multitouch data from the trackpad and also for building a [great visualization app](https://github.com/jnordberg/FingerMgmt) for the data that came in super handy for sensitivity tuning and debugging.
+[![CI](https://github.com/ArioMoniri/Origami/actions/workflows/ci.yml/badge.svg)](https://github.com/ArioMoniri/Origami/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/ArioMoniri/Origami?label=release)](https://github.com/ArioMoniri/Origami/releases/latest)
+[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-lightgrey)
 
-Thanks also goes to [keith](https://github.com/keith) for providing a [nice Swift app](https://github.com/keith/ModMove) that served as this app's base. 
+macOS has gestures for Spaces, Mission Control and zooming photos, but resizing a
+window still means aiming at a thin edge and dragging. Origami lets you do it the
+way you zoom a photo. The window's four edges follow your two fingers, so you can
+grow it in every direction at once, or pull out just one side.
+
+Origami lives in the menu bar and has no Dock icon.
+
+## Install
+
+1. Download `Origami.dmg` from the [latest release](https://github.com/ArioMoniri/Origami/releases/latest).
+2. Open it and drag Origami to Applications.
+3. Launch Origami. A short walkthrough lets you practise the gestures, then asks
+   for the one permission it needs.
+
+The app is signed and notarized, a universal binary (Apple silicon and Intel),
+and keeps itself up to date.
+
+Homebrew: `brew install --cask origami` is **coming soon**. It is not available yet.
+
+## Usage
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/move.svg" alt="One finger dragging a window outline" width="240"></td>
+<td align="center" width="50%"><img src="docs/media/pinch.svg" alt="Two fingers spreading while a window outline grows" width="240"></td>
+</tr>
+<tr>
+<td align="center">Hold <kbd>⌥ Option</kbd> + <kbd>⌘ Command</kbd> and drag with <b>one finger</b> to move the window under the pointer.</td>
+<td align="center">Hold <kbd>⌥ Option</kbd> + <kbd>⌘ Command</kbd> and pinch or spread <b>two fingers</b> to resize it.</td>
+</tr>
+</table>
+
+A few details:
+
+- You do not need to click, or aim at a title bar or an edge. Origami acts on
+  whichever window is under the pointer.
+- When resizing, the left and right edges follow your leftmost and rightmost
+  finger, and the top and bottom edges follow your highest and lowest finger.
+  Keep one finger still and only the other side moves. Slide both fingers
+  together and the window moves without changing size.
+- Add <kbd>⇧ Shift</kbd> while resizing to keep the window's aspect ratio.
+- With **Snap to edges** switched on, letting go of a window at the left or right
+  screen edge fills that half, a corner fills that quarter, and the top edge
+  fills the screen.
+- A small indicator shows what is happening, including the live window size
+  while you resize. You can turn it off.
+
+## Permissions
+
+<p align="center"><img src="docs/media/onboarding-2.png" alt="The first-launch window asking for Accessibility access" width="420"></p>
+
+Origami needs one permission: **Accessibility** (System Settings › Privacy &
+Security › Accessibility). macOS requires it before any app may move or resize
+windows that belong to other apps. There is no narrower permission for this.
+
+The walkthrough takes you to the right pane, and Origami notices as soon as you
+flip the switch. You do not have to relaunch it.
+
+What Origami does with that access:
+
+- Finds the window under the pointer and reads its position and size.
+- Sets that window's position and size, and optionally raises it.
+- Reads finger positions from the trackpad while your modifier keys are held.
+
+What it does not do:
+
+- It does not read window contents, record the screen, or log keystrokes.
+- It does not collect, store or send any data about you. There is no analytics
+  and no crash reporting.
+- It makes no network requests other than the update check, which fetches a
+  small feed file from GitHub. See [PRIVACY.md](PRIVACY.md).
+
+Accessibility is a broad permission, and you should be picky about what you give
+it to. The source is all here, and the release builds are produced from it by
+the public workflow described in [docs/RELEASING.md](docs/RELEASING.md).
+
+## Settings
+
+<p align="center">
+<img src="docs/media/settings-gestures.png" alt="The Gestures tab of Settings: keys to hold, speed, snapping and ignored apps" width="320">
+<img src="docs/media/menu.png" alt="The menu bar menu, with Pause, Ignore, How It Works and Settings" width="260">
+</p>
+
+Open **Settings…** from the menu-bar icon.
+
+| Setting | What it does |
+|---|---|
+| Keys to hold | The modifier combination that arms Origami. <kbd>⌥</kbd><kbd>⌘</kbd> by default; change it if that clashes with your shortcuts. |
+| Move speed, Resize speed | How far a window travels for a given finger movement, set separately for each gesture. |
+| Snap to edges | Fill a half, a quarter or the whole screen when a window is released against an edge. Off by default. |
+| Bring window to front | Raise the window you are moving. Turn it off to rearrange background windows without changing focus. |
+| Gesture indicator | The small on-screen label shown during a gesture. |
+| Haptic feedback | A light tap on Force Touch trackpads, for example when a window reaches a snap zone. |
+| Ignored apps | Apps Origami leaves alone. Useful for games, virtual machines and remote-desktop clients. |
+| Open at login | Start Origami when you log in. |
+| Update automatically | Download and install new versions in the background. |
+
+The menu also has **Pause Origami**, for when you want it out of the way for a
+while, and **How It Works**, which reopens the practice step.
+
+## FAQ
+
+**Which macOS versions are supported?**
+macOS 13 Ventura and later, on Apple silicon and Intel.
+
+**Does it work with an external trackpad?**
+Yes. Built-in trackpads and Magic Trackpads are supported, including several at
+once, and a trackpad connected after launch is picked up without a restart.
+Origami needs a multi-touch trackpad; a mouse on its own is not enough yet (see
+the [roadmap](ROADMAP.md)).
+
+**Why is it not on the Mac App Store?**
+It cannot be. The App Store requires apps to be sandboxed, and a sandboxed app is
+not allowed to move other apps' windows; Apple's developer support has confirmed
+there is no entitlement or supported workaround for window managers. Origami
+also reads raw finger positions through a system framework that has no public
+API, which the store's rules do not allow. Most window utilities ship outside
+the store for the same reasons. The trade-off is real: that framework is
+undocumented and Apple could change it in a future macOS release. If that
+happens, expect an update or a note in the [changelog](CHANGELOG.md).
+
+**The gesture does nothing. What should I check?**
+Make sure Origami is switched on under Privacy & Security › Accessibility, that
+it is not paused, and that the app you are pointing at is not in the ignored
+list. Windows in full screen cannot be moved or resized. More in [SUPPORT.md](SUPPORT.md).
+
+**How do I uninstall it or revoke its access?**
+Quit Origami from its menu and move it to the Trash. To revoke access without
+uninstalling, switch Origami off (or select it and press the minus button) in
+System Settings › Privacy & Security › Accessibility. If you enabled **Open at
+login**, it also appears under General › Login Items, where you can remove it.
+Origami keeps only a small preferences file; [SUPPORT.md](SUPPORT.md#removing-origami-completely)
+shows how to delete it.
+
+## Building from source
+
+You need a Mac with a recent Xcode and [Homebrew](https://brew.sh).
+
+```sh
+git clone https://github.com/ArioMoniri/Origami.git
+cd Origami
+brew install xcodegen && make project && make build
+```
+
+`make project` generates the Xcode project; see the [Makefile](Makefile) for the
+other targets. A build you sign yourself has a different signature from the
+released app, so macOS will ask for the Accessibility permission again.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers this and how to work without a trackpad.
+
+## Roadmap
+
+What is done, what is next, and how Origami compares with other window tools:
+[ROADMAP.md](ROADMAP.md).
+
+## Contributing
+
+Bug reports, fixes and ideas are welcome. Start with
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+For anything security-related, please follow [SECURITY.md](SECURITY.md) instead
+of opening a public issue.
+
+## Acknowledgments
+
+- [Kenty Wang](https://github.com/kentywang) wrote the original
+  [Origami](https://github.com/kentywang/Origami) in 2017. The idea, and the
+  name, are his. This repository is a fork that continues that work.
+- [Keith Smiley](https://github.com/keith) wrote
+  [ModMove](https://github.com/keith/ModMove), the app the original Origami was
+  built on. Its licence is kept in [ModMoveLicense](ModMoveLicense).
+- [Johan Nordberg](https://github.com/jnordberg) worked out how to read raw
+  multi-touch data from the trackpad, and built
+  [FingerMgmt](https://github.com/jnordberg/FingerMgmt), a visualiser for that
+  data that was used for tuning and debugging.
+- Updates are delivered with [Sparkle](https://sparkle-project.org).
+
+## Licence
+
+Origami is free software under the [GNU General Public License, version 3](LICENSE).
+It includes MIT-licensed code from ModMove. [NOTICE](NOTICE) lists the copyright
+holders and third-party components.
