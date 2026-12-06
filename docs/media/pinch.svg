@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" width="240" height="150" role="img" aria-labelledby="t d">
+  <title id="t">Pinch to resize</title>
+  <desc id="d">Two finger dots spread apart while a window outline grows on every side.</desc>
+  <style>
+    .w{fill:none;stroke:#57606a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .g{fill:none;stroke:#57606a;stroke-width:1;stroke-dasharray:3 4;opacity:.45}
+    .b{fill:#57606a;opacity:.55}
+    .f{fill:#0969da}
+    .h{fill:#0969da;opacity:.18}
+    @media (prefers-color-scheme:dark){
+      .w,.g{stroke:#9da7b3}.b{fill:#9da7b3}.f,.h{fill:#58a6ff}
+    }
+  </style>
+  <!-- window body -->
+  <rect class="w" rx="6" x="82" y="47" width="76" height="56">
+    <animate attributeName="x" values="82;82;46;46;82" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="y" values="47;47;23;23;47" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="width" values="76;76;148;148;76" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="56;56;104;104;56" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+  </rect>
+  <!-- title bar: follows the top-left corner, the line stretches with the width -->
+  <g transform="translate(82 47)">
+    <animateTransform attributeName="transform" type="translate" values="82 47;82 47;46 23;46 23;82 47" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+    <circle class="b" cx="9" cy="7" r="1.6"/>
+    <circle class="b" cx="15" cy="7" r="1.6"/>
+    <circle class="b" cx="21" cy="7" r="1.6"/>
+    <line class="w" x1="0" y1="14" x2="76" y2="14">
+      <animate attributeName="x2" values="76;76;148;148;76" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  <!-- fingers -->
+  <g transform="translate(136 66)">
+    <animateTransform attributeName="transform" type="translate" values="136 66;136 66;166 44;166 44;136 66" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+    <circle class="h" r="11"/>
+    <circle class="f" r="5.5"/>
+  </g>
+  <g transform="translate(104 88)">
+    <animateTransform attributeName="transform" type="translate" values="104 88;104 88;74 110;74 110;104 88" calcMode="spline" keyTimes="0;0.12;0.5;0.68;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" dur="4.2s" repeatCount="indefinite"/>
+    <circle class="h" r="11"/>
+    <circle class="f" r="5.5"/>
+  </g>
+</svg>
