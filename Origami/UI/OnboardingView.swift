@@ -382,7 +382,9 @@ struct ManualPermissionSteps: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(steps.enumerated()), id: \.offset) { position, text in
+            ForEach(Array(steps.enumerated()), id: \.offset) { item in
+                let position = item.offset
+                let text = item.element
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Text(verbatim: "\(position + 1)")
                         .font(.callout.weight(.semibold).monospacedDigit())

@@ -30,9 +30,9 @@ extension OrigamiStatus: AppEnum {
 
 struct PauseOrigamiIntent: AppIntent {
     static let title: LocalizedStringResource = "Pause Origami"
-    static let description = IntentDescription("Stops Origami responding to gestures until it is resumed.")
+    static let description: IntentDescription? = IntentDescription("Stops Origami responding to gestures until it is resumed.")
     /// Runs in the background. Origami is never brought to the front.
-    static let openAppWhenRun = false
+    static let openAppWhenRun: Bool = false
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<OrigamiStatus> {
@@ -42,8 +42,8 @@ struct PauseOrigamiIntent: AppIntent {
 
 struct ResumeOrigamiIntent: AppIntent {
     static let title: LocalizedStringResource = "Resume Origami"
-    static let description = IntentDescription("Lets Origami respond to gestures again.")
-    static let openAppWhenRun = false
+    static let description: IntentDescription? = IntentDescription("Lets Origami respond to gestures again.")
+    static let openAppWhenRun: Bool = false
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<OrigamiStatus> {
@@ -53,8 +53,8 @@ struct ResumeOrigamiIntent: AppIntent {
 
 struct ToggleOrigamiIntent: AppIntent {
     static let title: LocalizedStringResource = "Toggle Origami"
-    static let description = IntentDescription("Pauses Origami if it is on, and resumes it if it is paused.")
-    static let openAppWhenRun = false
+    static let description: IntentDescription? = IntentDescription("Pauses Origami if it is on, and resumes it if it is paused.")
+    static let openAppWhenRun: Bool = false
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<OrigamiStatus> {
@@ -64,8 +64,8 @@ struct ToggleOrigamiIntent: AppIntent {
 
 struct GetOrigamiStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Origami Status"
-    static let description = IntentDescription("Tells you whether Origami is on, paused, or waiting for Accessibility access.")
-    static let openAppWhenRun = false
+    static let description: IntentDescription? = IntentDescription("Tells you whether Origami is on, paused, or waiting for Accessibility access.")
+    static let openAppWhenRun: Bool = false
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<OrigamiStatus> & ProvidesDialog {
