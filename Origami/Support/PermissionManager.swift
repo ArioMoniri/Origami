@@ -77,10 +77,6 @@ final class PermissionManager: ObservableObject {
     func request() {
         refresh()
         guard !isTrusted else { return }
-        #if APPSTORE
-        // Sandboxed apps cannot raise the system prompt; go straight to the pane.
-        openSystemSettings()
-        #else
         if !hasShownSystemPrompt {
             hasShownSystemPrompt = true
             // Registers Origami in the Accessibility list and shows the
@@ -92,14 +88,15 @@ final class PermissionManager: ObservableObject {
             // means the user dismissed it, so take them there directly.
             openSystemSettings()
         }
-        #endif
     }
 
     /// Opens System Settings › Privacy & Security › Accessibility.
     func openSystemSettings() {
         let candidates = [
-            "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
+            // The long-standing link first: it is the one that still resolves
+            // on every release from macOS 13 on.
             "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
+            "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
         ]
         for string in candidates {
             if let url = URL(string: string), NSWorkspace.shared.open(url) { return }
