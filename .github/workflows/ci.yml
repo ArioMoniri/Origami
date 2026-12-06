@@ -34,6 +34,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Select the newest Xcode
+        run: |
+          # Build with the newest installed Xcode so the app is linked against
+          # the current macOS SDK, and record which one it was.
+          newest="$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
+          if [[ -n "$newest" ]]; then sudo xcode-select -s "$newest"; fi
+          echo "::notice title=Toolchain::$(xcodebuild -version | tr '\n' ' ')with macOS SDK $(xcrun --sdk macosx --show-sdk-version), on macOS $(sw_vers -productVersion). Installed: $(ls /Applications | grep -i "^Xcode" | tr "\n" " ")"
+
       - name: Show toolchain
         run: |
           sw_vers
