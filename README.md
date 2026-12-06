@@ -40,8 +40,16 @@ brew tap ariomoniri/origami https://github.com/ArioMoniri/Origami
 ```
 
 ```bash
+brew trust ariomoniri/origami
+```
+
+```bash
 brew install --cask origami
 ```
+
+The `brew trust` step is needed on current Homebrew, which does not load casks
+from a third-party tap until you trust it. Older Homebrew versions do not have
+that command; skip it there.
 
 ## Usage
 
