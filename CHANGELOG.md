@@ -7,26 +7,31 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Three new gestures. Each is a switch in Settings › Gestures and each is off by
-default, so nothing changes until you turn one on.
-
 ### Added
 
-- **Resize one direction at a time.** A pinch that runs mostly left and right
-  changes only the width; mostly up and down, only the height. Origami decides
-  in the first few millimetres, a diagonal pinch still resizes both ways, and
-  carrying on firmly across the locked direction releases it. Shift (keep the
-  aspect ratio) takes precedence.
-- **Three-finger swipes.** While holding the modifier keys, swipe three fingers
-  left or right to fill that half of the screen, up to fill the screen, and
-  down to put the window back where it was before the swipe. The fingers have
-  to land together, so a move or resize that picks up a third contact is not
-  mistaken for a swipe.
-- **Use with a mouse.** For Macs without a trackpad: while holding the modifier
-  keys, drag with the left button to move the window under the pointer, and
-  with the right button to resize it from the nearest corner. The drag is kept
-  from the app under the pointer; a plain click with the keys held still
-  reaches it. Snap to edges works for mouse moves too.
+- Notch indicator: on a MacBook with a camera housing, gesture feedback (Move,
+  the live size, the pending snap zone, and Paused or Resumed) appears as a
+  small pill that grows out of the notch. Other displays, and full-screen
+  spaces, keep the floating label. Settings › General offers Automatic,
+  Floating only and Off on Macs with a notch; an indicator that was switched
+  off stays off.
+- Three new gestures. Each is a switch in Settings › Gestures and each is off
+  by default, so nothing changes until you turn one on:
+  - **Resize one direction at a time.** A pinch that runs mostly left and right
+    changes only the width; mostly up and down, only the height. Origami decides
+    in the first few millimetres, a diagonal pinch still resizes both ways, and
+    carrying on firmly across the locked direction releases it. Shift (keep the
+    aspect ratio) takes precedence.
+  - **Three-finger swipes.** While holding the modifier keys, swipe three fingers
+    left or right to fill that half of the screen, up to fill the screen, and
+    down to put the window back where it was before the swipe. The fingers have
+    to land together, so a move or resize that picks up a third contact is not
+    mistaken for a swipe.
+  - **Use with a mouse.** For Macs without a trackpad: while holding the modifier
+    keys, drag with the left button to move the window under the pointer, and
+    with the right button to resize it from the nearest corner. The drag is kept
+    from the app under the pointer; a plain click with the keys held still
+    reaches it. Snap to edges works for mouse moves too.
 
 ## [2.0.0] - Unreleased
 

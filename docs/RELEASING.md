@@ -280,7 +280,7 @@ volume and the window background.
 
 `Casks/origami.rb` in this repository is the cask, and the repository itself
 is the tap: users run `brew tap ariomoniri/origami https://github.com/ArioMoniri/Origami`
-and then `brew install --cask origami`.
+then `brew trust ariomoniri/origami` (current Homebrew) and `brew install --cask origami`.
 
 After a release, set `version` in that file, and set `sha256` to the value
 printed in the summary of the Release workflow run.

@@ -34,6 +34,9 @@ struct GeneralSettingsTab: View {
     @State private var openAtLogin: Bool
     @State private var loginError: String?
     @State private var updatesAutomatically: Bool
+    /// A display with a camera housing is attached, so the indicator can
+    /// live in the notch.
+    @State private var hasNotch = DisplayGeometry.anyScreenHasNotch
 
     init(env: UIEnvironment) {
         self.env = env
@@ -57,9 +60,22 @@ struct GeneralSettingsTab: View {
                         }
                     }
                 }
-                Toggle(isOn: $settings.showHUD) {
-                    SettingLabel("Show gesture indicator",
-                                 caption: "A small label with the window's size while you move or resize.")
+                if hasNotch {
+                    // Only a Mac with a notch has a choice to make; every
+                    // other Mac keeps the plain switch.
+                    Picker(selection: $settings.hudStyle) {
+                        Text("Automatic").tag(HUDStyle.automatic)
+                        Text("Floating only").tag(HUDStyle.floating)
+                        Text("Off").tag(HUDStyle.off)
+                    } label: {
+                        SettingLabel("Gesture indicator",
+                                     caption: "Automatic uses the notch on this Mac's display and a floating label elsewhere.")
+                    }
+                } else {
+                    Toggle(isOn: $settings.showHUD) {
+                        SettingLabel("Show gesture indicator",
+                                     caption: "A small label with the window's size while you move or resize.")
+                    }
                 }
                 Toggle(isOn: $settings.bringToFront) {
                     SettingLabel("Bring window to front",
@@ -102,6 +118,10 @@ struct GeneralSettingsTab: View {
             openAtLogin = env.loginItem.isEnabled
             updatesAutomatically = env.actions.automaticallyChecksForUpdates
             permissions.refresh()
+            hasNotch = DisplayGeometry.anyScreenHasNotch
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
+            hasNotch = DisplayGeometry.anyScreenHasNotch
         }
     }
 

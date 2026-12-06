@@ -41,6 +41,9 @@ Ticked items are in the 2.0 development branch.
 - [x] Mouse fallback: hold the modifier keys and drag with the mouse, for Macs
       without a trackpad, as an option
 - [x] Homebrew cask (tap served from this repository)
+- [x] Gesture indicator in the notch on MacBooks that have one
+- [ ] Notch indicator checked on real hardware: every notched model and
+      display scaling, and a notched display beside an external one
 - [ ] Localisation with String Catalogs
 - [ ] Richer snap targets with a preview outline (for example thirds)
 
