@@ -4,6 +4,7 @@ import AppIntents
 
 /// Makes the actions available without any setup: they appear in the
 /// Shortcuts app and in Spotlight as soon as Origami is installed.
+@available(macOS 13.0, *)
 struct OrigamiShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: PauseOrigamiIntent(),

@@ -4,6 +4,7 @@ import AppIntents
 import XCTest
 @testable import Origami
 
+@available(macOS 13.0, *)
 final class OrigamiIntentTests: XCTestCase {
     func testNoIntentBringsTheAppToTheFront() {
         XCTAssertFalse(PauseOrigamiIntent.openAppWhenRun)

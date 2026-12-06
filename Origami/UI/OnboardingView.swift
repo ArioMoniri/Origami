@@ -224,7 +224,7 @@ struct OnboardingView: View {
 
             Button(action: { model.primaryAction() }) {
                 Text(primaryTitle)
-                    .contentTransition(.opacity)
+                    .origamiOpacityContentTransition()
                     .frame(minWidth: 84)
             }
             .buttonStyle(.borderedProminent)

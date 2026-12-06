@@ -9,6 +9,7 @@
 import AppIntents
 import Foundation
 
+@available(macOS 13.0, *)
 extension OrigamiStatus: AppEnum {
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Origami Status"
 
@@ -28,6 +29,7 @@ extension OrigamiStatus: AppEnum {
     }
 }
 
+@available(macOS 13.0, *)
 struct PauseOrigamiIntent: AppIntent {
     static let title: LocalizedStringResource = "Pause Origami"
     static let description: IntentDescription? = IntentDescription("Stops Origami responding to gestures until it is resumed.")
@@ -40,6 +42,7 @@ struct PauseOrigamiIntent: AppIntent {
     }
 }
 
+@available(macOS 13.0, *)
 struct ResumeOrigamiIntent: AppIntent {
     static let title: LocalizedStringResource = "Resume Origami"
     static let description: IntentDescription? = IntentDescription("Lets Origami respond to gestures again.")
@@ -51,6 +54,7 @@ struct ResumeOrigamiIntent: AppIntent {
     }
 }
 
+@available(macOS 13.0, *)
 struct ToggleOrigamiIntent: AppIntent {
     static let title: LocalizedStringResource = "Toggle Origami"
     static let description: IntentDescription? = IntentDescription("Pauses Origami if it is on, and resumes it if it is paused.")
@@ -62,6 +66,7 @@ struct ToggleOrigamiIntent: AppIntent {
     }
 }
 
+@available(macOS 13.0, *)
 struct GetOrigamiStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Origami Status"
     static let description: IntentDescription? = IntentDescription("Tells you whether Origami is on, paused, or waiting for Accessibility access.")

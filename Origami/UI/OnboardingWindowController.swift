@@ -47,7 +47,9 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
         // The window is sized here, not by SwiftUI: left to itself the hosting
         // controller adds the title bar's height to the content's and leaves
         // an empty band under the view.
-        hosting.sizingOptions = []
+        if #available(macOS 13.0, *) {
+            hosting.sizingOptions = []
+        }
         newWindow.contentViewController = hosting
         newWindow.setContentSize(NSSize(width: 520, height: 420))
         newWindow.title = String(localized: "Welcome to Origami")

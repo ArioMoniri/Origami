@@ -35,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private let settings = AppSettings()
     private let state = AppState()
     private let permissions = PermissionManager()
-    private let loginItem = LoginItem()
+    private let loginItem: LoginItemControlling = LoginItem.make()
 
     private var updater: UpdaterController?
     private var touchSource: MultitouchSource?

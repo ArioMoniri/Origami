@@ -165,3 +165,34 @@ final class OrigamiWindow: NSWindow {
         }
     }
 }
+
+// MARK: - Fallbacks for macOS 12
+
+extension View {
+    /// The grouped settings form of macOS 13 and later. macOS 12 has no
+    /// grouped style, so the plain form is given margins and made to scroll
+    /// inside the fixed-size settings pane.
+    @ViewBuilder
+    func origamiGroupedForm() -> some View {
+        if #available(macOS 13.0, *) {
+            formStyle(.grouped)
+        } else {
+            ScrollView {
+                self
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    /// Cross-fades text when it changes. Before macOS 13 the text simply
+    /// changes.
+    @ViewBuilder
+    func origamiOpacityContentTransition() -> some View {
+        if #available(macOS 13.0, *) {
+            contentTransition(.opacity)
+        } else {
+            self
+        }
+    }
+}

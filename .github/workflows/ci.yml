@@ -69,6 +69,26 @@ jobs:
           echo "architectures: $archs"
           [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]
 
+      - name: Check the app can load on macOS 12
+        run: |
+          # The compiler checks API availability. This checks the two things
+          # it does not: the minimum version recorded in the binary, and that
+          # frameworks macOS 12 does not have (AppIntents) are weak-linked, so
+          # the app still launches without them.
+          binary=build/DerivedData/Build/Products/Release/Origami.app/Contents/MacOS/Origami
+          for arch in arm64 x86_64; do
+            commands="$(otool -arch "$arch" -l "$binary")"
+            minimum="$(awk '/LC_BUILD_VERSION/ {b=1} b && $1 == "minos" {print $2; exit}' <<<"$commands")"
+            weak="$(awk '/LC_LOAD_WEAK_DYLIB/ {w=1} /LC_LOAD_DYLIB/ {w=0} w && $1 == "name" {print $2}' <<<"$commands")"
+            strong="$(awk '/LC_LOAD_WEAK_DYLIB/ {s=0} /LC_LOAD_DYLIB/ {s=1} s && $1 == "name" {print $2}' <<<"$commands")"
+            echo "$arch: minimum macOS $minimum"
+            echo "weak-linked:"; echo "$weak"
+            echo "required:"; echo "$strong"
+            [[ "$minimum" == 12.* ]]
+            [[ "$strong" != *AppIntents* ]]
+          done
+          echo "::notice title=Minimum macOS::$minimum. Weak-linked: $(tr '\n' ' ' <<<"$weak")"
+
   scripts:
     name: Check scripts
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository

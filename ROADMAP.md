@@ -10,7 +10,7 @@ them. If you want to pick one up, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Ticked items are in the 2.0 development branch.
 
-- [x] Rebuilt on a current toolchain (Swift 5, macOS 13+, universal binary)
+- [x] Rebuilt on a current toolchain (Swift 5, macOS 12+, universal binary)
 - [x] Gesture maths rewritten as a tested, self-contained engine: no jumps when a
       finger lands or lifts, slow movements are no longer rounded away
 - [x] Built-in and Magic Trackpads, several at once, with hot-plug

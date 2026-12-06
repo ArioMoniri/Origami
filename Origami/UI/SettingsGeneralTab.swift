@@ -111,7 +111,7 @@ struct GeneralSettingsTab: View {
                 Text("Permission")
             }
         }
-        .formStyle(.grouped)
+        .origamiGroupedForm()
         .frame(width: SettingsTab.general.contentSize.width,
                height: SettingsTab.general.contentSize.height)
         .onAppear {

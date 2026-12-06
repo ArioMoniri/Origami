@@ -12,7 +12,7 @@ Hold <kbd>⌥</kbd> <kbd>⌘</kbd>, then drag one finger to move the window unde
 [![All versions](https://img.shields.io/badge/All%20versions-releases-444444?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ArioMoniri/Origami/releases)
 
 [![CI](https://github.com/ArioMoniri/Origami/actions/workflows/ci.yml/badge.svg)](https://github.com/ArioMoniri/Origami/actions/workflows/ci.yml)
-![macOS 13 or later](https://img.shields.io/badge/macOS-13%2B-blue)
+![macOS 12 or later](https://img.shields.io/badge/macOS-12%2B-blue)
 ![Apple silicon and Intel](https://img.shields.io/badge/CPU-Apple%20silicon%20%7C%20Intel-blue)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
 
@@ -39,9 +39,8 @@ Origami lives in the menu bar and has no Dock icon.
 
 ## Install
 
-**Requirements:** macOS 13 Ventura or later, on Apple silicon or Intel, with a
-built-in trackpad or a Magic Trackpad. Support for older macOS versions is being
-worked on in [#58](https://github.com/ArioMoniri/Origami/issues/58). Every
+**Requirements:** macOS 12 Monterey or later, on Apple silicon or Intel, with a
+built-in trackpad or a Magic Trackpad. Every
 published version stays available on the [releases page](https://github.com/ArioMoniri/Origami/releases).
 
 ### Download
@@ -156,6 +155,24 @@ works once **Use with a mouse** is switched on in Settings.
 </details>
 
 <details>
+<summary><b>Which Macs and macOS versions are supported?</b></summary>
+
+macOS 12 Monterey or later, on Apple silicon and Intel: the download is one
+universal app for both. Two things differ by version:
+
+| | macOS 12 | macOS 13 and later |
+| --- | --- | --- |
+| Shortcuts actions | Not offered | Available |
+| Open at login | A launch agent in `~/Library/LaunchAgents` | A login item, listed under System Settings › General › Login Items |
+
+After an upgrade from macOS 12, Origami replaces its launch agent with the login
+item the next time it starts. Origami was built and tested on macOS 26. Earlier
+versions are supported by the build but have not been run by the maintainers, so
+reports from them are welcome in the [issues](https://github.com/ArioMoniri/Origami/issues).
+
+</details>
+
+<details>
 <summary><b>Why is it not on the Mac App Store?</b></summary>
 
 It cannot be. The store requires the App Sandbox, and a sandboxed app is not
@@ -180,7 +197,7 @@ not in the ignored list. Full-screen windows cannot be moved or resized. More in
 <details>
 <summary><b>Can I pause Origami from Shortcuts or a Focus?</b></summary>
 
-Yes. The Shortcuts app has **Pause Origami**, **Resume Origami**, **Toggle
+Yes, on macOS 13 or later. The Shortcuts app has **Pause Origami**, **Resume Origami**, **Toggle
 Origami** and **Get Origami Status**. They run in the background and never bring
 Origami to the front.
 
