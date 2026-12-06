@@ -24,7 +24,8 @@ Origami lives in the menu bar and has no Dock icon.
 
 ## Install
 
-1. Download `Origami.dmg` from the [latest release](https://github.com/ArioMoniri/Origami/releases/latest).
+1. Download [Origami-2.0.0.dmg](https://github.com/ArioMoniri/Origami/releases/download/v2.0.0/Origami-2.0.0.dmg)
+   (or pick a version from the [releases page](https://github.com/ArioMoniri/Origami/releases/latest)).
 2. Open it and drag Origami to Applications.
 3. Launch Origami. A short walkthrough lets you practise the gestures, then asks
    for the one permission it needs.
@@ -32,7 +33,15 @@ Origami lives in the menu bar and has no Dock icon.
 The app is signed and notarized, a universal binary (Apple silicon and Intel),
 and keeps itself up to date.
 
-Homebrew: `brew install --cask origami` is **coming soon**. It is not available yet.
+Or with Homebrew:
+
+```bash
+brew tap ariomoniri/origami https://github.com/ArioMoniri/Origami
+```
+
+```bash
+brew install --cask origami
+```
 
 ## Usage
 

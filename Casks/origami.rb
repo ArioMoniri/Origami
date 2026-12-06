@@ -1,17 +1,14 @@
-# Homebrew cask template for Origami.
+# Homebrew cask for Origami, served from this repository as a tap:
 #
-# Copy this file to Casks/origami.rb in a tap repository (for example
-# ArioMoniri/homebrew-tap), then for each version you want new installs to
-# start from, set `version` and `sha256`. The SHA-256 of the DMG is printed in
-# the summary of the Release workflow run; or run:
+#   brew tap ariomoniri/origami https://github.com/ArioMoniri/Origami
+#   brew install --cask origami
 #
-#   shasum -a 256 Origami-<version>.dmg
-#
-# Install with:  brew install --cask ariomoniri/tap/origami
+# After a release, set `version` and `sha256` (the SHA-256 is printed in the
+# summary of the Release workflow run).
 
 cask "origami" do
   version "2.0.0"
-  sha256 "REPLACE_WITH_THE_SHA256_OF_THE_DMG"
+  sha256 "a9245ac900f7533d01f018bf80eacd3a9964e434d97d7d6267e63c9eb0357eb3"
 
   url "https://github.com/ArioMoniri/Origami/releases/download/v#{version}/Origami-#{version}.dmg"
   name "Origami"
