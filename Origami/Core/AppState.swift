@@ -22,6 +22,15 @@ final class AppState: ObservableObject {
     @Published var pendingSnap: SnapTarget?
     /// Set once after an update so the menu can show a quiet "what's new" row.
     @Published var justUpdatedToVersion: String?
+    /// While `true` (the onboarding practice step is on screen) gestures are
+    /// routed to `practiceUpdates` instead of to real windows, so the
+    /// tutorial works before Accessibility access has been granted.
+    @Published var isPracticing = false
+    /// Gesture deltas for the onboarding practice sheet. Sent on the main thread.
+    let practiceUpdates = PassthroughSubject<GestureUpdate, Never>()
+    /// Bundle identifier and name of the app that was frontmost before the
+    /// menu opened, for the "Ignore <app>" menu row.
+    @Published var frontmostApp: (bundleID: String, name: String)?
 }
 
 /// Services the UI needs from the rest of the app. The app delegate owns the
