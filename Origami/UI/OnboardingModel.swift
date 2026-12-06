@@ -62,6 +62,12 @@ final class OnboardingModel: ObservableObject {
         index >= steps.count - 1
     }
 
+    /// On this macOS the user adds Origami to the list by hand, so the
+    /// permission step shows numbered instructions (see `PermissionFlow`).
+    var usesManualSteps: Bool {
+        env.permissions.flow == .manualSteps
+    }
+
     // MARK: Lifecycle
 
     func start() {
@@ -123,13 +129,23 @@ final class OnboardingModel: ObservableObject {
         finish(openSettings: true)
     }
 
+    /// Shows the app in Finder so it can be dragged into System Settings.
+    func revealInFinder() {
+        guard step == .permission, !granted else { return }
+        env.permissions.startMonitoring()
+        env.permissions.revealInFinder()
+    }
+
     private func requestAccess() {
-        guard !isWaiting, !granted else { return }
+        guard !granted else { return }
+        // With the manual steps the button stays live while waiting: System
+        // Settings may need opening again, and nothing else will open it.
+        guard !isWaiting || usesManualSteps else { return }
         env.permissions.startMonitoring()
         env.permissions.request()
         if env.permissions.isTrusted {
             accessGranted()
-        } else {
+        } else if !isWaiting {
             setWaiting(true)
             Announcer.say(String(localized: "Waiting for Accessibility access"))
         }

@@ -149,6 +149,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             menu.addItem(needed)
             menu.addItem(actionItem(String(localized: "Turn On in System Settings…"),
                                     #selector(requestAccess(_:))))
+            if env.permissions.flow == .manualSteps {
+                // Where macOS no longer lists Origami by itself, the user
+                // may need the app in hand to drag it into the list.
+                menu.addItem(actionItem(String(localized: "Reveal Origami in Finder"),
+                                        #selector(revealInFinder(_:))))
+            }
         } else if paused {
             menu.addItem(disabledItem(String(localized: "Paused")))
         } else {
@@ -211,6 +217,11 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     @objc private func requestAccess(_ sender: Any?) {
         env.permissions.startMonitoring()
         env.permissions.request()
+    }
+
+    @objc private func revealInFinder(_ sender: Any?) {
+        env.permissions.startMonitoring()
+        env.permissions.revealInFinder()
     }
 
     @objc private func togglePause(_ sender: Any?) {
