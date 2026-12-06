@@ -42,28 +42,39 @@ struct GestureSettingsTab: View {
             Section {
                 Toggle(isOn: $settings.snapToEdges) {
                     SettingLabel("Snap to screen edges",
-                                 caption: "Dropping a window against an edge or corner fills that half or quarter of the screen.")
+                                 caption: "Move a window to a screen edge to fill that half, or to a corner for a quarter.",
+                                 help: help(.snapToEdges),
+                                 modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.singleAxisResize) {
                     SettingLabel("Resize one direction at a time",
-                                 caption: "A pinch that runs mostly left and right changes only the width; mostly up and down, only the height.")
+                                 caption: "Pinch sideways to change only the width, or up and down for only the height.",
+                                 help: help(.singleAxis),
+                                 modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.threeFingerSwipes) {
                     SettingLabel("Three-finger swipes",
-                                 caption: "While holding \(settings.modifiers.symbols), swipe left or right to fill that half of the screen, up to fill it all, and down to put the window back.")
+                                 caption: "Hold \(settings.modifiers.symbols) and swipe: left or right for half the screen, up to fill it, down to put the window back.",
+                                 help: help(.swipes),
+                                 modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.mouseFallback) {
                     SettingLabel("Use with a mouse",
-                                 caption: "While holding \(settings.modifiers.symbols), drag with the left button to move a window and with the right button to resize it.")
+                                 caption: "Hold \(settings.modifiers.symbols), then drag with the left button to move a window or with the right button to resize it.",
+                                 help: help(.mouse),
+                                 modifiers: settings.modifiers)
                 }
             }
 
             Section {
                 IgnoredAppsEditor(settings: settings)
-                Text("Origami does nothing while the pointer is over these apps' windows.")
-                    .font(.footnote)
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text("Origami does nothing while the pointer is over these apps' windows.")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    SettingHelpButton(help: help(.ignoredApps), modifiers: settings.modifiers)
+                }
             } header: {
                 Text("Ignored apps")
             }
@@ -74,6 +85,10 @@ struct GestureSettingsTab: View {
         .onDisappear {
             testPad.setPracticing(false)
         }
+    }
+
+    private func help(_ topic: SettingHelp.Topic) -> SettingHelp {
+        SettingHelp.content(for: topic, keys: settings.modifiers.symbols)
     }
 
     // MARK: Keys
@@ -96,10 +111,13 @@ struct GestureSettingsTab: View {
             .accessibilityElement(children: .contain)
             .accessibilityLabel(Text("Keys to hold"))
 
-            Text(keyCaption)
-                .font(.footnote)
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                Text(keyCaption)
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                SettingHelpButton(help: help(.keys), modifiers: settings.modifiers)
+            }
         }
         .padding(.vertical, 2)
     }
@@ -174,6 +192,7 @@ struct GestureSettingsTab: View {
                 Text("Hold \(settings.modifiers.symbols) here to test.")
                     .font(.footnote)
                     .foregroundColor(.secondary)
+                SettingHelpButton(help: help(.speed), modifiers: settings.modifiers)
                 Spacer()
                 if !speedIsDefault {
                     Button(action: { settings.resetGestureTuning() }) {

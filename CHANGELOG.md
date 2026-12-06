@@ -7,6 +7,14 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Every setting has an info button that opens a short guide beside it: a small
+  drawing, two or three numbered steps that name the keys you have chosen, and
+  when the setting is useful.
+- A written user guide, `docs/GUIDE.md`, linked from Settings › About and from
+  each guide.
+
 ### Fixed
 
 - Onboarding no longer stays on "Waiting for access…" after Origami is switched
@@ -30,6 +38,8 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   switch on there.
 - The keys to hold can be changed on the practice step of onboarding: click the
   key caps to choose another combination.
+- The one-line descriptions under the gesture settings are reworded to start
+  with what to do.
 - The last onboarding step shows Origami's menu open under its menu bar icon
   and a recap of the two gestures, and its text now says what to do next.
 

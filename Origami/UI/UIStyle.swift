@@ -27,6 +27,7 @@ enum OrigamiMotion {
 enum OrigamiLinks {
     static let repository = URL(string: "https://github.com/ArioMoniri/Origami")!
     static let releases = URL(string: "https://github.com/ArioMoniri/Origami/releases")!
+    static let guide = URL(string: "https://github.com/ArioMoniri/Origami/blob/HEAD/docs/GUIDE.md")!
     static let licence = URL(string: "https://github.com/ArioMoniri/Origami/blob/HEAD/LICENSE")!
 }
 

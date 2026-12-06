@@ -1,0 +1,166 @@
+# Origami user guide
+
+Origami moves and resizes the window under the pointer while you hold a set of
+modifier keys. This guide goes through each feature in the order it appears in
+Settings. The steps say ⌥ ⌘ (Option and Command), which are the keys Origami
+starts with; if you have chosen others, hold those instead.
+
+The same steps are in the app: every setting has an info button (ⓘ) that opens
+them next to the control.
+
+- [The basics: move and resize](#the-basics-move-and-resize)
+- [Keys to hold](#keys-to-hold)
+- [Speed](#speed)
+- [Snap to screen edges](#snap-to-screen-edges)
+- [Resize one direction at a time](#resize-one-direction-at-a-time)
+- [Three-finger swipes](#three-finger-swipes)
+- [Use with a mouse](#use-with-a-mouse)
+- [Ignored apps](#ignored-apps)
+- [Gesture indicator](#gesture-indicator)
+- [Bring window to front](#bring-window-to-front)
+- [Haptic feedback](#haptic-feedback)
+- [The menu bar icon](#the-menu-bar-icon)
+- [Accessibility access](#accessibility-access)
+
+## The basics: move and resize
+
+1. Put the pointer over any window. It does not have to be the front one, and
+   you do not have to aim for its title bar or its edge.
+2. Hold ⌥ ⌘.
+3. Slide **one finger** on the trackpad: the window moves.
+4. Put **two fingers** down and pinch or spread them: the window resizes.
+
+Let go of the keys and the trackpad is an ordinary trackpad again. **How It
+Works** in the Origami menu opens a practice sheet where you can try this
+without touching a real window.
+
+## Keys to hold
+
+*Settings › Gestures › Hold to activate*
+
+1. Click the key caps to choose the keys that start Origami. At least two are
+   needed, so that it does not trigger while you type.
+2. Hold them with the pointer over a window, then touch the trackpad.
+
+Choose keys you do not already hold for other shortcuts. Origami acts only
+while they are held. The keys can also be changed on the first page of **How It
+Works**: click the key caps there.
+
+## Speed
+
+*Settings › Gestures › Speed*
+
+1. Drag **Move** or **Resize** towards **Fast** and the window travels further
+   for the same finger movement.
+2. Hold ⌥ ⌘ over the test area under the sliders to try the new speed.
+
+**Slow** gives finer control. The two speeds are set separately.
+
+## Snap to screen edges
+
+*Settings › Gestures › Snap to screen edges*
+
+1. Hold ⌥ ⌘ and move a window with one finger.
+2. Take the pointer to a screen edge to fill that half, or to a corner for that
+   quarter.
+3. Lift your finger to drop the window there.
+
+Nothing snaps unless the pointer itself reaches the edge, so a window can still
+sit near an edge without snapping.
+
+## Resize one direction at a time
+
+*Settings › Gestures › Resize one direction at a time*
+
+1. Hold ⌥ ⌘ and put two fingers on the trackpad.
+2. Pinch or spread mostly sideways: only the width changes.
+3. Pinch or spread mostly up and down: only the height changes.
+
+A diagonal pinch still changes both.
+
+## Three-finger swipes
+
+*Settings › Gestures › Three-finger swipes*
+
+1. Hold ⌥ ⌘ with the pointer over a window.
+2. Swipe left or right with three fingers to fill that half of the screen.
+3. Swipe up to fill the screen, or down to put the window back where it was.
+
+Swipes count only while the keys are held, so the three-finger gestures of
+macOS keep working.
+
+## Use with a mouse
+
+*Settings › Gestures › Use with a mouse*
+
+1. Hold ⌥ ⌘.
+2. Press the **left** mouse button on any window and drag: the window moves.
+3. Press the **right** button and drag: the corner nearest the pointer follows,
+   and the opposite corner stays where it is.
+
+The mouse does this only while the keys are held, so ordinary clicks and
+right-clicks are unaffected. This setting is for a Mac without a trackpad, or
+for when your hand is already on the mouse.
+
+## Ignored apps
+
+*Settings › Gestures › Ignored apps*
+
+1. Click the add button (+) and choose an app.
+2. Origami then does nothing while the pointer is over that app's windows.
+3. To undo, select the app and click the remove button (−).
+
+This is useful for apps that use the same keys themselves.
+
+## Gesture indicator
+
+*Settings › General › Show gesture indicator*
+
+1. Hold ⌥ ⌘ and move or resize a window.
+2. A small label shows the window's size until you let go.
+
+On a Mac whose display has a notch the setting is a menu: **Automatic** shows
+the size in the notch on that display and as a floating label on others,
+**Floating only** always uses the label, and **Off** shows nothing.
+
+## Bring window to front
+
+*Settings › General › Bring window to front*
+
+1. Hold ⌥ ⌘ over a window that is behind others.
+2. With the setting on, the window comes to the front as the gesture starts.
+   With it off, the window moves or resizes where it is, behind the others.
+
+Off is handy for arranging a background window without leaving the app you are
+working in.
+
+## Haptic feedback
+
+*Settings › General › Haptic feedback*
+
+1. Hold ⌥ ⌘ and touch the trackpad over a window.
+2. The trackpad gives a light tap when Origami takes hold of the window, and
+   when the window reaches a snap position.
+
+Only trackpads with Force Touch can tap. A mouse never does.
+
+## The menu bar icon
+
+Origami has no Dock icon. Its menu, at the right of the menu bar, shows:
+
+- whether Origami is on and which keys to hold;
+- **Pause Origami**, to switch it off until you resume (hold ⌥ for **Pause for
+  1 Hour**);
+- **How It Works**, the practice sheet;
+- **Settings…**
+
+## Accessibility access
+
+macOS asks for Accessibility access before any app can move or resize other
+apps' windows, and only lets you turn it on in System Settings › Privacy &
+Security › Accessibility. Origami opens that list for you and continues by
+itself once its switch is on.
+
+If the switch is on and Origami still says access is off, an older Origami is
+probably still in the list. See [SUPPORT.md](../SUPPORT.md) for the two buttons
+that fix this.
