@@ -195,6 +195,35 @@ final class AXWindow: WindowHandle {
         return window
     }
 
+    /// The front window of the app with `pid`, for "Set exact size" when
+    /// there is no window Origami has just touched: the focused window, or
+    /// failing that the main one. `nil` for Origami itself, system apps,
+    /// excluded apps, full-screen windows and windows that cannot be resized.
+    static func frontWindow(ofApplication pid: pid_t, excluding excludedBundleIDs: Set<String>) -> AXWindow? {
+        guard pid != ProcessInfo.processInfo.processIdentifier else { return nil }
+        let bundleID = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier
+        if let bundleID {
+            if systemBundleIDs.contains(bundleID) || excludedBundleIDs.contains(bundleID) { return nil }
+        }
+        let application = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(application, messagingTimeout)
+        guard let element = AX.element(application, kAXFocusedWindowAttribute)
+                ?? AX.element(application, kAXMainWindowAttribute) else { return nil }
+        guard isOrdinaryWindow(element) else { return nil }
+        if AX.bool(element, fullScreenAttribute) == true { return nil }
+        let window = AXWindow(element: element, pid: pid, bundleID: bundleID)
+        return window.canResize ? window : nil
+    }
+
+    /// Whether the window can still be given a size: it exists, answers, and
+    /// is not full screen or minimised.
+    var isUsableForSizing: Bool {
+        guard canResize, currentFrame() != nil else { return false }
+        if AX.bool(element, AXWindow.fullScreenAttribute) == true { return false }
+        if AX.bool(element, kAXMinimizedAttribute) == true { return false }
+        return true
+    }
+
     private static func windowElement(at point: CGPoint) -> AXUIElement? {
         var hit: AXUIElement?
         guard AXUIElementCopyElementAtPosition(systemWide, Float(point.x), Float(point.y), &hit) == .success,

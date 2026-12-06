@@ -203,6 +203,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             menu.addItem(ignore)
         }
 
+        // 4. A size by number, for the window Origami last touched or the
+        // front window of the app the user was in.
+        if trusted {
+            menu.addItem(resizeItem())
+        }
+
         menu.addItem(NSMenuItem.separator())
 
         // 5. What's new, only after an update
@@ -217,6 +223,23 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         menu.addItem(actionItem(String(localized: "About Origami"), #selector(showAbout(_:))))
         menu.addItem(actionItem(String(localized: "Quit Origami"), #selector(quit(_:)), key: "q"))
+    }
+
+    private func resizeItem() -> NSMenuItem {
+        let submenu = NSMenu()
+        for (index, preset) in env.settings.sizePresets.enumerated() {
+            let item = actionItem(preset.label, #selector(resizeToPreset(_:)))
+            item.tag = index
+            submenu.addItem(item)
+        }
+        if !env.settings.sizePresets.isEmpty {
+            submenu.addItem(NSMenuItem.separator())
+        }
+        submenu.addItem(actionItem(String(localized: "Custom Size…"), #selector(showExactSize(_:))))
+
+        let item = NSMenuItem(title: String(localized: "Resize Window To"), action: nil, keyEquivalent: "")
+        item.submenu = submenu
+        return item
     }
 
     private func disabledItem(_ title: String) -> NSMenuItem {
@@ -242,6 +265,19 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     @objc private func revealInFinder(_ sender: Any?) {
         env.permissions.startMonitoring()
         env.permissions.revealInFinder()
+    }
+
+    @objc private func resizeToPreset(_ sender: NSMenuItem) {
+        let presets = env.settings.sizePresets
+        guard presets.indices.contains(sender.tag) else { return }
+        // The indicator shows the size the window really got.
+        env.actions.applyExactSize(presets[sender.tag].size) { frame in
+            if frame == nil { NSSound.beep() }
+        }
+    }
+
+    @objc private func showExactSize(_ sender: Any?) {
+        env.actions.showExactSizePanel(near: nil)
     }
 
     @objc private func togglePause(_ sender: Any?) {

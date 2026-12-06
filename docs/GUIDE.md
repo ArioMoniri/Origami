@@ -15,6 +15,7 @@ them next to the control.
 - [Resize one direction at a time](#resize-one-direction-at-a-time)
 - [Three-finger swipes](#three-finger-swipes)
 - [Use with a mouse](#use-with-a-mouse)
+- [Set exact size](#set-exact-size)
 - [Ignored apps](#ignored-apps)
 - [Gesture indicator](#gesture-indicator)
 - [Bring window to front](#bring-window-to-front)
@@ -102,6 +103,34 @@ The mouse does this only while the keys are held, so ordinary clicks and
 right-clicks are unaffected. This setting is for a Mac without a trackpad, or
 for when your hand is already on the mouse.
 
+## Set exact size
+
+*Settings › Gestures › Window sizes*
+
+To give a window a size in numbers:
+
+1. Hold ⌥ ⌘ and resize a window. When you lift your fingers, the size stays on
+   screen for two seconds, with a pencil beside it. Click it.
+2. Type a width and a height in points (Tab moves between the fields), or
+   click one of the sizes under the fields.
+3. Press Return to apply, or Esc to cancel.
+
+Or, without resizing first: open the Origami menu, choose **Resize Window To**
+and pick a size, or **Custom Size…** for the same panel. From the menu the size
+goes to the window Origami last moved or resized, or else to the front window
+of the app you were in.
+
+- The lock keeps the window's proportions: type one number and the other
+  follows.
+- The window's top-left corner stays where it is. If the new size would run off
+  the screen, the window is moved back by just enough, and a size larger than
+  the screen is reduced to fit it.
+- The smallest size is 100 × 60. An app may have its own limits; when it does
+  not allow the size, Origami shows the size it accepted.
+- **Add Current Size to Presets** saves what is in the fields. The list is in
+  Settings › Gestures › Window sizes, where sizes can be named, removed and
+  added by typing, for example, `1280 × 800` or `1280x800`.
+
 ## Ignored apps
 
 *Settings › Gestures › Ignored apps*
@@ -155,6 +184,7 @@ Origami has no Dock icon. Its menu, at the right of the menu bar, shows:
 - whether Origami is on and which keys to hold;
 - **Pause Origami**, to switch it off until you resume (hold ⌥ for **Pause for
   1 Hour**);
+- **Resize Window To**, see [Set exact size](#set-exact-size);
 - **How It Works**, the practice sheet;
 - **Settings…**
 

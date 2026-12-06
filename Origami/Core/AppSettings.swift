@@ -73,6 +73,7 @@ final class AppSettings: ObservableObject {
         static let threeFingerSwipes = "threeFingerSwipes"
         static let mouseFallback = "mouseFallback"
         static let excludedBundleIDs = "excludedBundleIDs"
+        static let sizePresets = "sizePresets"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let isPaused = "isPaused"
         static let lastSeenVersion = "lastSeenVersion"
@@ -123,6 +124,12 @@ final class AppSettings: ObservableObject {
     @Published var mouseFallback: Bool { didSet { defaults.set(mouseFallback, forKey: Key.mouseFallback) } }
     /// Apps Origami never touches, by bundle identifier.
     @Published var excludedBundleIDs: [String] { didSet { defaults.set(excludedBundleIDs, forKey: Key.excludedBundleIDs) } }
+    /// Sizes offered by name in "Set exact size" and in the menu. Stored as
+    /// written by `SizePreset.encode`; until the user changes the list it is
+    /// `SizePreset.defaults` and nothing is stored.
+    @Published var sizePresets: [SizePreset] {
+        didSet { defaults.set(SizePreset.encode(sizePresets), forKey: Key.sizePresets) }
+    }
     @Published var hasCompletedOnboarding: Bool { didSet { defaults.set(hasCompletedOnboarding, forKey: Key.hasCompletedOnboarding) } }
     @Published var isPaused: Bool { didSet { defaults.set(isPaused, forKey: Key.isPaused) } }
     /// The version whose "what's new" note the user has already seen.
@@ -154,6 +161,7 @@ final class AppSettings: ObservableObject {
         threeFingerSwipes = defaults.bool(forKey: Key.threeFingerSwipes)
         mouseFallback = defaults.bool(forKey: Key.mouseFallback)
         excludedBundleIDs = defaults.stringArray(forKey: Key.excludedBundleIDs) ?? []
+        sizePresets = SizePreset.decode(defaults.object(forKey: Key.sizePresets)) ?? SizePreset.defaults
         hasCompletedOnboarding = defaults.bool(forKey: Key.hasCompletedOnboarding)
         isPaused = defaults.bool(forKey: Key.isPaused)
         lastSeenVersion = defaults.string(forKey: Key.lastSeenVersion) ?? ""

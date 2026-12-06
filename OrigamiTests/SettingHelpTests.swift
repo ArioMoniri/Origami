@@ -23,7 +23,7 @@ final class SettingHelpTests: XCTestCase {
     /// The steps name the keys the user has chosen, not the default ones.
     func testGesturesNameTheCurrentKeys() {
         let gestures: [SettingHelp.Topic] = [.speed, .snapToEdges, .singleAxis, .swipes, .mouse,
-                                             .indicator, .bringToFront, .haptics]
+                                             .indicator, .bringToFront, .haptics, .exactSize]
         for topic in gestures {
             let help = SettingHelp.content(for: topic, keys: keys)
             XCTAssertTrue(help.steps.contains { $0.contains(keys) }, topic.rawValue)

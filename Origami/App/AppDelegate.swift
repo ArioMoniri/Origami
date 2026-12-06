@@ -49,6 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private var hud: HUDController?
     private var onboarding: OnboardingWindowController?
     private var settingsWindow: SettingsWindowController?
+    private var exactSizePanel: ExactSizePanelController?
 
     private var cancellables: Set<AnyCancellable> = []
     private var workspaceObserver: NSObjectProtocol?
@@ -79,7 +80,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         startGestures()
 
         statusMenu = StatusMenuController(env: environment)
-        hud = HUDController(env: environment)
+        let hud = HUDController(env: environment)
+        hud.onSizeClicked = { [weak self] anchor in
+            self?.showExactSizePanel(near: anchor)
+        }
+        self.hud = hud
 
         let arguments = UserDefaults.standard
         if !settings.hasCompletedOnboarding || arguments.bool(forKey: LaunchArgument.showOnboarding) {
@@ -185,7 +190,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
         state.frontmostApp = (bundleID: bundleID,
                               name: app.localizedName ?? bundleID,
-                              isRegular: app.activationPolicy == .regular)
+                              isRegular: app.activationPolicy == .regular,
+                              pid: app.processIdentifier)
     }
 
     private func playDemo() {
@@ -205,6 +211,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     }
 
     // MARK: - AppActions
+
+    func exactSizeTarget(completion: @escaping (ExactSizeTarget?) -> Void) {
+        guard permissions.isTrusted, let mover = windowMover else {
+            completion(nil)
+            return
+        }
+        mover.exactSizeTarget(frontmostPID: state.frontmostApp?.pid,
+                              excluding: Set(settings.excludedBundleIDs)) { frame, visible in
+            DispatchQueue.main.async {
+                completion(frame.map { ExactSizeTarget(frame: $0, visibleFrame: visible) })
+            }
+        }
+    }
+
+    func applyExactSize(_ size: CGSize, completion: @escaping (CGRect?) -> Void) {
+        guard permissions.isTrusted, let mover = windowMover else {
+            completion(nil)
+            return
+        }
+        mover.setExactSize(size,
+                           frontmostPID: state.frontmostApp?.pid,
+                           excluding: Set(settings.excludedBundleIDs)) { [weak self] frame in
+            DispatchQueue.main.async {
+                // The indicator shows the size the app really accepted.
+                if let frame { self?.hud?.confirmSize(of: frame) }
+                completion(frame)
+            }
+        }
+    }
+
+    func showExactSizePanel(near anchor: CGRect?) {
+        if exactSizePanel == nil {
+            exactSizePanel = ExactSizePanelController(env: environment)
+        }
+        exactSizePanel?.show(near: anchor)
+    }
 
     func showOnboarding() {
         if onboarding == nil { onboarding = OnboardingWindowController(env: environment) }

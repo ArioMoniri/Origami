@@ -67,6 +67,19 @@ struct GestureSettingsTab: View {
             }
 
             Section {
+                SizePresetsEditor(settings: settings)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text("Sizes offered in the Origami menu, and when you click the size shown after resizing.")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    SettingHelpButton(help: help(.exactSize), modifiers: settings.modifiers)
+                }
+            } header: {
+                Text("Window sizes")
+            }
+
+            Section {
                 IgnoredAppsEditor(settings: settings)
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
                     Text("Origami does nothing while the pointer is over these apps' windows.")
@@ -230,6 +243,115 @@ struct GestureSettingsTab: View {
         }
         .accessibilityLabel(Text(spoken))
         .accessibilityValue(Text("\(value.wrappedValue, specifier: "%.2f") times"))
+    }
+}
+
+// MARK: - Window sizes
+
+/// The list of size presets: rename in place, remove with the minus button,
+/// add by typing a size such as "1280 × 800".
+struct SizePresetsEditor: View {
+    @ObservedObject var settings: AppSettings
+    @State private var newSize = ""
+    @State private var refused = false
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 0) {
+                    ForEach(settings.sizePresets) { preset in
+                        row(preset)
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+            .frame(height: 110)
+            .overlay {
+                if settings.sizePresets.isEmpty {
+                    Text("No sizes yet.")
+                        .foregroundColor(.secondary)
+                }
+            }
+
+            Divider()
+
+            HStack(spacing: 6) {
+                TextField("Add a size, for example 1280 × 800", text: $newSize)
+                    .textFieldStyle(.roundedBorder)
+                    .controlSize(.small)
+                    .onSubmit { add() }
+                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous)
+                        .strokeBorder(Color.red.opacity(refused ? 0.8 : 0), lineWidth: 1))
+                    .accessibilityLabel(Text("Add a size, for example 1280 × 800"))
+                Button(action: { add() }) {
+                    Image(systemName: "plus")
+                        .frame(width: 22, height: 18)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .disabled(settings.sizePresets.count >= SizePreset.limit)
+                .accessibilityLabel(Text("Add this size"))
+                .help(Text("Add this size"))
+            }
+            .padding(4)
+        }
+        .background(Color(nsColor: .controlBackgroundColor))
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(origamiSeparator(contrast), lineWidth: 1))
+    }
+
+    private func row(_ preset: SizePreset) -> some View {
+        HStack(spacing: 8) {
+            TextField("Name", text: name(of: preset))
+                .textFieldStyle(.plain)
+                .accessibilityLabel(Text("Name"))
+            Text(verbatim: ExactSize.label(width: preset.width, height: preset.height))
+                .font(.callout.monospacedDigit())
+                .foregroundColor(.secondary)
+                // Width × height reads left to right in every language.
+                .environment(\.layoutDirection, .leftToRight)
+            Button(action: { remove(preset) }) {
+                Image(systemName: "minus.circle")
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text("Remove this size"))
+            .help(Text("Remove this size"))
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+    }
+
+    private func name(of preset: SizePreset) -> Binding<String> {
+        Binding(
+            get: { settings.sizePresets.first { $0.id == preset.id }?.name ?? "" },
+            set: { newName in
+                guard let index = settings.sizePresets.firstIndex(where: { $0.id == preset.id }),
+                      settings.sizePresets[index].name != newName else { return }
+                settings.sizePresets[index].name = newName
+            }
+        )
+    }
+
+    private func remove(_ preset: SizePreset) {
+        settings.sizePresets = settings.sizePresets.filter { $0.id != preset.id }
+    }
+
+    private func add() {
+        guard let size = ExactSize.parse(newSize) else {
+            refused = !newSize.trimmingCharacters(in: .whitespaces).isEmpty
+            return
+        }
+        let preset = SizePreset(width: size.width, height: size.height)
+        let list = SizePreset.sanitized(settings.sizePresets + [preset])
+        // A size that is too small, or already in the list, changes nothing.
+        refused = list == settings.sizePresets
+        if !refused {
+            settings.sizePresets = list
+            newSize = ""
+        }
     }
 }
 

@@ -9,6 +9,17 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Set exact size**: give a window a size by typing numbers. After a resize
+  the size shown by the gesture indicator stays for two seconds and can be
+  clicked; a small panel opens under it with width and height fields, a lock
+  for the proportions and a row of size presets. The same sizes are in the
+  menu under **Resize Window To**, with **Custom Size…**, and act on the window
+  Origami last touched or else the front window of the app you were in. The
+  window's top-left corner stays put, the window is kept on its screen, and if
+  the app does not allow the size, Origami shows the one it accepted.
+- Size presets in Settings › Gestures › Window sizes: 1280 × 800, 1440 × 900,
+  1512 × 982, 1920 × 1080, 1024 × 768, iPhone (390 × 844) and iPad
+  (768 × 1024) to start with; add, rename and remove your own.
 - Every setting has an info button that opens a short guide beside it: a small
   drawing, two or three numbered steps that name the keys you have chosen, and
   when the setting is useful.

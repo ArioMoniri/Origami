@@ -60,6 +60,8 @@ final class WindowMover: WindowMoving {
 
     // Only touched on `queue`.
     private var session: Session?
+    /// The window last moved, resized or snapped, for "Set exact size".
+    private var lastWindow: AXWindow?
     private var snapMemory = SnapMemory<WindowKey>()
 
     /// Identifies a window across gestures.
@@ -144,6 +146,7 @@ final class WindowMover: WindowMoving {
         }
         window.suspendEnhancedUserInterface()
         if bringToFront { window.raise() }
+        lastWindow = window
         session = Session(generation: id,
                           window: window,
                           model: WindowFrameModel(frame: frame,
@@ -217,11 +220,92 @@ final class WindowMover: WindowMoving {
 
         window.suspendEnhancedUserInterface()
         if bringToFront { window.raise() }
+        lastWindow = window
         WindowMover.place(window, at: goal)
         if case .target = snap, let landed = window.currentFrame() {
             snapMemory.remember(key, from: frame, landed: landed)
         }
         window.resumeEnhancedUserInterface()
+    }
+
+    // MARK: - Exact size
+
+    /// The window a typed size would be applied to, and the usable area of
+    /// its screen (both in Accessibility coordinates). See
+    /// `ExactSize.target`: the window Origami last touched, or else the
+    /// front window of the app with `frontmostPID`. Calls back on the
+    /// mover's queue.
+    func exactSizeTarget(frontmostPID: pid_t?,
+                         excluding excludedBundleIDs: Set<String>,
+                         completion: @escaping (_ frame: CGRect?, _ visible: CGRect?) -> Void) {
+        queue.async { [weak self] in
+            guard let self, let (_, frame) = self.sizingTarget(frontmostPID: frontmostPID,
+                                                              excluding: excludedBundleIDs) else {
+                completion(nil, nil)
+                return
+            }
+            completion(frame, self.screens.screen(forWindow: frame)?.visibleFrame)
+        }
+    }
+
+    /// Gives that window `size`, keeping its top-left corner where it is and
+    /// the whole window on its screen. Calls back, on the mover's queue,
+    /// with the frame the window really has afterwards: an app may refuse a
+    /// size outside its own limits, or round it to a grid. `nil` when there
+    /// was no window to resize.
+    func setExactSize(_ size: CGSize,
+                      frontmostPID: pid_t?,
+                      excluding excludedBundleIDs: Set<String>,
+                      completion: @escaping (CGRect?) -> Void) {
+        // Anything still pending belongs to a gesture that is over.
+        locked {
+            generation += 1
+            pending = .zero
+        }
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.closeSession()
+            guard let (window, frame) = self.sizingTarget(frontmostPID: frontmostPID,
+                                                          excluding: excludedBundleIDs) else {
+                completion(nil)
+                return
+            }
+            let visible = self.screens.screen(forWindow: frame)?.visibleFrame
+            let goal = ExactSize.frame(for: size, current: frame, visible: visible).integral
+
+            window.suspendEnhancedUserInterface()
+            WindowMover.place(window, at: goal)
+            var landed = window.currentFrame()
+            if let actual = landed, !ExactSize.matches(actual.size, goal.size) {
+                // The app chose another size (its minimum, its maximum, a
+                // grid). Put the corner back for the size it really has.
+                let origin = ExactSize.origin(keeping: frame.origin, size: actual.size, visible: visible)
+                if window.canMove, origin != actual.origin {
+                    window.setOrigin(origin)
+                    landed = window.currentFrame() ?? actual
+                }
+            }
+            window.resumeEnhancedUserInterface()
+            self.lastWindow = window
+            completion(landed)
+        }
+    }
+
+    /// On `queue`.
+    private func sizingTarget(frontmostPID: pid_t?, excluding: Set<String>) -> (AXWindow, CGRect)? {
+        let last = lastWindow.flatMap { $0.isUsableForSizing ? $0 : nil }
+        if last == nil { lastWindow = nil }
+        let front = last == nil
+            ? frontmostPID.flatMap { AXWindow.frontWindow(ofApplication: $0, excluding: excluding) }
+            : nil
+        let chosen: AXWindow?
+        switch ExactSize.target(lastTouchedIsUsable: last != nil, frontmostIsUsable: front != nil) {
+        case .some(.lastTouched): chosen = last
+        case .some(.frontmost): chosen = front
+        case .none: chosen = nil
+        }
+        guard let window = chosen, let frame = window.currentFrame() else { return nil }
+        return (window, frame)
     }
 
     /// Size, position, size: see `WindowFrameModel.apply`.

@@ -11,7 +11,7 @@ struct SettingHelp: Equatable {
     /// The settings that have a guide.
     enum Topic: String, CaseIterable {
         case keys, speed, snapToEdges, singleAxis, swipes, mouse, ignoredApps
-        case indicator, bringToFront, haptics
+        case indicator, bringToFront, haptics, exactSize
     }
 
     /// What the drawing shows: how the gesture is made, and what it does.
@@ -132,6 +132,17 @@ struct SettingHelp: Equatable {
                     String(localized: "On: the window comes to the front as the gesture starts. Off: it moves or resizes where it is."),
                 ],
                 note: String(localized: "Off is handy for arranging a background window without leaving the app you are in."))
+        case .exactSize:
+            return SettingHelp(
+                topic: topic,
+                title: String(localized: "Window sizes"),
+                picture: .trackpad(fingers: 2, effect: "textformat.123"),
+                steps: [
+                    String(localized: "Hold \(keys) and resize a window, then click the size that stays on screen for a moment."),
+                    String(localized: "Type a width and a height in points, or click one of these sizes, and press Return."),
+                    String(localized: "Or choose a size from Resize Window To in the Origami menu."),
+                ],
+                note: String(localized: "If the app does not allow that size, Origami shows the size it accepted."))
         case .haptics:
             return SettingHelp(
                 topic: topic,

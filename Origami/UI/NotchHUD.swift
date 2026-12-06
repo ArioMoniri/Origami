@@ -113,11 +113,22 @@ struct NotchPillView: View {
     }
 }
 
-/// A panel that can never take focus or clicks, and that AppKit may not
-/// nudge out of the menu-bar area.
+/// A panel that can never take focus, and that AppKit may not nudge out of
+/// the menu-bar area. It takes clicks only while `onClick` is set and
+/// `ignoresMouseEvents` is off, in the same way as `HUDPanel`.
 final class NotchPanel: NSPanel {
+    var onClick: (() -> Void)?
+
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .leftMouseDown, !ignoresMouseEvents, let onClick {
+            onClick()
+            return
+        }
+        super.sendEvent(event)
+    }
 
     override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect {
         frameRect
@@ -175,6 +186,20 @@ final class NotchHUDPresenter {
         }
     }
 
+    /// The panel's frame in screen coordinates, for anchoring something
+    /// under the pill.
+    var frame: NSRect {
+        panelLoaded ? panel.frame : .zero
+    }
+
+    /// Lets the pill take one click, or stops it. Off whenever the pill is
+    /// shown afresh or closed.
+    func setClickable(_ clickable: Bool, onClick: (() -> Void)?) {
+        guard panelLoaded else { return }
+        panel.onClick = clickable ? onClick : nil
+        panel.ignoresMouseEvents = !clickable
+    }
+
     /// Whether the pill is on screen or on its way in or out.
     var isShowing: Bool {
         panelLoaded && (panel.isVisible || model.isExpanded)
@@ -230,6 +255,7 @@ final class NotchHUDPresenter {
         let retract = DispatchWorkItem { [weak self] in
             guard let self else { return }
             self.closeWork = nil
+            self.setClickable(false, onClick: nil)
             withAnimation(OrigamiMotion.pick(OrigamiMotion.snappy, reduceMotion: OrigamiMotion.systemReduceMotion)) {
                 self.model.isExpanded = false
             }
@@ -251,6 +277,7 @@ final class NotchHUDPresenter {
         orderOutWork?.cancel()
         orderOutWork = nil
         guard panelLoaded else { return }
+        setClickable(false, onClick: nil)
         model.isExpanded = false
         panel.orderOut(nil)
     }
