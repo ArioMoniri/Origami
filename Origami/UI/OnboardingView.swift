@@ -65,10 +65,21 @@ struct OnboardingView: View {
                     .padding(.bottom, 10)
             }
         case .permission:
-            PermissionFacsimile(granted: model.granted)
+            if showsManualSteps {
+                ManualPermissionSteps()
+            } else {
+                PermissionFacsimile(granted: model.granted)
+            }
         case .ready:
             MenuBarFacsimile()
         }
+    }
+
+    /// The numbered instructions replace the picture of the switch until
+    /// access is granted, on a macOS that no longer adds Origami to the list
+    /// itself.
+    private var showsManualSteps: Bool {
+        model.usesManualSteps && !model.granted
     }
 
     // MARK: Text
@@ -82,8 +93,9 @@ struct OnboardingView: View {
         case .practice:
             return String(localized: "Hold \(keys) and touch the trackpad")
         case .permission:
-            return model.granted
-                ? String(localized: "Access granted")
+            if model.granted { return String(localized: "Access granted") }
+            return model.usesManualSteps
+                ? String(localized: "Add Origami in System Settings")
                 : String(localized: "Let Origami move your windows")
         case .ready:
             return String(localized: "Origami is in your menu bar")
@@ -95,6 +107,9 @@ struct OnboardingView: View {
         case .practice:
             return String(localized: "One finger moves the sheet. Two fingers, pinched or spread, resize it. It works the same way on any window.")
         case .permission:
+            if showsManualSteps {
+                return String(localized: "This version of macOS no longer offers to add Origami for you. This window continues on its own once access is on.")
+            }
             return String(localized: "macOS asks for Accessibility access before any app can move or resize other apps' windows. Origami uses it only for that.")
         case .ready:
             if model.skippedPermission {
@@ -139,7 +154,13 @@ struct OnboardingView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         case .permission:
-            if model.isWaiting {
+            if showsManualSteps {
+                Button(action: { model.revealInFinder() }) {
+                    Text("Reveal Origami in Finder")
+                }
+                .controlSize(.small)
+                .help(Text("Shows the Origami app so you can drag it into the list in System Settings."))
+            } else if model.isWaiting {
                 Text("Turn on Origami in the list. This window will continue on its own.")
                     .font(.footnote)
                     .foregroundColor(.secondary)
@@ -165,7 +186,9 @@ struct OnboardingView: View {
             return model.isLastStep ? String(localized: "Done") : String(localized: "Continue")
         case .permission:
             if model.granted { return String(localized: "Access granted") }
-            return model.isWaiting
+            // The manual steps keep the button, so System Settings can be
+            // opened again; the spinner beside it shows Origami is waiting.
+            return model.isWaiting && !model.usesManualSteps
                 ? String(localized: "Waiting for access…")
                 : String(localized: "Open System Settings")
         case .ready:
@@ -207,7 +230,8 @@ struct OnboardingView: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .keyboardShortcut(.defaultAction)
-            .disabled(model.step == .permission && (model.isWaiting || model.granted))
+            .disabled(model.step == .permission
+                      && (model.granted || (model.isWaiting && !model.usesManualSteps)))
             .animation(OrigamiMotion.fade, value: primaryTitle)
         }
     }
@@ -338,6 +362,45 @@ struct PermissionFacsimile: View {
                     .frame(width: 18, height: 18)
                     .offset(x: granted ? 8 : -8)
             )
+    }
+}
+
+/// The steps for adding Origami by hand, for a macOS that no longer adds it
+/// to the list when asked (27.3 and later; see `PermissionFlow`).
+///
+/// UNVERIFIED: the names used here ("System & App Protection Override",
+/// "Override System Protections") are the ones reported from the 27.3 betas
+/// and may differ in the release.
+struct ManualPermissionSteps: View {
+    private var steps: [String] {
+        [
+            String(localized: "In System Settings, open Privacy & Security, then System & App Protection Override."),
+            String(localized: "Click the add button (+) and choose Origami. If it is not listed, drag it in from Finder."),
+            String(localized: "Choose Override System Protections, then confirm each warning."),
+        ]
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(steps.enumerated()), id: \.offset) { item in
+                let position = item.offset
+                let text = item.element
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text(verbatim: "\(position + 1)")
+                        .font(.callout.weight(.semibold).monospacedDigit())
+                        .foregroundColor(.secondary)
+                        .frame(width: 16, alignment: .trailing)
+                        .accessibilityHidden(true)
+                    Text(text)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("Step \(position + 1) of \(steps.count): \(text)"))
+            }
+        }
+        .frame(maxWidth: 380, alignment: .leading)
+        .padding(.horizontal, 16)
     }
 }
 

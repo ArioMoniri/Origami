@@ -173,6 +173,44 @@ not in the ignored list. Full-screen windows cannot be moved or resized. More in
 </details>
 
 <details>
+<summary><b>Can I pause Origami from Shortcuts or a Focus?</b></summary>
+
+Yes. The Shortcuts app has **Pause Origami**, **Resume Origami**, **Toggle
+Origami** and **Get Origami Status**. They run in the background and never bring
+Origami to the front.
+
+</details>
+
+<details>
+<summary><b>How do I grant access on macOS 27.3 or later?</b></summary>
+
+macOS no longer offers to add an app for you there. The walkthrough lists the
+steps: open Privacy & Security › System & App Protection Override, add Origami
+with the + button (**Reveal Origami in Finder** shows where it is), and choose
+**Override System Protections**. Origami continues by itself once access is on.
+
+</details>
+
+<details>
+<summary><b>Does it work with Stage Manager and macOS window tiling?</b></summary>
+
+Yes, as far as macOS allows; neither has an interface for other apps. Snapped
+windows leave the Stage Manager strip uncovered, and a window that fills a half,
+a quarter or the whole screen needs a slightly longer movement before it leaves
+its place.
+
+</details>
+
+<details>
+<summary><b>Does it work across several displays?</b></summary>
+
+Yes. Windows can be dragged between displays on any side, including past the
+menu bar and Dock between stacked displays, and snapping uses the display the
+window is on.
+
+</details>
+
+<details>
 <summary><b>Why does the indicator float instead of sitting in the notch?</b></summary>
 
 The notch is used only on the built-in display of a MacBook that has one. On an

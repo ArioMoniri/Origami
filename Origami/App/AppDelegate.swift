@@ -62,6 +62,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         updater = UpdaterController()
+        // Lets Shortcuts actions reach this instance's settings.
+        OrigamiControl.shared.attach(settings: settings, isTrusted: { [permissions] in permissions.isTrusted })
 
         permissions.$isTrusted
             .removeDuplicates()

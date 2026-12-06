@@ -160,7 +160,27 @@ final class AXWindow: WindowHandle {
     /// the menu bar, a full-screen window, one of Origami's own windows, or
     /// an app the user has excluded.
     static func window(at point: CGPoint, excluding excludedBundleIDs: Set<String>) -> AXWindow? {
-        guard let element = windowElement(at: point) ?? fallbackWindowElement(at: point) else { return nil }
+        window(at: point, excluding: excludedBundleIDs, screens: ScreenLayout(), stage: StageManagerState())
+    }
+
+    /// As above, and also leaves the Stage Manager strip alone.
+    ///
+    /// The thumbnails in the strip belong to the WindowManager process,
+    /// which is one of `systemBundleIDs`, so a hit test that lands on one is
+    /// already turned away below. The extra check here covers the fallback
+    /// lookup, which works from window bounds and could otherwise pick up a
+    /// window lying behind the strip. It is a heuristic (see
+    /// `StageManagerState.stripZone`), applied only where the accessibility
+    /// hit test found nothing.
+    static func window(at point: CGPoint,
+                       excluding excludedBundleIDs: Set<String>,
+                       screens: ScreenLayout,
+                       stage: StageManagerState) -> AXWindow? {
+        var found = windowElement(at: point)
+        if found == nil, !stage.isOverStrip(point, screens: screens) {
+            found = fallbackWindowElement(at: point)
+        }
+        guard let element = found else { return nil }
         guard let pid = AX.pid(of: element), pid != ProcessInfo.processInfo.processIdentifier else { return nil }
 
         let bundleID = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier

@@ -185,7 +185,10 @@ final class HUDController {
         // Snap preview.
         if let snap, let screen {
             let visibleAX = HUDController.axRect(fromAppKit: screen.visibleFrame)
-            let target = HUDController.appKitRect(fromAX: snap.frame(in: visibleAX))
+            // The same fit the window mover applies on release, so the
+            // preview shows where the window will really land.
+            let landing = StageManagerState.current().fit(snap.frame(in: visibleAX), in: visibleAX)
+            let target = HUDController.appKitRect(fromAX: landing)
             showSnapPreview(target.insetBy(dx: 6, dy: 6))
         } else if panelsLoaded {
             snapPanel.orderOut(nil)

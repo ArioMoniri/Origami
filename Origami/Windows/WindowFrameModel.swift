@@ -30,6 +30,13 @@ protocol WindowHandle: AnyObject {
 ///    the origin is held where it belongs for the size actually applied.
 ///  * A position the window refuses is adopted, so the model does not run
 ///    away from the window.
+///
+/// Displays rarely meet along a line a title bar may rest on: between two
+/// stacked displays lie a menu bar and often a Dock, and a narrow window
+/// cannot keep enough of itself on either of two side-by-side displays while
+/// crossing. A window pushed into such a strip is held at its edge, and the
+/// distance it has been pushed is remembered (`overshoot`) so that a steady
+/// drag carries it over to the next display instead of leaving it stuck.
 struct WindowFrameModel {
     /// One dimension of the window: x and width, or y and height.
     struct Axis: Equatable {
@@ -130,6 +137,14 @@ struct WindowFrameModel {
     let canResize: Bool
     /// The frame the window last reported.
     private(set) var actual: CGRect
+    /// How far a move has been pushed past the last place the window may
+    /// rest. Zero whenever the window is where the fingers put it.
+    private(set) var overshoot = CGPoint.zero
+
+    /// The most overshoot that is remembered, per axis. Enough to cross a
+    /// tall Dock plus a menu bar, and little enough that a window pressed
+    /// against the outer edge of the desktop comes back at once.
+    static let maximumOvershoot: CGFloat = 160
 
     init(frame: CGRect, canMove: Bool = true, canResize: Bool = true) {
         x = Axis(origin: frame.minX, length: frame.width)
@@ -166,8 +181,20 @@ struct WindowFrameModel {
         x.propose(originDelta: allowed.dx, lengthDelta: allowed.dw)
         y.propose(originDelta: allowed.dy, lengthDelta: allowed.dh)
 
+        // Only a plain move builds up overshoot. A resize that presses an
+        // edge against the menu bar must stay on its display.
+        let isMove = allowed.dw == 0 && allowed.dh == 0
+        if !isMove { overshoot = .zero }
+        let pushX = WindowFrameModel.direction(of: allowed.dx, else: overshoot.x)
+        let pushY = WindowFrameModel.direction(of: allowed.dy, else: overshoot.y)
+        // Turning back cancels what was pushed, so the window answers at once.
+        if overshoot.x * pushX < 0 { overshoot.x = 0 }
+        if overshoot.y * pushY < 0 { overshoot.y = 0 }
+
         let wanted = target
-        let clamped = screens.clampedOrigin(for: wanted)
+        // Where the fingers have really taken the window.
+        let pushed = wanted.offsetBy(dx: overshoot.x, dy: overshoot.y)
+        let clamped = screens.clampedOrigin(for: pushed)
         let shiftX = clamped.x - wanted.minX
         let shiftY = clamped.y - wanted.minY
         if shiftX != 0 { x.origin += shiftX }
@@ -179,7 +206,23 @@ struct WindowFrameModel {
                 y.length -= shiftY
             }
         }
+        if isMove {
+            // Keep only what points the way the window is being pushed.
+            // After a hop to the next display the remainder points back, and
+            // carrying it would let the smallest tremor hop the window home.
+            let limit = WindowFrameModel.maximumOvershoot
+            let restX = pushed.minX - clamped.x
+            let restY = pushed.minY - clamped.y
+            overshoot.x = restX * pushX > 0 ? min(max(restX, -limit), limit) : 0
+            overshoot.y = restY * pushY > 0 ? min(max(restY, -limit), limit) : 0
+        }
         return target
+    }
+
+    /// -1, 0 or 1: the sign of `value`, or of `fallback` when it is zero.
+    private static func direction(of value: CGFloat, else fallback: CGFloat) -> CGFloat {
+        let decisive = value != 0 ? value : fallback
+        return decisive > 0 ? 1 : (decisive < 0 ? -1 : 0)
     }
 
     /// Compares what was written with what the window did. Returns a
