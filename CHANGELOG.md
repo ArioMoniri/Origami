@@ -7,6 +7,8 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-06
+
 ### Added
 
 - Translations: German, French, Spanish, Italian, Japanese, Simplified Chinese,
@@ -69,7 +71,7 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A narrow window dragged slowly towards a display to the side stopping at the
   shared edge.
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-06
 
 A ground-up rebuild of the 2017 app. The gestures are the same; almost
 everything underneath them is new.
@@ -143,5 +145,6 @@ everything underneath them is new.
 The original release by Kenty Wang: hold ⌥⌘, drag with one finger to move a
 window and with two fingers to resize it.
 
-[Unreleased]: https://github.com/ArioMoniri/Origami/commits/master
-[2.0.0]: https://github.com/ArioMoniri/Origami/releases
+[Unreleased]: https://github.com/ArioMoniri/Origami/compare/v2.1.0...master
+[2.1.0]: https://github.com/ArioMoniri/Origami/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/ArioMoniri/Origami/releases/tag/v2.0.0
