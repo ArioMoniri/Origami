@@ -59,6 +59,7 @@ final class AppSettings: ObservableObject {
         static let resizeSensitivity = "resizeSensitivity"
         static let bringToFront = "bringToFront"
         static let showHUD = "showHUD"
+        static let hudStyle = "hudStyle"
         static let hapticFeedback = "hapticFeedback"
         static let snapToEdges = "snapToEdges"
         static let excludedBundleIDs = "excludedBundleIDs"
@@ -78,8 +79,26 @@ final class AppSettings: ObservableObject {
     @Published var resizeSensitivity: Double { didSet { defaults.set(resizeSensitivity, forKey: Key.resizeSensitivity) } }
     /// Raise the window being moved or resized. Off leaves background windows in the background.
     @Published var bringToFront: Bool { didSet { defaults.set(bringToFront, forKey: Key.bringToFront) } }
-    /// Show the small on-screen overlay while a gesture is active.
-    @Published var showHUD: Bool { didSet { defaults.set(showHUD, forKey: Key.showHUD) } }
+    /// Where the gesture indicator appears: in the notch when there is one,
+    /// as the floating label only, or nowhere. The older `showHUD` boolean is
+    /// written alongside it so a version from before the style existed still
+    /// reads the user's choice.
+    @Published var hudStyle: HUDStyle {
+        didSet {
+            defaults.set(hudStyle.rawValue, forKey: Key.hudStyle)
+            defaults.set(hudStyle != .off, forKey: Key.showHUD)
+        }
+    }
+    /// Show the small on-screen overlay while a gesture is active. A view
+    /// onto `hudStyle`: switching it on from off chooses the automatic style,
+    /// and setting it to what it already is changes nothing.
+    var showHUD: Bool {
+        get { hudStyle != .off }
+        set {
+            guard newValue != showHUD else { return }
+            hudStyle = newValue ? .automatic : .off
+        }
+    }
     @Published var hapticFeedback: Bool { didSet { defaults.set(hapticFeedback, forKey: Key.hapticFeedback) } }
     /// Dropping a window against a screen edge fills that half or corner.
     @Published var snapToEdges: Bool { didSet { defaults.set(snapToEdges, forKey: Key.snapToEdges) } }
@@ -106,7 +125,7 @@ final class AppSettings: ObservableObject {
         moveSensitivity = AppSettings.clamp(defaults.double(forKey: Key.moveSensitivity))
         resizeSensitivity = AppSettings.clamp(defaults.double(forKey: Key.resizeSensitivity))
         bringToFront = defaults.bool(forKey: Key.bringToFront)
-        showHUD = defaults.bool(forKey: Key.showHUD)
+        hudStyle = AppSettings.storedHUDStyle(in: defaults)
         hapticFeedback = defaults.bool(forKey: Key.hapticFeedback)
         snapToEdges = defaults.bool(forKey: Key.snapToEdges)
         excludedBundleIDs = defaults.stringArray(forKey: Key.excludedBundleIDs) ?? []
@@ -118,6 +137,20 @@ final class AppSettings: ObservableObject {
     func resetGestureTuning() {
         moveSensitivity = 1.0
         resizeSensitivity = 1.0
+    }
+
+    /// Settings saved before the style existed hold only the `showHUD`
+    /// boolean: off stays off and on becomes automatic. The two keys are
+    /// always written together, so when they disagree the boolean was changed
+    /// by an older version and is the more recent choice.
+    private static func storedHUDStyle(in defaults: UserDefaults) -> HUDStyle {
+        let shown = defaults.bool(forKey: Key.showHUD)
+        guard let raw = defaults.string(forKey: Key.hudStyle),
+              let style = HUDStyle(rawValue: raw),
+              (style != .off) == shown else {
+            return shown ? .automatic : .off
+        }
+        return style
     }
 
     private static func clamp(_ value: Double) -> Double {
