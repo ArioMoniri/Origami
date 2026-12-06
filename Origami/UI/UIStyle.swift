@@ -134,6 +134,75 @@ struct KeyCapToggleStyle: ToggleStyle {
     }
 }
 
+/// The filled button at the end of each onboarding step.
+///
+/// It is drawn here instead of using the system's prominent style because
+/// that style's focus ring did not follow the button when its title, and so
+/// its width, changed between steps: the ring kept an earlier, wider frame.
+/// Here the minimum width and padding are part of the label, and the shape,
+/// the click area and the focus ring are all the same rounded rectangle, so
+/// they cannot disagree.
+///
+/// Pass `isFocused` from a `@FocusState` on the button and add
+/// `origamiSystemFocusEffectDisabled()` to it. From macOS 14 the ring is
+/// drawn here; before that the system's ring cannot be turned off, so it is
+/// left alone and given the same shape.
+struct OrigamiPrimaryButtonStyle: ButtonStyle {
+    var isFocused = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        Face(label: configuration.label, isPressed: configuration.isPressed, isFocused: isFocused)
+    }
+
+    private struct Face<Content: View>: View {
+        let label: Content
+        let isPressed: Bool
+        let isFocused: Bool
+
+        @Environment(\.isEnabled) private var isEnabled
+
+        private var drawsOwnRing: Bool {
+            if #available(macOS 14.0, *) { return isFocused && isEnabled }
+            return false
+        }
+
+        var body: some View {
+            let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
+            label
+                .font(.body.weight(.medium))
+                .lineLimit(1)
+                .foregroundColor(Color(nsColor: .alternateSelectedControlTextColor))
+                .padding(.horizontal, 16)
+                .frame(minWidth: 116, minHeight: 30)
+                .background(shape.fill(Color.accentColor))
+                .overlay(shape.fill(Color.black.opacity(isPressed ? 0.16 : 0)))
+                .opacity(isEnabled ? 1 : 0.45)
+                .contentShape(shape)
+                .contentShape(.focusEffect, shape)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9.5, style: .continuous)
+                        .stroke(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 3)
+                        .padding(-2.5)
+                        .opacity(drawsOwnRing ? 1 : 0)
+                        .allowsHitTesting(false)
+                )
+        }
+    }
+}
+
+extension View {
+    /// Turns off the system's focus ring where that is possible (macOS 14
+    /// and later), for a control that draws its own.
+    @ViewBuilder
+    func origamiSystemFocusEffectDisabled() -> some View {
+        if #available(macOS 14.0, *) {
+            focusEffectDisabled()
+        } else {
+            self
+        }
+    }
+}
+
 /// Horizontal refusal shake: two quick oscillations that end at rest.
 struct ShakeEffect: GeometryEffect {
     var animatableData: CGFloat

@@ -27,6 +27,20 @@ enum SystemSettingsName {
              preferences: String(localized: "Turn On in System Preferences…"))
     }
 
+    /// VoiceOver label and tooltip of the pictured row in onboarding, which
+    /// is a button that goes to the Accessibility list.
+    static var openToAllow: String {
+        pick(settings: String(localized: "Open System Settings to allow Origami"),
+             preferences: String(localized: "Open System Preferences to allow Origami"))
+    }
+
+    /// Says plainly where the switch is, and that there is nothing more to
+    /// do in Origami afterwards.
+    static var onlyThere: String {
+        pick(settings: String(localized: "macOS only lets you turn this on in System Settings. Switch Origami on in the list there and this window continues by itself."),
+             preferences: String(localized: "macOS only lets you turn this on in System Preferences. Switch Origami on in the list there and this window continues by itself."))
+    }
+
     /// The one place the macOS version decides the name.
     private static func pick(settings: @autoclosure () -> String,
                              preferences: @autoclosure () -> String) -> String {

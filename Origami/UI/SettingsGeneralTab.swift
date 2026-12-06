@@ -153,8 +153,14 @@ struct GeneralSettingsTab: View {
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                StaleEntryHelp(permissions: permissions, centered: false, reset: { resetAccess() })
             }
         }
+    }
+
+    private func resetAccess() {
+        permissions.startMonitoring()
+        permissions.resetAndRequest()
     }
 
     private func requestAccess() {

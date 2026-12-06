@@ -7,6 +7,32 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Onboarding no longer stays on "Waiting for access…" after Origami is switched
+  on in System Settings › Privacy & Security › Accessibility. Access is now
+  also confirmed by making a real Accessibility call, and checked again the
+  moment you come back to Origami.
+- An entry left in the Accessibility list by the original Origami, or by an
+  earlier build, could be mistaken for this app's. After ten seconds of
+  waiting, onboarding and Settings › General now explain this and offer
+  **Reset and Ask Again**, which clears Origami's entry and the original
+  Origami's (`tccutil reset Accessibility`) and asks macOS again so that this
+  copy is listed, and **Restart Origami**.
+- The keyboard focus ring around the main onboarding button was drawn around an
+  earlier, wider frame, past the button's edge. The button now draws its shape
+  and its ring from one frame.
+
+### Changed
+
+- The pictured Accessibility row in onboarding is now a button that opens
+  System Settings, and the step says plainly that macOS only lets you turn the
+  switch on there.
+- The keys to hold can be changed on the practice step of onboarding: click the
+  key caps to choose another combination.
+- The last onboarding step shows Origami's menu open under its menu bar icon
+  and a recap of the two gestures, and its text now says what to do next.
+
 ## [2.1.1] - 2026-12-06
 
 ### Changed

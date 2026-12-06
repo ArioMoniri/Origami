@@ -27,6 +27,13 @@ struct ModifierCombo: OptionSet, Codable, Hashable {
         [.function, .option],
     ]
 
+    /// The combos to choose from where only a short list fits (the practice
+    /// step of onboarding): the presets, led by the current combo when it is
+    /// one built key by key in Settings, so the selection is always shown.
+    static func choices(including current: ModifierCombo) -> [ModifierCombo] {
+        presets.contains(current) || current.isEmpty ? presets : [current] + presets
+    }
+
     /// Glyphs in the order Apple writes them: fn ⌃ ⌥ ⇧ ⌘.
     var symbols: String {
         var out = ""

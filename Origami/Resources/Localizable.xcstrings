@@ -781,6 +781,71 @@
         }
       }
     },
+    "An older Origami may still be in the list. This one is added as a new row." : {
+      "comment" : "Help shown after waiting a while for Accessibility access. The list is the Accessibility list in System Settings.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربما ما زال Origami أقدم موجودًا في القائمة. تتم إضافة هذا التطبيق كصف جديد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein älteres Origami steht vielleicht noch in der Liste. Dieses wird als neue Zeile hinzugefügt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An older Origami may still be in the list. This one is added as a new row."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede que un Origami anterior siga en la lista. Este se añade como una fila nueva."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ممکن است یک Origami قدیمی‌تر هنوز در فهرست باشد. این یکی به‌صورت ردیف جدید اضافه می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ancien Origami est peut-être encore dans la liste. Celui-ci est ajouté sur une nouvelle ligne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Origami precedente potrebbe essere ancora nell’elenco. Questo viene aggiunto come nuova riga."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古いOrigamiがリストに残っている可能性があります。このOrigamiは新しい行として追加されます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listede hâlâ eski bir Origami olabilir. Bu sürüm yeni bir satır olarak eklenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列表中可能仍有旧版 Origami。此版本会作为新的一行添加。"
+          }
+        }
+      }
+    },
     "Automatic" : {
       "comment" : "Gesture indicator style.",
       "localizations" : {
@@ -1167,6 +1232,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将窗口置于最前"
+          }
+        }
+      }
+    },
+    "Change the keys" : {
+      "comment" : "Tooltip and VoiceOver hint of the key caps in onboarding, which open a list of key combinations.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير المفاتيح"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasten ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the keys"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar las teclas"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغییر کلیدها"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer les touches"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia i tasti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを変更"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuşları değiştir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改按键"
           }
         }
       }
@@ -1691,6 +1821,71 @@
         }
       }
     },
+    "Couldn't reset the entry. Remove Origami from the list with the minus button, then try again." : {
+      "comment" : "Shown when Reset and Ask Again could not be carried out.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت إعادة تعيين الإدخال. أزل Origami من القائمة بزر الطرح ثم حاول مجددًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Eintrag konnte nicht zurückgesetzt werden. Entferne Origami mit der Minustaste aus der Liste und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't reset the entry. Remove Origami from the list with the minus button, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restablecer la entrada. Elimina Origami de la lista con el botón menos y vuelve a intentarlo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ورودی بازنشانی نشد. Origami را با دکمهٔ منها از فهرست حذف کنید و دوباره امتحان کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de réinitialiser l’entrée. Supprimez Origami de la liste avec le bouton moins, puis réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile reimpostare la voce. Rimuovi Origami dall’elenco con il pulsante meno, poi riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "項目をリセットできませんでした。マイナスボタンでOrigamiをリストから削除してから、もう一度お試しください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıt sıfırlanamadı. Origami’yi eksi düğmesiyle listeden silip yeniden deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法还原该条目。请用减号按钮将 Origami 从列表中移除，然后重试。"
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Button that closes a window or sheet. Also the VoiceOver value of a completed checklist item.",
       "localizations" : {
@@ -2012,6 +2207,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅浮动"
+          }
+        }
+      }
+    },
+    "Forgets Origami's entry in the list, and the one left behind by the original Origami, so macOS asks again and adds this copy." : {
+      "comment" : "Tooltip of the button Reset and Ask Again.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحذف إدخال Origami من القائمة والإدخال الذي تركه Origami الأصلي، ليسأل macOS من جديد ويضيف هذه النسخة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt den Eintrag von Origami und den vom ursprünglichen Origami hinterlassenen aus der Liste, damit macOS erneut fragt und diese Kopie hinzufügt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgets Origami's entry in the list, and the one left behind by the original Origami, so macOS asks again and adds this copy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borra la entrada de Origami en la lista y la que dejó el Origami original, para que macOS vuelva a preguntar y añada esta copia."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ورودی Origami در فهرست و ورودی به‌جامانده از Origami اصلی را پاک می‌کند تا macOS دوباره بپرسد و این نسخه را اضافه کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efface l’entrée d’Origami dans la liste, ainsi que celle laissée par l’Origami d’origine, pour que macOS redemande et ajoute cette copie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove la voce di Origami dall’elenco, e quella lasciata dall’Origami originale, così macOS chiede di nuovo e aggiunge questa copia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストにあるOrigamiの項目と、元のOrigamiが残した項目を消去します。macOSがもう一度確認し、このOrigamiを追加します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’nin listedeki kaydını ve özgün Origami’den kalan kaydı siler; macOS yeniden sorar ve bu kopyayı ekler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除列表中 Origami 的条目以及原版 Origami 留下的条目，让 macOS 重新询问并添加此副本。"
           }
         }
       }
@@ -2666,67 +2926,67 @@
         }
       }
     },
-    "Hold %@ over any window to move or resize it. Change the keys and sensitivity in Settings." : {
-      "comment" : "Onboarding body, last step. Settings is Origami's own settings window. %@ is the key glyphs.",
+    "Hold %@ over any window and drag or pinch. Pause it or change the keys from the menu bar icon." : {
+      "comment" : "Onboarding text, last step, when access is on. %@ is the key glyphs, for example ⌥⌘.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضغط مطولًا على ⁦%@⁩ فوق أي نافذة لتحريكها أو تغيير حجمها. غيّر المفاتيح والحساسية من الإعدادات."
+            "value" : "اضغط مطولًا على ⁦%@⁩ فوق أي نافذة ثم اسحب أو قرّب إصبعيك. يمكنك إيقاف Origami مؤقتًا أو تغيير المفاتيح من أيقونة شريط القائمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halte %@ über einem beliebigen Fenster, um es zu bewegen oder seine Größe zu ändern. Tasten und Empfindlichkeit änderst du in den Einstellungen."
+            "value" : "Halte %@ über einem beliebigen Fenster und ziehe oder spreize die Finger. Über das Symbol in der Menüleiste kannst du Origami anhalten oder die Tasten ändern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hold %@ over any window to move or resize it. Change the keys and sensitivity in Settings."
+            "value" : "Hold %@ over any window and drag or pinch. Pause it or change the keys from the menu bar icon."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantén pulsado %@ sobre cualquier ventana para moverla o cambiar su tamaño. Cambia las teclas y la sensibilidad en Ajustes."
+            "value" : "Mantén pulsado %@ sobre cualquier ventana y arrastra o pellizca. Pon Origami en pausa o cambia las teclas desde el icono de la barra de menús."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "برای جابه‌جایی یا تغییر اندازهٔ هر پنجره، روی آن ⁦%@⁩ را نگه دارید. کلیدها و حساسیت را در تنظیمات تغییر دهید."
+            "value" : "روی هر پنجره‌ای ⁦%@⁩ را نگه دارید و بکشید یا دو انگشت را از هم باز و بسته کنید. از نماد نوار منو می‌توانید Origami را متوقف کنید یا کلیدها را تغییر دهید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maintenez %@ au-dessus d’une fenêtre pour la déplacer ou la redimensionner. Modifiez les touches et la sensibilité dans Réglages."
+            "value" : "Maintenez %@ au-dessus d’une fenêtre, puis faites glisser ou pincez. Mettez Origami en pause ou changez les touches depuis l’icône de la barre des menus."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tieni premuto %@ sopra una finestra per spostarla o ridimensionarla. Modifica tasti e sensibilità in Impostazioni."
+            "value" : "Tieni premuto %@ su una finestra qualsiasi e trascina o pizzica. Metti in pausa Origami o cambia i tasti dall’icona nella barra dei menu."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ウインドウの上で%@を押したままにすると、移動やサイズ変更ができます。キーと感度は設定で変更できます。"
+            "value" : "任意のウインドウの上で%@を押したまま、ドラッグまたはピンチします。一時停止やキーの変更はメニューバーのアイコンから行えます。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taşımak veya yeniden boyutlandırmak için herhangi bir pencerenin üzerinde %@ tuşlarını basılı tutun. Tuşları ve hassasiyeti Ayarlar’dan değiştirin."
+            "value" : "Herhangi bir pencerenin üzerinde %@ tuşlarını basılı tutup sürükleyin veya kıstırın. Menü çubuğundaki simgeden Origami’yi duraklatabilir veya tuşları değiştirebilirsiniz."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在任意窗口上按住 %@ 即可移动或调整其大小。可在设置中更改按键和灵敏度。"
+            "value" : "在任意窗口上按住 %@，然后拖移或捏合。可通过菜单栏图标暂停 Origami 或更改按键。"
           }
         }
       }
@@ -4226,6 +4486,71 @@
         }
       }
     },
+    "One finger — move" : {
+      "comment" : "Caption in the picture on the last onboarding step.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصبع واحد — تحريك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Finger – bewegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One finger — move"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dedo: mover"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک انگشت — جابه‌جایی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un doigt : déplacer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dito: sposta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1本指 — 移動"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek parmak — taşı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单指 — 移动"
+          }
+        }
+      }
+    },
     "Open Origami at login" : {
       "comment" : "Checkbox in onboarding.",
       "localizations" : {
@@ -4421,6 +4746,71 @@
         }
       }
     },
+    "Open System Preferences to allow Origami" : {
+      "comment" : "The same on macOS 12, where the app is called System Preferences.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح تفضيلات النظام للسماح لـ Origami"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen, um Origami zu erlauben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Preferences to allow Origami"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Preferencias del Sistema para permitir Origami"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باز کردن System Preferences برای اجازه دادن به Origami"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Préférences Système pour autoriser Origami"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Preferenze di Sistema per consentire Origami"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム環境設定を開いてOrigamiを許可"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’ye izin vermek için Sistem Tercihleri’ni aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统偏好设置以允许 Origami"
+          }
+        }
+      }
+    },
     "Open System Preferences…" : {
       "comment" : "macOS 12 only. Button in Settings.",
       "localizations" : {
@@ -4547,6 +4937,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开系统设置"
+          }
+        }
+      }
+    },
+    "Open System Settings to allow Origami" : {
+      "comment" : "VoiceOver label and tooltip of the pictured Accessibility row in onboarding, which is a button.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح إعدادات النظام للسماح لـ Origami"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen, um Origami zu erlauben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Settings to allow Origami"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes del Sistema para permitir Origami"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "باز کردن System Settings برای اجازه دادن به Origami"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Réglages Système pour autoriser Origami"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Impostazioni di Sistema per consentire Origami"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開いてOrigamiを許可"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’ye izin vermek için Sistem Ayarları’nı aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统设置以允许 Origami"
           }
         }
       }
@@ -5327,71 +5782,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origami 已暂停。"
-          }
-        }
-      }
-    },
-    "Origami is switched off in Accessibility settings" : {
-      "comment" : "VoiceOver label of the switch illustration in onboarding.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami غير مفعّل في إعدادات تسهيلات الاستخدام"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami ist in den Bedienungshilfen-Einstellungen deaktiviert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami is switched off in Accessibility settings"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami está desactivado en los ajustes de Accesibilidad"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami در تنظیمات Accessibility خاموش است"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami est désactivé dans les réglages Accessibilité"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami non è attivo nelle impostazioni di Accessibilità"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アクセシビリティ設定でOrigamiがオフになっています"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami, Erişilebilirlik ayarlarında kapalı"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origami 已在辅助功能设置中关闭"
           }
         }
       }
@@ -6241,6 +6631,71 @@
         }
       }
     },
+    "Quits Origami and opens it again, for when macOS applies the change only to a newly opened app." : {
+      "comment" : "Tooltip of the button Restart Origami.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينهي Origami ويفتحه من جديد، في حال كان macOS لا يطبّق التغيير إلا على تطبيق مفتوح حديثًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet Origami und öffnet es erneut, falls macOS die Änderung erst für eine neu geöffnete App übernimmt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quits Origami and opens it again, for when macOS applies the change only to a newly opened app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra Origami y lo vuelve a abrir, por si macOS solo aplica el cambio a una app recién abierta."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "از Origami خارج می‌شود و دوباره بازش می‌کند؛ برای وقتی که macOS تغییر را فقط روی برنامهٔ تازه‌بازشده اعمال می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitte Origami et le rouvre, au cas où macOS n’applique le changement qu’à une app fraîchement ouverte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiude Origami e lo riapre, nel caso macOS applichi la modifica solo a un’app appena aperta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiを終了して開き直します。macOSが、新しく開いたアプリにしか変更を適用しない場合に使います。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’den çıkıp yeniden açar; macOS değişikliği yalnızca yeni açılan bir uygulamaya uyguluyorsa işe yarar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出并重新打开 Origami，适用于 macOS 只对新打开的 App 应用更改的情况。"
+          }
+        }
+      }
+    },
     "Raise the window under the pointer when a gesture starts." : {
       "comment" : "Caption under Bring window to front.",
       "localizations" : {
@@ -6432,6 +6887,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "还原"
+          }
+        }
+      }
+    },
+    "Reset and Ask Again" : {
+      "comment" : "Button. Clears Origami's Accessibility entries and asks macOS for access again.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التعيين والسؤال مجددًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurücksetzen und erneut fragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset and Ask Again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer y volver a preguntar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بازنشانی و پرسش دوباره"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinitialiser et redemander"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reimposta e chiedi di nuovo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットして再度確認"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıfırla ve Yeniden Sor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还原并重新询问"
           }
         }
       }
@@ -6692,6 +7212,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已调整大小"
+          }
+        }
+      }
+    },
+    "Restart Origami" : {
+      "comment" : "Button. Quits Origami and opens it again.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة تشغيل Origami"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami neu starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Origami"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reiniciar Origami"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راه‌اندازی دوبارهٔ Origami"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redémarrer Origami"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riavvia Origami"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiを再起動"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami’yi Yeniden Başlat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新启动 Origami"
           }
         }
       }
@@ -7736,71 +8321,6 @@
         }
       }
     },
-    "The Origami icon at the right of the menu bar" : {
-      "comment" : "VoiceOver label of the menu bar illustration. In right-to-left languages the menu bar is mirrored, so do not name a side.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أيقونة Origami في شريط القائمة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Origami-Symbol rechts in der Menüleiste"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The Origami icon at the right of the menu bar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El icono de Origami a la derecha de la barra de menús"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نماد Origami در نوار منو"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’icône Origami à droite de la barre des menus"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’icona di Origami a destra nella barra dei menu"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "メニューバーの右側にあるOrigamiアイコン"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menü çubuğunun sağındaki Origami simgesi"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "菜单栏右侧的 Origami 图标"
-          }
-        }
-      }
-    },
     "This version of macOS no longer offers to add Origami for you. This window continues on its own once access is on." : {
       "comment" : "Onboarding body, permission step on macOS 27.3 and later.",
       "localizations" : {
@@ -8321,67 +8841,67 @@
         }
       }
     },
-    "Turn on Origami in the list. This window will continue on its own." : {
-      "comment" : "Onboarding hint while waiting for the switch in System Settings.",
+    "Two fingers — resize" : {
+      "comment" : "Caption in the picture on the last onboarding step.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شغّل Origami في القائمة. ستتابع هذه النافذة تلقائيًا."
+            "value" : "إصبعان — تغيير الحجم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktiviere Origami in der Liste. Dieses Fenster geht von selbst weiter."
+            "value" : "Zwei Finger – Größe ändern"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on Origami in the list. This window will continue on its own."
+            "value" : "Two fingers — resize"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa Origami en la lista. Esta ventana continuará sola."
+            "value" : "Dos dedos: cambiar tamaño"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Origami را در فهرست روشن کنید. این پنجره خودش ادامه می‌دهد."
+            "value" : "دو انگشت — تغییر اندازه"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez Origami dans la liste. Cette fenêtre continuera d’elle-même."
+            "value" : "Deux doigts : redimensionner"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attiva Origami nell’elenco. Questa finestra proseguirà da sola."
+            "value" : "Due dita: ridimensiona"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リストでOrigamiをオンにしてください。このウインドウは自動的に先へ進みます。"
+            "value" : "2本指 — サイズ変更"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listede Origami’yi açın. Bu pencere kendiliğinden devam eder."
+            "value" : "İki parmak — boyutlandır"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在列表中打开 Origami。此窗口会自动继续。"
+            "value" : "双指 — 调整大小"
           }
         }
       }
@@ -9487,6 +10007,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任何 App 要移动或调整其他 App 的窗口，macOS 都会要求辅助功能权限。Origami 仅将其用于此目的。"
+          }
+        }
+      }
+    },
+    "macOS only lets you turn this on in System Preferences. Switch Origami on in the list there and this window continues by itself." : {
+      "comment" : "The same on macOS 12, where the app is called System Preferences.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يسمح macOS بتشغيل هذا إلا في تفضيلات النظام. شغّل Origami في القائمة هناك وستتابع هذه النافذة تلقائيًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS erlaubt das Aktivieren nur in den Systemeinstellungen. Aktiviere Origami dort in der Liste, dann geht dieses Fenster von selbst weiter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS only lets you turn this on in System Preferences. Switch Origami on in the list there and this window continues by itself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS solo permite activarlo en Preferencias del Sistema. Activa Origami en la lista y esta ventana continuará sola."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS فقط اجازه می‌دهد این را در System Preferences روشن کنید. Origami را در فهرست آنجا روشن کنید تا این پنجره خودش ادامه دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ne permet d’activer cela que dans Préférences Système. Activez Origami dans la liste, et cette fenêtre continuera d’elle-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS consente di attivarlo solo in Preferenze di Sistema. Attiva Origami nell’elenco e questa finestra proseguirà da sola."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSでは、これをオンにできるのはシステム環境設定だけです。リストでOrigamiをオンにすると、このウインドウは自動的に先へ進みます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bunu yalnızca Sistem Tercihleri’nde açmanıza izin verir. Oradaki listede Origami’yi açın; bu pencere kendiliğinden devam eder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 只允许在系统偏好设置中打开此权限。在列表中打开 Origami 后，此窗口会自动继续。"
+          }
+        }
+      }
+    },
+    "macOS only lets you turn this on in System Settings. Switch Origami on in the list there and this window continues by itself." : {
+      "comment" : "Onboarding, permission step. Says the switch cannot be in Origami. Use the name macOS gives System Settings in this language.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يسمح macOS بتشغيل هذا إلا في إعدادات النظام. شغّل Origami في القائمة هناك وستتابع هذه النافذة تلقائيًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS erlaubt das Aktivieren nur in den Systemeinstellungen. Aktiviere Origami dort in der Liste, dann geht dieses Fenster von selbst weiter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS only lets you turn this on in System Settings. Switch Origami on in the list there and this window continues by itself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS solo permite activarlo en Ajustes del Sistema. Activa Origami en la lista y esta ventana continuará sola."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS فقط اجازه می‌دهد این را در System Settings روشن کنید. Origami را در فهرست آنجا روشن کنید تا این پنجره خودش ادامه دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ne permet d’activer cela que dans Réglages Système. Activez Origami dans la liste, et cette fenêtre continuera d’elle-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS consente di attivarlo solo in Impostazioni di Sistema. Attiva Origami nell’elenco e questa finestra proseguirà da sola."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSでは、これをオンにできるのはシステム設定だけです。リストでOrigamiをオンにすると、このウインドウは自動的に先へ進みます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bunu yalnızca Sistem Ayarları’nda açmanıza izin verir. Oradaki listede Origami’yi açın; bu pencere kendiliğinden devam eder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 只允许在系统设置中打开此权限。在列表中打开 Origami 后，此窗口会自动继续。"
           }
         }
       }

@@ -21,9 +21,24 @@
 
 **Origami is switched on in Accessibility but still says access is off.**
 
-This can happen when the app's signature has changed, most often after running
-a build you compiled yourself. Select Origami in the Accessibility list, remove
-it with the minus button, then grant access again from Origami's menu.
+The switch you turned on probably belongs to another Origami. The list can keep
+a row for the original Origami (`com.kentywang.Origami`) after that app has been
+deleted, and for an earlier build with a different signature; both are shown as
+"Origami", and neither gives access to this app.
+
+After about ten seconds of waiting, onboarding and Settings › General offer two
+buttons:
+
+- **Reset and Ask Again** removes Origami's entry and the original Origami's
+  from the list and asks macOS again, so this copy is added as a new row. Turn
+  that row on.
+- **Restart Origami** quits and reopens the app, for when the switch is on for
+  the right row and macOS has not applied it yet.
+
+To do the same by hand: select each Origami row in the Accessibility list,
+remove it with the minus button, then grant access again from Origami's menu.
+In Terminal, `tccutil reset Accessibility com.kentywang.Origami` removes the
+original app's row.
 
 **The window resizes too fast or too slowly.**
 

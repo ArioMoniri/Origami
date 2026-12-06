@@ -184,7 +184,7 @@ final class LocalizationTests: XCTestCase {
             "Hold \(text) and touch the trackpad",
             "Hold \(text) and touch the trackpad.",
             "Origami will ask for access again the first time you hold \(text). Until then it stays out of the way.",
-            "Hold \(text) over any window to move or resize it. Change the keys and sensitivity in Settings.",
+            "Hold \(text) over any window and drag or pinch. Pause it or change the keys from the menu bar icon.",
             "Step \(count) of \(count)",
             "Step \(count + 1) of \(count): \(text)",
             "Hold \(text), then drag with one finger to move or two fingers to resize.",
