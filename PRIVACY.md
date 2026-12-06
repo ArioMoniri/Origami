@@ -12,6 +12,11 @@ leaves your computer.
 - **Trackpad input.** While your modifier keys are held, Origami reads finger
   positions from the trackpad to work out how to move the window. They are used
   in memory for that calculation and then discarded. They are not recorded.
+- **Mouse input, only with "Use with a mouse" switched on.** Origami then
+  watches mouse button presses and drags so that it can tell when you drag
+  with the modifier keys held. Like finger positions, they are used in memory
+  and discarded; every other event passes through untouched. With the setting
+  off, which is the default, Origami does not watch the mouse at all.
 - **Window information.** Origami reads the position and size of the window
   under the pointer, and which app owns it, so that it can move the window and
   honour the ignored list. It does not read window titles, text, or anything

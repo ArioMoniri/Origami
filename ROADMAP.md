@@ -37,8 +37,9 @@ Ticked items are in the 2.0 development branch.
 
 ## Next
 
-- [ ] Single-axis resize (width only or height only)
-- [ ] Mouse fallback: hold the modifier keys and move the mouse, for Macs without a trackpad
+- [x] Single-axis resize (width only or height only), as an option
+- [x] Mouse fallback: hold the modifier keys and drag with the mouse, for Macs
+      without a trackpad, as an option
 - [x] Homebrew cask (tap served from this repository)
 - [ ] Localisation with String Catalogs
 - [ ] Richer snap targets with a preview outline (for example thirds)
@@ -48,7 +49,9 @@ Ticked items are in the 2.0 development branch.
 - [ ] Shortcuts and App Intents: pause, resume, toggle, snap the front window
 - [ ] Stage Manager and native-tiling awareness. There is no public API for
       either, so this would be best effort
-- [ ] Three-finger gestures, such as throwing a window to the next display
+- [x] Three-finger gestures, as an option: swipe to fill a half or the whole
+      screen, and to put the window back
+- [ ] More three-finger gestures, such as throwing a window to the next display
 - [ ] A reduced Mac App Store edition that delegates one-shot snapping to
       Shortcuts. It could not do continuous resize, and it is only worth
       building if store presence turns out to matter

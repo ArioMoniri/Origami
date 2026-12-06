@@ -71,6 +71,23 @@ A few details:
 - A small indicator shows what is happening, including the live window size
   while you resize. You can turn it off.
 
+Three more gestures are available in Settings › Gestures. All are off until you
+switch them on:
+
+- **Resize one direction at a time.** A pinch that runs mostly left and right
+  changes only the width; mostly up and down, only the height. A diagonal pinch
+  still resizes both ways, and Shift still keeps the aspect ratio.
+- **Three-finger swipes.** While holding the keys, swipe three fingers left or
+  right to fill that half of the screen, up to fill the screen, and down to put
+  the window back where it was before the swipe. If macOS already uses
+  three-finger swipes for Mission Control or for switching spaces, both will
+  respond; set those to four fingers in System Settings › Trackpad › More
+  Gestures.
+- **Use with a mouse.** While holding the keys, drag with the left button to
+  move the window under the pointer, and with the right button to resize it
+  from the nearest corner. Origami keeps the drag from the app under the
+  pointer; a plain click with the keys held still reaches it.
+
 ## Permissions
 
 <p align="center"><img src="docs/media/onboarding-2.png" alt="The first-launch window asking for Accessibility access" width="420"></p>
@@ -87,6 +104,9 @@ What Origami does with that access:
 - Finds the window under the pointer and reads its position and size.
 - Sets that window's position and size, and optionally raises it.
 - Reads finger positions from the trackpad while your modifier keys are held.
+- Only if you switch on **Use with a mouse**: watches mouse button presses and
+  drags, to tell when you drag with the modifier keys held. Other events pass
+  through untouched.
 
 What it does not do:
 
@@ -114,6 +134,9 @@ Open **Settings…** from the menu-bar icon.
 | Keys to hold | The modifier combination that arms Origami. <kbd>⌥</kbd><kbd>⌘</kbd> by default; change it if that clashes with your shortcuts. |
 | Move speed, Resize speed | How far a window travels for a given finger movement, set separately for each gesture. |
 | Snap to edges | Fill a half, a quarter or the whole screen when a window is released against an edge. Off by default. |
+| Resize one direction at a time | A pinch that runs mostly along one direction changes only the width or only the height. Off by default. |
+| Three-finger swipes | With the keys held, swipe left or right for a half, up to fill the screen, down to put the window back. Off by default. |
+| Use with a mouse | With the keys held, left-drag moves the window under the pointer and right-drag resizes it from the nearest corner. Off by default. |
 | Bring window to front | Raise the window you are moving. Turn it off to rearrange background windows without changing focus. |
 | Gesture indicator | The small on-screen label shown during a gesture. |
 | Haptic feedback | A light tap on Force Touch trackpads, for example when a window reaches a snap zone. |
@@ -132,8 +155,9 @@ macOS 13 Ventura and later, on Apple silicon and Intel.
 **Does it work with an external trackpad?**
 Yes. Built-in trackpads and Magic Trackpads are supported, including several at
 once, and a trackpad connected after launch is picked up without a restart.
-Origami needs a multi-touch trackpad; a mouse on its own is not enough yet (see
-the [roadmap](ROADMAP.md)).
+Pinching needs a multi-touch trackpad. With only a mouse, switch on **Use with a
+mouse** in Settings › Gestures to move and resize by dragging with the keys
+held.
 
 **Why is it not on the Mac App Store?**
 It cannot be. The App Store requires apps to be sandboxed, and a sandboxed app is
