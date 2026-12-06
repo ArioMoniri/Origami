@@ -70,10 +70,11 @@ add a test that fails without your fix.
 
 ## Translating
 
-Origami's text lives in two String Catalogs in `Origami/Resources`:
-`Localizable.xcstrings` for the app, and `AppShortcuts.xcstrings` for the
-phrases that run its Shortcuts actions. English is the source language. The
-others are German, French, Spanish, Italian, Japanese, Simplified Chinese,
+Origami's text lives in `Origami/Resources`: the String Catalog
+`Localizable.xcstrings` for the app, and one `AppShortcuts.strings` in each
+language's `.lproj` folder for the phrases that run its Shortcuts actions (a
+catalog for those needs macOS 14). English is the source language. The others
+are German, French, Spanish, Italian, Japanese, Simplified Chinese,
 Turkish, Persian and Arabic.
 
 **Every translation was drafted by machine and none has been reviewed by a
@@ -111,9 +112,10 @@ nine translations. Text passed to `Text`, `Button` and the like, and to
 `%@` (text), `%lld` (whole number) or the specifier you gave. A plain `String`
 handed to AppKit is not looked up, so wrap it in `String(localized:)`.
 
-To add a language, add it to both catalogs, to `CFBundleLocalizations` in
-`Origami/Resources/Info.plist`, and to the language lists in
-`scripts/check-strings.py` and `OrigamiTests/LocalizationTests.swift`.
+To add a language, add it to the catalog, give it an `AppShortcuts.strings`,
+and add it to `CFBundleLocalizations` in `Origami/Resources/Info.plist` and to
+the language lists in `scripts/check-strings.py` and
+`OrigamiTests/LocalizationTests.swift`.
 
 ## Branches and pull requests
 

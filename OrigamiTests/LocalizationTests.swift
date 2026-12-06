@@ -4,15 +4,14 @@ import SwiftUI
 import XCTest
 @testable import Origami
 
-/// Checks the String Catalogs: every string is translated into every
+/// Checks the translations: every string is translated into every
 /// language, nothing is empty, and no translation drops, adds or retypes a
 /// placeholder. `scripts/check-strings.py` makes the same checks without a
 /// Mac.
 final class LocalizationTests: XCTestCase {
     static let languages = ["de", "fr", "es", "it", "ja", "zh-Hans", "tr", "fa", "ar"]
 
-    /// One string of a catalog: its key and its values in each language. An
-    /// App Shortcuts entry has several values (the phrases) per language.
+    /// One string of a catalog: its key and its values in each language.
     struct Entry {
         let key: String
         let values: [String: [String]]
@@ -131,8 +130,27 @@ final class LocalizationTests: XCTestCase {
         try checkCatalog("Localizable")
     }
 
+    /// The phrases that run the Shortcuts actions are in old-style
+    /// AppShortcuts.strings files, one per language: a String Catalog for
+    /// them needs macOS 14. Their keys are the English phrases in
+    /// OrigamiShortcuts.swift.
     func testEveryShortcutPhraseIsTranslatedIntoEveryLanguage() throws {
-        try checkCatalog("AppShortcuts")
+        let phrases = ["Pause ${applicationName}", "Resume ${applicationName}", "Toggle ${applicationName}",
+                       "Get ${applicationName} status", "Is ${applicationName} on"]
+        let resources = Self.catalogURL("Localizable").deletingLastPathComponent()
+        for language in Self.languages {
+            let url = resources.appendingPathComponent("\(language).lproj/AppShortcuts.strings")
+            let table = try XCTUnwrap(NSDictionary(contentsOf: url) as? [String: String],
+                                      "\(language).lproj/AppShortcuts.strings is missing or malformed")
+            XCTAssertEqual(Set(table.keys), Set(phrases), "[\(language)] phrases differ from the source's")
+            for phrase in phrases {
+                let value = table[phrase] ?? ""
+                XCTAssertFalse(value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                               "“\(phrase)” [\(language)] is empty")
+                XCTAssertEqual(Self.placeholders(in: value), Self.placeholders(in: phrase),
+                               "“\(phrase)” [\(language)] has different placeholders")
+            }
+        }
     }
 
     /// Persian and Arabic wrap key glyphs and version numbers in isolate

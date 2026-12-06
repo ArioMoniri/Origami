@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Checks the String Catalogs in Origami/Resources.
+"""Checks the translations in Origami/Resources.
 
-For every string in every catalog:
+The app's text is in the String Catalog Localizable.xcstrings. The phrases
+that run its Shortcuts actions are in <language>.lproj/AppShortcuts.strings,
+because a catalog for those needs macOS 14 and Origami runs on macOS 12.
+
+For every string:
 
   * each language in LANGUAGES has a translation, marked "translated";
   * no value is empty;
@@ -24,7 +28,9 @@ from collections import Counter
 
 SOURCE = "en"
 LANGUAGES = ["de", "fr", "es", "it", "ja", "zh-Hans", "tr", "fa", "ar"]
-CATALOGS = ["Localizable.xcstrings", "AppShortcuts.xcstrings"]
+CATALOGS = ["Localizable.xcstrings"]
+SHORTCUTS_SOURCE = "Origami/Intents/OrigamiShortcuts.swift"
+SHORTCUTS_TABLE = "AppShortcuts.strings"
 
 # A printf-style specifier: optional position, flags, width, precision,
 # length and conversion. "%%" is a literal per cent sign and is skipped.
@@ -105,13 +111,48 @@ def check(path):
     return len(strings), errors
 
 
+# One "key" = "value"; pair of a .strings file.
+PAIR = re.compile(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";\s*$', re.MULTILINE)
+# A phrase in the Swift source: a string literal with \(.applicationName).
+PHRASE = re.compile(r'"([^"\n]*\\\(\.applicationName\)[^"\n]*)"')
+
+
+def check_shortcuts(root, resources):
+    """Every phrase in the Swift source has one translation per language."""
+    errors = []
+    source = (root / SHORTCUTS_SOURCE).read_text(encoding="utf-8")
+    phrases = [p.replace("\\(.applicationName)", "${applicationName}") for p in PHRASE.findall(source)]
+    if not phrases:
+        errors.append(f"{SHORTCUTS_SOURCE}: no phrases found")
+    for language in LANGUAGES:
+        path = resources / f"{language}.lproj" / SHORTCUTS_TABLE
+        where = f"{language}.lproj/{SHORTCUTS_TABLE}"
+        if not path.exists():
+            errors.append(f"{where}: missing")
+            continue
+        table = dict(PAIR.findall(path.read_text(encoding="utf-8")))
+        for phrase in phrases:
+            value = table.get(phrase, "")
+            if not value.strip():
+                errors.append(f"{where}: {phrase!r}: missing or empty")
+            elif placeholders(value) != placeholders(phrase):
+                errors.append(f"{where}: {phrase!r}: placeholders differ from the source's")
+        for extra in sorted(set(table) - set(phrases)):
+            errors.append(f"{where}: {extra!r} is not a phrase in {SHORTCUTS_SOURCE}")
+    return len(phrases), errors
+
+
 def main():
-    resources = pathlib.Path(__file__).resolve().parent.parent / "Origami" / "Resources"
+    root = pathlib.Path(__file__).resolve().parent.parent
+    resources = root / "Origami" / "Resources"
     failures = []
     for name in CATALOGS:
         count, errors = check(resources / name)
         print(f"{name}: {count} strings, {len(LANGUAGES)} languages, {len(errors)} problems")
         failures += errors
+    count, errors = check_shortcuts(root, resources)
+    print(f"{SHORTCUTS_TABLE}: {count} phrases, {len(LANGUAGES)} languages, {len(errors)} problems")
+    failures += errors
     for line in failures:
         print(f"error: {line}", file=sys.stderr)
     return 1 if failures else 0
