@@ -57,6 +57,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private var onboarding: OnboardingWindowController?
     private var settingsWindow: SettingsWindowController?
     private var exactSizePanel: ExactSizePanelController?
+    private var sizeShortcut: SizeShortcutController?
 
     private var cancellables: Set<AnyCancellable> = []
     private var workspaceObserver: NSObjectProtocol?
@@ -74,6 +75,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         updater = UpdaterController(center: updates)
         // Lets Shortcuts actions reach this instance's settings.
         OrigamiControl.shared.attach(settings: settings, isTrusted: { [permissions] in permissions.isTrusted })
+        OrigamiControl.shared.attach(resize: { [weak self] size, completion in
+            guard let self else { return completion(nil) }
+            self.applyExactSize(size, completion: completion)
+        })
 
         permissions.$isTrusted
             .removeDuplicates()
@@ -93,6 +98,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             self?.showExactSizePanel(near: anchor)
         }
         self.hud = hud
+        sizeShortcut = SizeShortcutController(settings: settings, state: state) { [weak self] in
+            self?.toggleExactSizePanelForShortcut()
+        }
         let banner = UpdateBannerController(env: environment)
         banner.anchor = { [weak self] in self?.statusMenu?.statusItemFrame }
         updateBanner = banner
@@ -294,6 +302,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             exactSizePanel = ExactSizePanelController(env: environment)
         }
         exactSizePanel?.show(near: anchor)
+    }
+
+    func toggleExactSizePanelForShortcut() {
+        if exactSizePanel == nil {
+            exactSizePanel = ExactSizePanelController(env: environment)
+        }
+        guard let panel = exactSizePanel else { return }
+        switch SizeShortcut.response(panelIsOpen: panel.isOpen,
+                                     isTrusted: permissions.isTrusted,
+                                     isPaused: settings.isPaused) {
+        case .closePanel:
+            panel.close()
+        case .explain(let obstacle):
+            panel.show(explaining: obstacle)
+        case .openPanel:
+            guard let mover = windowMover else { return }
+            // The window under the pointer, as for a gesture, or else the
+            // front window of the app in front.
+            mover.retargetSizing(at: CGEvent(source: nil)?.location,
+                                 frontmostPID: state.frontmostApp?.pid,
+                                 excluding: Set(settings.excludedBundleIDs)) {
+                DispatchQueue.main.async { [weak self] in
+                    self?.showExactSizePanel(near: nil)
+                }
+            }
+        }
     }
 
     func showOnboarding() {

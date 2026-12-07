@@ -11,6 +11,9 @@ final class HUDModel: ObservableObject {
     @Published var isVisible = false
     /// The label is showing a size that can be clicked to type another.
     @Published var isClickable = false
+    /// The tooltip while it can be clicked: what a click does, and the
+    /// keyboard shortcut for the same thing when one is set.
+    @Published var hint = ""
 }
 
 /// A panel that can never take focus. It takes no clicks either, except
@@ -67,6 +70,7 @@ struct HUDCapsuleView: View {
         .fixedSize()
         .opacity(model.isVisible ? 1 : 0)
         .scaleEffect(model.isVisible || reduceMotion ? 1 : 0.94)
+        .help(model.isClickable ? model.hint : "")
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // The menu and Settings carry the same state; speaking this on every
         // gesture would only interrupt.
@@ -163,6 +167,8 @@ final class HUDController {
         panel.isReleasedWhenClosed = false
         panel.isExcludedFromWindowsMenu = true
         panel.animationBehavior = .none
+        // For the hint on the size while it can be clicked.
+        panel.allowsToolTipsWhenApplicationIsInactive = true
         return panel
     }
 
@@ -266,6 +272,7 @@ final class HUDController {
             return
         }
         guard panelsLoaded, labelPanel.isVisible else { return }
+        model.hint = HUDController.sizeHint(shortcut: env.settings.sizeShortcut)
         model.isClickable = true
         labelPanel.onClick = { [weak self] in
             guard let self else { return }
@@ -275,6 +282,13 @@ final class HUDController {
         }
         labelPanel.ignoresMouseEvents = false
         hideLabel(immediately: false, after: HUDController.clickableLinger)
+    }
+
+    /// What the size says when the pointer rests on it.
+    static func sizeHint(shortcut: KeyShortcut?) -> String {
+        guard let shortcut else { return String(localized: "Click to type a size.") }
+        let keys = shortcut.displayString(translator: { KeyboardLayout.character(forKeyCode: $0) })
+        return String(localized: "Click to type a size, or press \(keys) at any time.")
     }
 
     /// Roughly the capsule inside the label panel: the panel is wider than

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import CoreGraphics
 import Foundation
 
 /// What Origami is doing, as Shortcuts sees it.
@@ -36,6 +37,7 @@ final class OrigamiControl {
 
     private weak var settings: AppSettings?
     private var isTrusted: () -> Bool = { true }
+    private var resize: ((CGSize, @escaping (CGRect?) -> Void) -> Void)?
     private let fallbackDefaults: UserDefaults
     private let notifications: NotificationCenter
 
@@ -48,6 +50,39 @@ final class OrigamiControl {
     func attach(settings: AppSettings, isTrusted: @escaping () -> Bool) {
         self.settings = settings
         self.isTrusted = isTrusted
+    }
+
+    /// Connects "Set Window Size" to whatever resizes windows. `resize`
+    /// answers on the main thread with the frame the window has afterwards,
+    /// or `nil` when there was no window.
+    func attach(resize: @escaping (CGSize, @escaping (CGRect?) -> Void) -> Void) {
+        self.resize = resize
+    }
+
+    enum SizeFailure: Error, Equatable {
+        case needsAccess
+        case tooSmall
+        case noWindow
+    }
+
+    /// Gives the window "Set exact size" would act on a size in points, and
+    /// answers with the size it has afterwards.
+    func setWindowSize(width: Int, height: Int, completion: @escaping (Result<CGSize, SizeFailure>) -> Void) {
+        guard isTrusted() else {
+            completion(.failure(.needsAccess))
+            return
+        }
+        guard case .success(let size) = ExactSize.validated(width: String(width), height: String(height)) else {
+            completion(.failure(.tooSmall))
+            return
+        }
+        guard let resize else {
+            completion(.failure(.noWindow))
+            return
+        }
+        resize(size) { frame in
+            completion(frame.map { .success($0.size) } ?? .failure(.noWindow))
+        }
     }
 
     var isPaused: Bool {

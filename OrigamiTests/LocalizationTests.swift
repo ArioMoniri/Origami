@@ -213,6 +213,12 @@ final class LocalizationTests: XCTestCase {
             "Origami \(text) is available",
             "Updated to \(text)",
             "Downloading Origami \(text)…",
+            "Use \(text)",
+            "\(text) alone starts Origami's gestures. Add a key.",
+            "macOS did not accept \(text), usually because another app uses it. Choose another shortcut.",
+            "\(text) already does something in macOS or in most apps. As this shortcut it would stop doing that.",
+            "Press \(text) in any app to type a size for the window under the pointer.",
+            "Click to type a size, or press \(text) at any time.",
         ]
         for resource in resources {
             XCTAssertTrue(keys.contains(resource.key), "No catalog entry for the key “\(resource.key)”")

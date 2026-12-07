@@ -72,6 +72,16 @@ extension ModifierCombo {
         self.init(rawValue: raw)
     }
 
+    var eventFlags: NSEvent.ModifierFlags {
+        var flags: NSEvent.ModifierFlags = []
+        if contains(.function) { flags.insert(.function) }
+        if contains(.control) { flags.insert(.control) }
+        if contains(.option) { flags.insert(.option) }
+        if contains(.shift) { flags.insert(.shift) }
+        if contains(.command) { flags.insert(.command) }
+        return flags
+    }
+
     /// The single keys contained in this combo, in display order.
     var keys: [ModifierCombo] {
         ModifierCombo.capOrder.filter { contains($0) }
