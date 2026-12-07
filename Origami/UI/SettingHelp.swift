@@ -11,7 +11,7 @@ struct SettingHelp: Equatable {
     /// The settings that have a guide.
     enum Topic: String, CaseIterable {
         case keys, speed, snapToEdges, singleAxis, swipes, mouse, ignoredApps
-        case indicator, bringToFront, haptics, exactSize
+        case indicator, bringToFront, haptics, exactSize, updates
     }
 
     /// What the drawing shows: how the gesture is made, and what it does.
@@ -143,6 +143,17 @@ struct SettingHelp: Equatable {
                     String(localized: "Or choose a size from Resize Window To in the Origami menu."),
                 ],
                 note: String(localized: "If the app does not allow that size, Origami shows the size it accepted."))
+        case .updates:
+            return SettingHelp(
+                topic: topic,
+                title: String(localized: "Updates"),
+                picture: .symbol("arrow.down.circle"),
+                steps: [
+                    String(localized: "On: a new version downloads in the background and is installed when you quit Origami. A banner under the menu bar icon says what changed."),
+                    String(localized: "Off: the banner tells you a new version is available. Choose Install Update there when you are ready."),
+                    String(localized: "Check Now looks for a new version straight away."),
+                ],
+                note: String(localized: "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed."))
         case .haptics:
             return SettingHelp(
                 topic: topic,

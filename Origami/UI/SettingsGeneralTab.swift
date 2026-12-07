@@ -56,7 +56,7 @@ struct GeneralSettingsTab: View {
         self.settings = env.settings
         self.permissions = env.permissions
         _openAtLogin = State(initialValue: env.loginItem.isEnabled)
-        _updatesAutomatically = State(initialValue: env.actions.automaticallyChecksForUpdates)
+        _updatesAutomatically = State(initialValue: env.actions.updatesAutomatically)
     }
 
     var body: some View {
@@ -112,7 +112,11 @@ struct GeneralSettingsTab: View {
                 Section {
                     Toggle(isOn: Binding(get: { updatesAutomatically }, set: { setUpdatesAutomatically($0) })) {
                         SettingLabel("Update automatically",
-                                     caption: "Updates install in the background and apply the next time Origami starts.")
+                                     caption: updatesAutomatically
+                                         ? "New versions download in the background and are installed when Origami quits."
+                                         : "Origami tells you when a new version is available and waits for you to install it.",
+                                     help: help(.updates),
+                                     modifiers: settings.modifiers)
                     }
                     HStack {
                         Text("Version \(AppInfo.version)")
@@ -141,7 +145,7 @@ struct GeneralSettingsTab: View {
                                                     showsAccessHelp: permissions.showsStaleEntryHelp))
         .onAppear {
             openAtLogin = env.loginItem.isEnabled
-            updatesAutomatically = env.actions.automaticallyChecksForUpdates
+            updatesAutomatically = env.actions.updatesAutomatically
             permissions.refresh()
             hasNotch = DisplayGeometry.anyScreenHasNotch
         }
@@ -212,7 +216,7 @@ struct GeneralSettingsTab: View {
     }
 
     private func setUpdatesAutomatically(_ enabled: Bool) {
-        env.actions.automaticallyChecksForUpdates = enabled
-        updatesAutomatically = env.actions.automaticallyChecksForUpdates
+        env.actions.updatesAutomatically = enabled
+        updatesAutomatically = env.actions.updatesAutomatically
     }
 }

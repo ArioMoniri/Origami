@@ -20,6 +20,7 @@ them next to the control.
 - [Gesture indicator](#gesture-indicator)
 - [Bring window to front](#bring-window-to-front)
 - [Haptic feedback](#haptic-feedback)
+- [Updates](#updates)
 - [The menu bar icon](#the-menu-bar-icon)
 - [Accessibility access](#accessibility-access)
 
@@ -177,10 +178,33 @@ working in.
 
 Only trackpads with Force Touch can tap. A mouse never does.
 
+## Updates
+
+*Settings › General › Update automatically*
+
+Origami looks for a new version once a day.
+
+1. With **Update automatically** on, a new version downloads in the
+   background and is installed when you quit Origami. When it is ready, a
+   banner under the menu bar icon says **Origami 2.2.0 is available**, with
+   the first lines of what changed. **Install and Relaunch** installs it at
+   once; **Later** leaves it for the next time you quit.
+2. With it off, the same banner appears when a new version is found, and
+   nothing is downloaded until you choose **Install Update…**
+3. After an update, the banner says **Updated to 2.2.0** and lists what
+   changed. **Release Notes** opens the full list on GitHub.
+
+The banner never takes the keyboard and goes away by itself after twenty
+seconds. Until you have dealt with it, the first row of the Origami menu
+brings it back. **Check Now** in Settings looks for a new version straight
+away. Every update is signed, and Origami checks the signature before
+installing it.
+
 ## The menu bar icon
 
 Origami has no Dock icon. Its menu, at the right of the menu bar, shows:
 
+- a new version, when there is one (see [Updates](#updates));
 - whether Origami is on and which keys to hold;
 - **Pause Origami**, to switch it off until you resume (hold ⌥ for **Pause for
   1 Hour**);

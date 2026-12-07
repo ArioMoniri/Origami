@@ -1,0 +1,324 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// The update banner: a small card under the menu bar icon that says a new
+// version is available, or that Origami has just been updated, with a few
+// lines of what changed. It never takes the keyboard or brings Origami to
+// the front, and it goes away by itself; the row in the menu stays.
+
+import AppKit
+import Combine
+import SwiftUI
+
+extension UpdateInfo {
+    /// Sample text for `-OrigamiPreviewUpdate`.
+    static let sample = UpdateInfo(
+        version: "2.2.0",
+        summary: [
+            "Set an exact window size by typing it, or pick a preset from the menu.",
+            "Every setting has an info button with short steps.",
+            "Onboarding notices Accessibility access as soon as it is switched on.",
+        ],
+        notesURL: UpdateInfo.releasePage(forVersion: "2.2.0"))
+}
+
+/// What the banner says and offers for a phase. Separate from the view so
+/// the wording can be tested.
+struct UpdateBannerContent: Equatable {
+    enum Action: Equatable {
+        /// Install the downloaded update now and relaunch.
+        case installAndRelaunch
+        /// Open the updater's window for the available update.
+        case install
+        case releaseNotes
+        /// Close the banner; the menu row stays.
+        case later
+        /// Close the banner and the menu row.
+        case acknowledge
+    }
+
+    let title: String
+    /// One line under the title, when the phase needs explaining.
+    let detail: String?
+    let summary: [String]
+    /// In reading order; the last is the default button.
+    let actions: [Action]
+
+    init?(phase: UpdatePhase) {
+        switch phase {
+        case .none, .downloading:
+            return nil
+        case .available(let info):
+            title = String(localized: "Origami \(info.version) is available")
+            detail = nil
+            summary = info.summary
+            actions = [.later, .releaseNotes, .install]
+        case .ready(let info):
+            title = String(localized: "Origami \(info.version) is available")
+            detail = String(localized: "Downloaded. It will be installed when you quit Origami.")
+            summary = info.summary
+            actions = [.later, .releaseNotes, .installAndRelaunch]
+        case .installed(let info):
+            title = String(localized: "Updated to \(info.version)")
+            detail = nil
+            summary = info.summary
+            actions = [.releaseNotes, .acknowledge]
+        }
+    }
+
+    static func label(_ action: Action) -> String {
+        switch action {
+        case .installAndRelaunch: return String(localized: "Install and Relaunch")
+        case .install: return String(localized: "Install Update…")
+        case .releaseNotes: return String(localized: "Release Notes")
+        case .later: return String(localized: "Later")
+        case .acknowledge: return String(localized: "OK")
+        }
+    }
+}
+
+struct UpdateBannerView: View {
+    let content: UpdateBannerContent
+    let perform: (UpdateBannerContent.Action) -> Void
+
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    static let width: CGFloat = 348
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 10) {
+                Image(nsImage: NSApplication.shared.applicationIconImage)
+                    .resizable()
+                    .frame(width: 32, height: 32)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(content.title)
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    if let detail = content.detail {
+                        Text(detail)
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+
+            if !content.summary.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(Array(content.summary.enumerated()), id: \.offset) { item in
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(verbatim: "•")
+                                .foregroundColor(.secondary)
+                                .accessibilityHidden(true)
+                            Text(item.element)
+                                .lineLimit(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .font(.callout)
+                    }
+                }
+                .padding(.leading, 2)
+            }
+
+            HStack(spacing: 8) {
+                Spacer(minLength: 0)
+                ForEach(Array(content.actions.enumerated()), id: \.offset) { item in
+                    let isDefault = item.offset == content.actions.count - 1
+                    if isDefault {
+                        Button(action: { perform(item.element) }) {
+                            Text(UpdateBannerContent.label(item.element))
+                        }
+                        .keyboardShortcut(.defaultAction)
+                    } else {
+                        Button(action: { perform(item.element) }) {
+                            Text(UpdateBannerContent.label(item.element))
+                        }
+                    }
+                }
+            }
+            .controlSize(.small)
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
+        }
+        .padding(14)
+        .frame(width: UpdateBannerView.width, alignment: .leading)
+        .background(shape.fill(Color(nsColor: .windowBackgroundColor)))
+        .overlay(shape.strokeBorder(origamiSeparator(contrast), lineWidth: 1))
+        .clipShape(shape)
+    }
+}
+
+/// A panel that shows without activating Origami and never becomes the key
+/// window, so the app the user is in keeps the keyboard. Its buttons still
+/// take clicks.
+final class UpdateBannerPanel: NSPanel {
+    override var canBecomeKey: Bool { false }
+    override var canBecomeMain: Bool { false }
+}
+
+final class UpdateBannerController {
+    /// How long an ignored banner stays.
+    static let lifetime: TimeInterval = 20
+
+    private let env: UIEnvironment
+    /// The frame of the menu bar icon, in screen coordinates, to sit under.
+    var anchor: () -> NSRect? = { nil }
+
+    private var panel: UpdateBannerPanel?
+    private var hideTimer: Timer?
+    private var cancellables = Set<AnyCancellable>()
+
+    init(env: UIEnvironment) {
+        self.env = env
+        env.updates.$bannerRequests
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.show() }
+            .store(in: &cancellables)
+        env.updates.$phase
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] phase in
+                // The news is gone, or a download took its place.
+                if !phase.hasBanner { self?.hide() }
+            }
+            .store(in: &cancellables)
+    }
+
+    /// Where the banner goes: under the menu bar icon, right-aligned with
+    /// it where there is room, and always inside the screen. Without an
+    /// icon to go by, the top right corner.
+    static func origin(size: CGSize, anchor: NSRect?, visible: NSRect) -> NSPoint {
+        let margin: CGFloat = 10
+        var origin = NSPoint(x: visible.maxX - size.width - margin, y: visible.maxY - size.height - margin)
+        if let anchor, !anchor.isEmpty {
+            origin.x = anchor.midX - size.width / 2
+            origin.y = min(anchor.minY, visible.maxY) - 6 - size.height
+        }
+        origin.x = min(max(origin.x, visible.minX + margin), visible.maxX - size.width - margin)
+        origin.y = min(max(origin.y, visible.minY + margin), visible.maxY - size.height - margin)
+        return origin
+    }
+
+    private func show() {
+        guard let content = UpdateBannerContent(phase: env.updates.phase) else { return }
+        hide(animated: false)
+
+        let view = UpdateBannerView(content: content) { [weak self] action in
+            self?.perform(action)
+        }
+        let hosting = NSHostingView(rootView: view)
+        let size = hosting.fittingSize
+        let panel = UpdateBannerPanel(
+            contentRect: NSRect(origin: .zero, size: size),
+            styleMask: [.borderless, .nonactivatingPanel],
+            backing: .buffered,
+            defer: false
+        )
+        panel.contentView = hosting
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
+        panel.level = .statusBar
+        panel.isFloatingPanel = true
+        panel.hidesOnDeactivate = false
+        panel.isReleasedWhenClosed = false
+        panel.animationBehavior = .none
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
+        panel.setAccessibilityLabel(content.title)
+
+        let anchorFrame = anchor()
+        let screen = NSScreen.screens.first { screen in
+            anchorFrame.map { screen.frame.intersects($0) } ?? false
+        } ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1280, height: 800)
+        panel.setFrameOrigin(UpdateBannerController.origin(size: size, anchor: anchorFrame, visible: visible))
+
+        self.panel = panel
+        if OrigamiMotion.systemReduceMotion {
+            panel.orderFrontRegardless()
+        } else {
+            panel.alphaValue = 0
+            panel.orderFrontRegardless()
+            NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.2
+                panel.animator().alphaValue = 1
+            }
+        }
+        Announcer.say(content.title)
+        scheduleHide(after: UpdateBannerController.lifetime)
+    }
+
+    private func scheduleHide(after delay: TimeInterval) {
+        hideTimer?.invalidate()
+        let timer = Timer(timeInterval: delay, repeats: false) { [weak self] _ in
+            guard let self, let panel = self.panel else { return }
+            // Not from under the pointer: wait until it has moved away.
+            if panel.frame.contains(NSEvent.mouseLocation) {
+                self.scheduleHide(after: 4)
+            } else {
+                self.hide()
+            }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        hideTimer = timer
+    }
+
+    private func hide(animated: Bool = true) {
+        hideTimer?.invalidate()
+        hideTimer = nil
+        guard let panel else { return }
+        self.panel = nil
+        if animated, !OrigamiMotion.systemReduceMotion {
+            NSAnimationContext.runAnimationGroup({ context in
+                context.duration = 0.2
+                panel.animator().alphaValue = 0
+            }, completionHandler: {
+                panel.orderOut(nil)
+            })
+        } else {
+            panel.orderOut(nil)
+        }
+    }
+
+    private func perform(_ action: UpdateBannerContent.Action) {
+        let info = env.updates.phase.info
+        switch action {
+        case .installAndRelaunch:
+            hide()
+            env.updates.installNow?()
+        case .install:
+            hide()
+            env.updates.showInstaller?()
+        case .releaseNotes:
+            if let url = info?.notesURL ?? URL(string: UpdateInfo.releasesPage) {
+                NSWorkspace.shared.open(url)
+            }
+            // Reading the notes of the installed version is seeing it.
+            if case .installed = env.updates.phase {
+                acknowledge()
+            } else {
+                hide()
+            }
+        case .later:
+            hide()
+        case .acknowledge:
+            acknowledge()
+        }
+    }
+
+    /// "Updated to …" has been seen: the banner and the menu row go, and
+    /// the version is not announced again.
+    private func acknowledge() {
+        hide()
+        if let version = env.state.justUpdatedToVersion {
+            env.settings.lastSeenVersion = version
+            env.state.justUpdatedToVersion = nil
+        }
+        env.updates.handle(.acknowledged)
+    }
+}

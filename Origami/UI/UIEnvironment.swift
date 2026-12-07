@@ -9,17 +9,20 @@ struct UIEnvironment {
     let state: AppState
     let permissions: PermissionManager
     let loginItem: LoginItemControlling
+    let updates: UpdateCenter
     unowned let actions: AppActions
 
     init(settings: AppSettings,
          state: AppState,
          permissions: PermissionManager,
          loginItem: LoginItemControlling,
+         updates: UpdateCenter,
          actions: AppActions) {
         self.settings = settings
         self.state = state
         self.permissions = permissions
         self.loginItem = loginItem
+        self.updates = updates
         self.actions = actions
     }
 }

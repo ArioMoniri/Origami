@@ -137,7 +137,7 @@ are in the [user guide](docs/GUIDE.md).
 | Haptic feedback | A light tap on Force Touch trackpads, for example at a snap zone. |
 | Ignored apps | Apps Origami leaves alone: games, virtual machines, remote-desktop clients. **Turn Off in "App"** in the menu adds the app you were just in. |
 | Open at login | Start Origami when you log in. |
-| Update automatically | Install new versions in the background. |
+| Update automatically | Install new versions in the background; a banner under the menu bar icon says what changed. Off: the banner announces a new version and waits for you. |
 
 </details>
 

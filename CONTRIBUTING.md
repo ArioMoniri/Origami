@@ -52,6 +52,9 @@ need repeatable input for a screenshot.
 open -a Origami --args -OrigamiDemo YES
 ```
 
+The update banner has no feed to read in a local build. To see it with sample
+text, launch with `-OrigamiPreviewUpdate available`, `ready` or `installed`.
+
 In Xcode, add `-OrigamiDemo YES` under Product › Scheme › Edit Scheme… › Run ›
 Arguments.
 

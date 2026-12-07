@@ -25,6 +25,12 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   when the setting is useful.
 - A written user guide, `docs/GUIDE.md`, linked from Settings › About and from
   each guide.
+- **Update banner**: when a new version is ready, a small card under the menu
+  bar icon says "Origami 2.2.0 is available" with the first lines of what
+  changed and **Install and Relaunch**, **Release Notes** and **Later**. After
+  an update it says "Updated to 2.2.0" in the same way. It never takes the
+  keyboard, goes away by itself, and the first row of the menu brings it
+  back until you have dealt with it.
 
 ### Fixed
 
@@ -47,6 +53,13 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and its ring from one frame.
 
 ### Changed
+
+- **Update automatically** now only decides whether a new version is
+  installed without asking. Switched off, Origami still looks for a new
+  version once a day and announces it with the banner; it no longer stops
+  looking. The "What's New" row in the menu is replaced by the banner's row.
+- Release notes are part of the update feed and of each GitHub Release, taken
+  from this file by `scripts/release-notes.py`.
 
 - The pictured Accessibility row in onboarding is now a button that opens
   System Settings, and the step says plainly that macOS only lets you turn the

@@ -12,6 +12,8 @@ import Foundation
 ///     -OrigamiShowSettings YES     open Settings
 ///     -OrigamiDemo YES             after two seconds, play a scripted
 ///                                  gesture on the window under the pointer
+///     -OrigamiPreviewUpdate available|installed
+///                                  show the update banner with sample text
 @main
 final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private enum LaunchArgument {
@@ -20,6 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         static let demo = "OrigamiDemo"
         /// Set by "Restart Origami"; see `RelaunchPoint`.
         static let resume = RelaunchPoint.argumentName
+        static let previewUpdate = "OrigamiPreviewUpdate"
     }
 
     /// There is no storyboard or nib, so nothing else would create the
@@ -39,7 +42,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private let permissions = PermissionManager()
     private let loginItem: LoginItemControlling = LoginItem.make()
 
+    private let updates = UpdateCenter()
     private var updater: UpdaterController?
+    private var updateBanner: UpdateBannerController?
     private var touchSource: MultitouchSource?
     private var modifierMonitor: ModifierMonitor?
     private var windowMover: WindowMover?
@@ -60,12 +65,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
                                                                 state: state,
                                                                 permissions: permissions,
                                                                 loginItem: loginItem,
+                                                                updates: updates,
                                                                 actions: self)
 
     // MARK: - NSApplicationDelegate
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        updater = UpdaterController()
+        updater = UpdaterController(center: updates)
         // Lets Shortcuts actions reach this instance's settings.
         OrigamiControl.shared.attach(settings: settings, isTrusted: { [permissions] in permissions.isTrusted })
 
@@ -87,6 +93,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             self?.showExactSizePanel(near: anchor)
         }
         self.hud = hud
+        let banner = UpdateBannerController(env: environment)
+        banner.anchor = { [weak self] in self?.statusMenu?.statusItemFrame }
+        updateBanner = banner
+        announceUpdate(preview: UserDefaults.standard.string(forKey: LaunchArgument.previewUpdate))
 
         let arguments = UserDefaults.standard
         if let point = RelaunchPoint(argument: arguments.string(forKey: LaunchArgument.resume)) {
@@ -172,6 +182,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             settings.lastSeenVersion = current
         } else if settings.lastSeenVersion != current {
             state.justUpdatedToVersion = current
+        }
+    }
+
+    /// Says "Updated to …" on the first launch of a new version, with the
+    /// summary saved when that version was found. `preview` shows a banner
+    /// with sample text instead, for screenshots and for checking the
+    /// layout without an update feed.
+    private func announceUpdate(preview: String?) {
+        // The banner goes when the version is marked as seen anywhere
+        // (What's New in Settings › About does that too).
+        state.$justUpdatedToVersion
+            .dropFirst()
+            .filter { $0 == nil }
+            .sink { [weak self] _ in self?.updates.handle(.acknowledged) }
+            .store(in: &cancellables)
+
+        let event: UpdateEvent?
+        switch preview {
+        case "available":
+            event = .offered(UpdateInfo.sample)
+        case "ready":
+            event = .readyToInstall(UpdateInfo.sample)
+        case "installed":
+            event = .launchedUpdated(UpdateInfo.sample)
+        default:
+            event = state.justUpdatedToVersion.map {
+                .launchedUpdated(UpdateInfo.installed(version: $0, saved: updates.saved))
+            }
+        }
+        guard let event else { return }
+        // After the menu bar icon is in place, so the banner can sit under it.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            self?.updates.handle(event)
         }
     }
 
@@ -290,9 +333,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         updater?.canCheckForUpdates ?? false
     }
 
-    var automaticallyChecksForUpdates: Bool {
-        get { updater?.automaticallyChecksForUpdates ?? false }
-        set { updater?.automaticallyChecksForUpdates = newValue }
+    var updatesAutomatically: Bool {
+        get { updater?.updatesAutomatically ?? false }
+        set { updater?.updatesAutomatically = newValue }
+    }
+
+    func showUpdateBanner() {
+        updates.requestBanner()
     }
 
     func quit() {
