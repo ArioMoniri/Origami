@@ -7,6 +7,8 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-07
+
 ### Added
 
 - **What's New, in the app.** A window lists what changed in a version, by
@@ -281,7 +283,8 @@ everything underneath them is new.
 The original release by Kenty Wang: hold ⌥⌘, drag with one finger to move a
 window and with two fingers to resize it.
 
-[Unreleased]: https://github.com/ArioMoniri/Origami/compare/v2.2.0...master
+[Unreleased]: https://github.com/ArioMoniri/Origami/compare/v2.2.1...master
+[2.2.1]: https://github.com/ArioMoniri/Origami/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/ArioMoniri/Origami/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/ArioMoniri/Origami/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/ArioMoniri/Origami/compare/v2.1.0...v2.1.1
