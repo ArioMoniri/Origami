@@ -6,7 +6,8 @@
 #
 # The defaults build with no Apple account and no secrets (ad-hoc signing).
 # Release signing, notarization and the Sparkle update feed are layered on top
-# by the release scripts (scripts/build-dmg.sh, .github/workflows/release.yml).
+# by scripts/build-dmg.sh and .github/workflows/release.yml. See
+# docs/RELEASING.md.
 
 name: Origami
 

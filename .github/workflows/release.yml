@@ -1,0 +1,380 @@
+name: Release
+
+# Pushing a tag such as v2.0.0 builds, signs (Developer ID), notarizes and
+# staples the DMG, signs the Sparkle appcast, and publishes both on a GitHub
+# Release. The app's update feed is
+#   https://github.com/<owner>/<repo>/releases/latest/download/appcast.xml
+# so publishing the release is what ships the update to existing users.
+#
+# A tag with a pre-release suffix (v2.1.0-beta.1) is published as a
+# pre-release. GitHub does not count pre-releases as "latest", so they are not
+# offered to existing users.
+#
+# The workflow needs a Developer ID certificate, an App Store Connect API key
+# and a Sparkle EdDSA key pair belonging to whoever publishes the releases,
+# stored in this repository as these secrets:
+#
+#   DEVELOPER_ID_P12_BASE64     Developer ID Application certificate + key (.p12), base64
+#   DEVELOPER_ID_P12_PASSWORD   the password of that .p12
+#   APPLE_TEAM_ID               the 10-character Apple Team ID
+#   ASC_API_KEY_P8_BASE64       App Store Connect API key (.p8), base64
+#   ASC_API_KEY_ID              its Key ID
+#   ASC_API_ISSUER_ID           its Issuer ID
+#   SPARKLE_ED_PRIVATE_KEY      Sparkle private key, as exported by generate_keys -x
+#
+# and this variable:
+#
+#   SPARKLE_ED_PUBLIC_KEY       the matching Sparkle public key
+#
+# Until they are set the workflow stops in its first step and builds nothing.
+# None of them is needed to build or test locally, or for the CI workflow.
+# Setup is described step by step in docs/RELEASING.md.
+
+# The same run starts from a branch named release/v2.0.0: the workflow then
+# creates the tag itself when it publishes. Use that where pushing tags is
+# not possible; the branch can be deleted afterwards.
+
+on:
+  push:
+    tags:
+      - "v*"
+    branches:
+      - "release/v*"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, notarize and publish
+    runs-on: macos-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write # create the GitHub Release and upload its assets
+    env:
+      REPO: ${{ github.repository }}
+      # The update feed compiled into the app: the appcast.xml attached to
+      # this repository's newest release.
+      APPCAST_URL: https://github.com/${{ github.repository }}/releases/latest/download/appcast.xml
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - name: Work out the tag
+        run: echo "TAG=${GITHUB_REF_NAME#release/}" >> "$GITHUB_ENV"
+
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the build number is the commit count
+          persist-credentials: false
+
+      # First, so that a missing secret stops the run before anything is built
+      # and nothing unsigned can ever be published.
+      - name: Check secrets and variables
+        env:
+          DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_API_KEY_P8_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          SPARKLE_ED_PUBLIC_KEY: ${{ vars.SPARKLE_ED_PUBLIC_KEY }}
+        run: |
+          missing=0
+          for name in \
+            DEVELOPER_ID_P12_BASE64 DEVELOPER_ID_P12_PASSWORD APPLE_TEAM_ID \
+            ASC_API_KEY_P8_BASE64 ASC_API_KEY_ID ASC_API_ISSUER_ID \
+            SPARKLE_ED_PRIVATE_KEY
+          do
+            if [[ -z "${!name}" ]]; then
+              echo "::error title=Missing secret::The repository secret $name is not set. Add it under Settings > Secrets and variables > Actions > Secrets (see docs/RELEASING.md)."
+              missing=1
+            fi
+          done
+          if [[ -z "$SPARKLE_ED_PUBLIC_KEY" ]]; then
+            echo "::error title=Missing variable::The repository variable SPARKLE_ED_PUBLIC_KEY is not set. Add it under Settings > Secrets and variables > Actions > Variables (see docs/RELEASING.md)."
+            missing=1
+          fi
+          if [[ "$missing" != "0" ]]; then
+            echo "Refusing to build an unsigned release." >&2
+            exit 1
+          fi
+
+      - name: Work out the version
+        id: version
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error title=Bad tag::Tag '$TAG' is not of the form v1.2.3 or v1.2.3-beta.1."
+            exit 1
+          fi
+          version="${TAG#v}"
+          build_number="$(git rev-list --count HEAD)"
+          prerelease=false
+          [[ "$version" == *-* ]] && prerelease=true
+          {
+            echo "version=$version"
+            echo "build_number=$build_number"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+          echo "Origami $version (build $build_number), pre-release: $prerelease"
+
+      - name: Take the release notes from the changelog
+        id: notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # The same notes go into the update feed, where the app's update
+          # banner reads its "what's new" lines, and into the GitHub Release.
+          # Done before the build, so a changelog without an entry for this
+          # version stops the run early.
+          notes_md="$RUNNER_TEMP/release-notes.md"
+          notes_html="$RUNNER_TEMP/release-notes.html"
+          if ! python3 scripts/release-notes.py "$VERSION" > "$notes_md" \
+            || ! python3 scripts/release-notes.py "$VERSION" --format html > "$notes_html"; then
+            echo "::error title=No release notes::CHANGELOG.md has no section for $VERSION and nothing under Unreleased."
+            exit 1
+          fi
+          cat "$notes_md"
+          {
+            echo "notes_md=$notes_md"
+            echo "notes_html=$notes_html"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Select the newest Xcode
+        run: |
+          # Build with the newest installed Xcode so the app is linked against
+          # the current macOS SDK, and record which one it was.
+          newest="$(find /Applications -maxdepth 1 -name 'Xcode_*.app' ! -iname '*beta*' | sort -V | tail -n 1)"
+          if [[ -n "$newest" ]]; then sudo xcode-select -s "$newest"; fi
+          echo "::notice title=Toolchain::$(xcodebuild -version | tr '\n' ' ')with macOS SDK $(xcrun --sdk macosx --show-sdk-version), on macOS $(sw_vers -productVersion)"
+
+      - name: Install build tools
+        run: brew install xcodegen create-dmg
+
+      - name: Import the Developer ID certificate
+        id: signing
+        env:
+          DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          keychain="$RUNNER_TEMP/origami-signing.keychain-db"
+          certificate="$RUNNER_TEMP/developer-id.p12"
+          keychain_password="$(openssl rand -hex 24)"
+
+          if ! printf '%s' "$DEVELOPER_ID_P12_BASE64" | base64 --decode > "$certificate" || [[ ! -s "$certificate" ]]; then
+            echo "::error title=Bad secret::DEVELOPER_ID_P12_BASE64 is not valid base64. Re-create it as described in docs/RELEASING.md."
+            exit 1
+          fi
+
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+
+          if ! security import "$certificate" -P "$DEVELOPER_ID_P12_PASSWORD" \
+                 -f pkcs12 -k "$keychain" -T /usr/bin/codesign -T /usr/bin/security >/dev/null; then
+            echo "::error title=Certificate import failed::Could not import the .p12. Check that DEVELOPER_ID_P12_PASSWORD matches the password chosen when DEVELOPER_ID_P12_BASE64 was exported."
+            exit 1
+          fi
+          rm -f "$certificate"
+
+          # Let codesign use the key without a GUI prompt.
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s \
+            -k "$keychain_password" "$keychain" >/dev/null
+
+          # Put the temporary keychain on the search list, keeping the others.
+          existing=()
+          while IFS= read -r line; do
+            line="${line#"${line%%[![:space:]]*}"}"
+            line="${line%\"}"
+            line="${line#\"}"
+            [[ -n "$line" ]] && existing+=("$line")
+          done < <(security list-keychains -d user)
+          security list-keychains -d user -s "$keychain" "${existing[@]}"
+
+          find_identity() {
+            security find-identity -v -p codesigning "$keychain" \
+              | grep "Developer ID Application" \
+              | grep -F "($APPLE_TEAM_ID)" \
+              | head -n 1 \
+              | awk '{print $2}'
+          }
+
+          identity="$(find_identity || true)"
+          if [[ -z "$identity" ]]; then
+            # A .p12 exported without its chain needs Apple's intermediate.
+            echo "No valid identity yet; adding Apple's Developer ID intermediate certificate."
+            curl --fail --silent --show-error --location \
+              --output "$RUNNER_TEMP/DeveloperIDG2CA.cer" \
+              https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
+            security import "$RUNNER_TEMP/DeveloperIDG2CA.cer" -k "$keychain" >/dev/null || true
+            identity="$(find_identity || true)"
+          fi
+          if [[ -z "$identity" ]]; then
+            echo "::error title=No Developer ID identity::The .p12 in DEVELOPER_ID_P12_BASE64 holds no valid 'Developer ID Application' certificate with its private key for the team in APPLE_TEAM_ID. Export the certificate together with its private key, and check that it has not expired or been revoked."
+            exit 1
+          fi
+
+          {
+            echo "identity=$identity"
+            echo "keychain=$keychain"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Write the App Store Connect API key
+        id: asc
+        env:
+          ASC_API_KEY_P8_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          # Accept the key either base64-encoded (as documented) or pasted as
+          # the .p8 text itself, and ignore stray whitespace in the base64.
+          if grep -q "PRIVATE KEY" <<<"$ASC_API_KEY_P8_BASE64"; then
+            printf '%s\n' "$ASC_API_KEY_P8_BASE64" > "$key"
+          else
+            printf '%s' "$ASC_API_KEY_P8_BASE64" | tr -d '[:space:]' | base64 --decode > "$key" || true
+          fi
+          if ! grep -q "PRIVATE KEY" "$key"; then
+            echo "::error title=Bad secret::ASC_API_KEY_P8_BASE64 does not decode to an App Store Connect .p8 key. Re-create it as described in docs/RELEASING.md."
+            exit 1
+          fi
+          chmod 600 "$key"
+          echo "key_path=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Generate project
+        run: make project
+
+      - name: Test
+        run: make test
+
+      - name: Check that the Sparkle keys match
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          SPARKLE_ED_PUBLIC_KEY: ${{ vars.SPARKLE_ED_PUBLIC_KEY }}
+        run: |
+          status=0
+          derived="$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | xcrun swift scripts/sparkle-public-key.swift)" || status=$?
+          if [[ "$status" == "3" ]]; then
+            echo "::warning title=Sparkle key not checked::SPARKLE_ED_PRIVATE_KEY is not in the format written by 'generate_keys -x', so it could not be compared with SPARKLE_ED_PUBLIC_KEY."
+          elif [[ "$status" != "0" ]]; then
+            echo "::error title=Bad secret::SPARKLE_ED_PRIVATE_KEY could not be read as an EdDSA private key."
+            exit 1
+          elif [[ "$derived" != "$SPARKLE_ED_PUBLIC_KEY" ]]; then
+            echo "::error title=Sparkle key mismatch::The variable SPARKLE_ED_PUBLIC_KEY is not the public key of the secret SPARKLE_ED_PRIVATE_KEY. Users could not install an update signed with this key. The matching public key is: $derived"
+            exit 1
+          else
+            echo "SPARKLE_ED_PUBLIC_KEY matches SPARKLE_ED_PRIVATE_KEY."
+          fi
+
+      - name: Build, sign, package, notarize and staple
+        id: dmg
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_NUMBER: ${{ steps.version.outputs.build_number }}
+          DEVELOPER_ID_IDENTITY: ${{ steps.signing.outputs.identity }}
+          SIGNING_KEYCHAIN: ${{ steps.signing.outputs.keychain }}
+          ASC_API_KEY_PATH: ${{ steps.asc.outputs.key_path }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          SPARKLE_ED_PUBLIC_KEY: ${{ vars.SPARKLE_ED_PUBLIC_KEY }}
+          REQUIRE_SIGNING: "1"
+          REQUIRE_NOTARIZATION: "1"
+        run: scripts/build-dmg.sh
+
+      - name: Generate and sign the Sparkle appcast
+        id: appcast
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          DMG_PATH: ${{ steps.dmg.outputs.dmg_path }}
+          DMG_NAME: ${{ steps.dmg.outputs.dmg_name }}
+          NOTES_HTML: ${{ steps.notes.outputs.notes_html }}
+        run: |
+          # Sparkle's command line tools come with the Swift package.
+          generate_appcast="$(find build/DerivedData/SourcePackages/artifacts -type f -name generate_appcast | head -n 1)"
+          if [[ -z "$generate_appcast" ]]; then
+            echo "::error title=Sparkle tools not found::generate_appcast is not in build/DerivedData/SourcePackages/artifacts."
+            exit 1
+          fi
+
+          updates="$RUNNER_TEMP/updates"
+          rm -rf "$updates"
+          mkdir -p "$updates"
+          cp "$DMG_PATH" "$updates/"
+          # generate_appcast takes an item's release notes from a file with
+          # the archive's name and the extension .html, .md or .txt.
+          cp "$NOTES_HTML" "$updates/${DMG_NAME%.dmg}.html"
+
+          # The key goes in on standard input, never on a command line.
+          printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$generate_appcast" \
+            --ed-key-file - \
+            --embed-release-notes \
+            --download-url-prefix "https://github.com/$REPO/releases/download/$TAG/" \
+            --link "https://github.com/$REPO" \
+            --full-release-notes-url "https://github.com/$REPO/releases/tag/$TAG" \
+            -o "$updates/appcast.xml" \
+            "$updates"
+
+          appcast="$updates/appcast.xml"
+          if ! grep -q "sparkle:edSignature=" "$appcast"; then
+            echo "::error title=Unsigned appcast::generate_appcast did not sign the update. Check SPARKLE_ED_PRIVATE_KEY."
+            exit 1
+          fi
+          if ! grep -Fq "releases/download/$TAG/$DMG_NAME" "$appcast"; then
+            echo "::error title=Bad appcast::The appcast does not point at $DMG_NAME in release $TAG."
+            exit 1
+          fi
+          if ! grep -q "<description" "$appcast" || ! grep -q "<li>" "$appcast"; then
+            echo "::error title=Appcast without notes::generate_appcast did not embed the release notes. The update banner would have nothing to show."
+            exit 1
+          fi
+          cat "$appcast"
+          echo "appcast_path=$appcast" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+          DMG_PATH: ${{ steps.dmg.outputs.dmg_path }}
+          APPCAST_PATH: ${{ steps.appcast.outputs.appcast_path }}
+          NOTES_MD: ${{ steps.notes.outputs.notes_md }}
+          SHA256: ${{ steps.dmg.outputs.sha256 }}
+        run: |
+          # A second copy under a fixed name, so that
+          #   releases/latest/download/Origami.dmg
+          # always downloads the newest release. The appcast keeps pointing
+          # at the versioned file.
+          STABLE_DMG="$RUNNER_TEMP/Origami.dmg"
+          cp "$DMG_PATH" "$STABLE_DMG"
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            # Re-run for a tag that already has a release: replace the assets.
+            gh release upload "$TAG" "$DMG_PATH" "$STABLE_DMG" "$APPCAST_PATH" --repo "$REPO" --clobber
+          else
+            # The changelog section first, then GitHub's list of merged
+            # pull requests.
+            flags=(--title "Origami $VERSION" --notes-file "$NOTES_MD" --generate-notes --target "$GITHUB_SHA")
+            [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease)
+            # gh uploads the assets before it publishes the release, so
+            # "latest" never points at a release without its appcast.
+            gh release create "$TAG" "$DMG_PATH" "$STABLE_DMG" "$APPCAST_PATH" --repo "$REPO" "${flags[@]}"
+          fi
+          {
+            echo "### Origami $VERSION"
+            echo
+            echo "- Release: https://github.com/$REPO/releases/tag/$TAG"
+            echo "- DMG SHA-256: \`$SHA256\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/origami-signing.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/developer-id.p12" "$RUNNER_TEMP/AuthKey.p8"
