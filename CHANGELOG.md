@@ -7,6 +7,23 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Crash reports, kept on your Mac.** If Origami crashes, the next time it
+  opens a banner under the menu bar icon says "Origami quit unexpectedly last
+  time", once, with **View Report**, **Report on GitHub…** and **Dismiss**; a
+  row in the menu brings it back until you dismiss it. Origami sends nothing:
+  reporting opens a new issue in your browser with a short summary filled in
+  for you to read, edit and submit yourself, and shows the report in Finder
+  so you can attach it if you want to.
+- Settings › General › Diagnostics: the number of crash reports kept, **Show
+  in Finder**, **Copy Diagnostics** (Origami and macOS versions, Mac model,
+  your settings and a short list of Origami's own recent events), **Report a
+  Problem…** and **Delete All**. At most 10 reports are kept, for 30 days.
+  Window titles, app names, typed text and finger positions are never
+  recorded. [PRIVACY.md](PRIVACY.md) says exactly what is stored and where.
+- The bug report form asks for the diagnostics and the crash report.
+
 ## [2.1.2] - 2026-12-07
 
 ### Added

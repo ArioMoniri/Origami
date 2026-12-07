@@ -298,12 +298,16 @@ final class AXWindow: WindowHandle {
 
     @discardableResult
     func setOrigin(_ origin: CGPoint) -> Bool {
-        AX.set(element, kAXPositionAttribute, point: origin) == .success
+        let result = AX.set(element, kAXPositionAttribute, point: origin)
+        if result != .success { Diagnostics.log(.accessibilityError(.move, code: result.rawValue)) }
+        return result == .success
     }
 
     @discardableResult
     func setSize(_ size: CGSize) -> Bool {
-        AX.set(element, kAXSizeAttribute, size: size) == .success
+        let result = AX.set(element, kAXSizeAttribute, size: size)
+        if result != .success { Diagnostics.log(.accessibilityError(.resize, code: result.rawValue)) }
+        return result == .success
     }
 
     // MARK: - Gesture lifecycle

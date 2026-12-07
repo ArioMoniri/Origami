@@ -200,11 +200,41 @@ brings it back. **Check Now** in Settings looks for a new version straight
 away. Every update is signed, and Origami checks the signature before
 installing it.
 
+## Diagnostics
+
+*Settings › General › Diagnostics*
+
+Origami keeps a short list of its own recent events and any crash reports
+macOS wrote for it. They stay on your Mac: Origami sends nothing.
+
+1. **Crash reports** shows how many are kept. **Show in Finder** selects the
+   newest one.
+2. **Copy Diagnostics** puts your Origami and macOS versions, your Mac model,
+   your settings and the recent events on the clipboard, ready to paste into
+   a bug report.
+3. **Report a Problem…** opens a new issue on GitHub with a short summary
+   filled in, and shows the newest crash report in Finder so you can drag it
+   in. Nothing is sent until you submit the issue there.
+
+If Origami crashed, the next time it opens a banner under the menu bar icon
+says **Origami quit unexpectedly last time**, once per crash. **View Report**
+opens the report, **Report on GitHub…** starts a bug report as in step 3, and
+**Dismiss** closes it. Like the update banner it never takes the keyboard and
+goes away by itself; a row in the Origami menu brings it back until you have
+dismissed or reported it.
+
+Origami never records window titles, app names, what you type or where your
+fingers are. At most 10 reports are kept, for 30 days, and **Delete All**
+removes them and the list of events at once. [PRIVACY.md](../PRIVACY.md) has
+the details.
+
 ## The menu bar icon
 
 Origami has no Dock icon. Its menu, at the right of the menu bar, shows:
 
 - a new version, when there is one (see [Updates](#updates));
+- that Origami quit unexpectedly, until you dismiss it (see
+  [Diagnostics](#diagnostics));
 - whether Origami is on and which keys to hold;
 - **Pause Origami**, to switch it off until you resume (hold ⌥ for **Pause for
   1 Hour**);

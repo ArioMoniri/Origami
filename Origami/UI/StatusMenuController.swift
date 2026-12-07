@@ -52,6 +52,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         env.permissions.$isTrusted.sink { _ in refresh() }.store(in: &cancellables)
         env.state.$justUpdatedToVersion.sink { _ in refresh() }.store(in: &cancellables)
         env.updates.$phase.sink { _ in refresh() }.store(in: &cancellables)
+        env.crashReports.$notice.sink { _ in refresh() }.store(in: &cancellables)
 
         finishObserver = NotificationCenter.default.addObserver(
             forName: .origamiOnboardingFinished,
@@ -165,8 +166,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         // 0. A new version, until the user has dealt with it. The row
         // brings its banner back.
-        if let row = updateItem() {
-            menu.addItem(row)
+        let update = updateItem()
+        if let update { menu.addItem(update) }
+        // A crash report, until the user has dismissed it. The row brings
+        // its banner back too.
+        let crash = crashItem()
+        if let crash { menu.addItem(crash) }
+        if update != nil || crash != nil {
             menu.addItem(NSMenuItem.separator())
         }
 
@@ -247,6 +253,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             item = actionItem(String(localized: "Updated to \(info.version)"), #selector(showUpdate(_:)))
         }
         item.image = NSImage(systemSymbolName: "arrow.down.circle", accessibilityDescription: nil)
+        return item
+    }
+
+    private func crashItem() -> NSMenuItem? {
+        guard env.crashReports.notice.pending != nil else { return nil }
+        let item = actionItem(CrashBannerContent.title, #selector(showCrashReport(_:)))
+        item.image = NSImage(systemSymbolName: "exclamationmark.bubble", accessibilityDescription: nil)
         return item
     }
 
@@ -340,6 +353,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
     @objc private func showUpdate(_ sender: Any?) {
         env.actions.showUpdateBanner()
+    }
+
+    @objc private func showCrashReport(_ sender: Any?) {
+        env.crashReports.requestBanner()
     }
 
     @objc private func showOnboarding(_ sender: Any?) {

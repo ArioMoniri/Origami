@@ -136,6 +136,11 @@ struct GeneralSettingsTab: View {
             } header: {
                 Text("Permission")
             }
+
+            DiagnosticsSection(env: env,
+                               crashReports: env.crashReports,
+                               help: help(.diagnostics),
+                               modifiers: settings.modifiers)
         }
         .origamiGroupedForm()
         // As tall as its rows, or as the window when the screen is shorter.

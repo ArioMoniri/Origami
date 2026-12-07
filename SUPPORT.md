@@ -85,5 +85,39 @@ Choose a different combination in **Settings › Keys to hold**.
 A good bug report says which Origami version (menu › About Origami), which
 macOS version, which Mac and trackpad, and what you did, expected and saw.
 
+### Sending diagnostics or a crash report
+
+Origami never sends anything by itself, so a report reaches the maintainers
+only if you attach it.
+
+1. Open **Settings › General › Diagnostics**.
+2. Press **Report a Problem…**. Origami says what is about to happen, then
+   your browser opens a new issue with your Origami version, macOS version,
+   Mac model and settings already filled in. Read it and change whatever you
+   like.
+3. If Origami crashed, it also shows the newest crash report in Finder. Drag
+   that file into the **Diagnostics and crash report** box of the issue if
+   you are happy to share it.
+4. For a problem that is not a crash, press **Copy Diagnostics** and paste
+   into the same box. This adds the list of Origami's recent events (when
+   your keys were held, when a move or resize started and ended, errors from
+   macOS), which usually shows what went wrong.
+5. Describe what happened and submit the issue. Nothing is sent before that.
+
+After a crash, a banner under the menu bar icon says **Origami quit
+unexpectedly last time**. **Report on GitHub…** there does steps 2 and 3;
+**View Report** opens the report so you can read it first; **Dismiss** closes
+the banner for good.
+
+The reports are plain text. A crash report describes Origami's own code and
+names your Mac's model, your macOS version and the folder Origami was opened
+from. Origami's list of events never contains window titles, app names, typed
+text or finger positions. [PRIVACY.md](PRIVACY.md) lists exactly what is kept,
+where, and for how long. **Delete All** removes everything.
+
+If Origami will not open at all, the reports macOS wrote are in
+`~/Library/Logs/DiagnosticReports/` (files starting with `Origami`), and
+Origami's own are in `~/Library/Application Support/Origami/Diagnostics/`.
+
 Origami is maintained by volunteers. There is no guaranteed response time, but
 clear reports get answered faster.

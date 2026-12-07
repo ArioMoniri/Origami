@@ -141,6 +141,7 @@ final class WindowMover: WindowMoving {
         let stage = StageManagerState.current()
         guard let window = AXWindow.window(at: point, excluding: excluding, screens: screens, stage: stage),
               let frame = window.currentFrame() else {
+            Diagnostics.log(.windowUnavailable(.find))
             report(nil)
             return
         }
@@ -179,6 +180,7 @@ final class WindowMover: WindowMoving {
             report(frame)
         } else {
             // The window stopped answering: closed, hung, or access revoked.
+            Diagnostics.log(.windowUnavailable(delta.dw != 0 || delta.dh != 0 ? .resize : .move))
             closeSession()
             report(nil)
         }
@@ -204,7 +206,10 @@ final class WindowMover: WindowMoving {
         let screens = self.screens
         let stage = StageManagerState.current()
         guard let window = AXWindow.window(at: point, excluding: excluding, screens: screens, stage: stage),
-              window.canMove, let frame = window.currentFrame() else { return }
+              window.canMove, let frame = window.currentFrame() else {
+            Diagnostics.log(.windowUnavailable(.snap))
+            return
+        }
         let key = WindowKey(element: window.element)
 
         let goal: CGRect

@@ -66,6 +66,71 @@
         }
       }
     },
+    "A crash report was saved on this Mac. Nothing is sent unless you report it yourself." : {
+      "comment" : "Line under the title of the crash report banner.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم حفظ تقرير عطل على هذا الـ Mac. لا يُرسَل أي شيء ما لم تُبلّغ عنه بنفسك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Absturzbericht wurde auf diesem Mac gesichert. Es wird nichts gesendet, solange du ihn nicht selbst meldest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A crash report was saved on this Mac. Nothing is sent unless you report it yourself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardó un informe de fallo en este Mac. No se envía nada a menos que lo comuniques tú."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک گزارش خرابی روی این Mac ذخیره شد. تا خودتان آن را گزارش نکنید، چیزی فرستاده نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un rapport de plantage a été enregistré sur ce Mac. Rien n’est envoyé tant que vous ne le signalez pas vous-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un resoconto di crash è stato salvato su questo Mac. Non viene inviato nulla se non lo segnali tu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クラッシュレポートがこのMacに保存されました。自分で報告しない限り、何も送信されません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’e bir çökme raporu kaydedildi. Siz bildirmediğiniz sürece hiçbir şey gönderilmez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "崩溃报告已存储在这台 Mac 上。除非你自己报告，否则不会发送任何内容。"
+          }
+        }
+      }
+    },
     "A diagonal pinch still changes both." : {
       "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
       "localizations" : {
@@ -2471,6 +2536,201 @@
         }
       }
     },
+    "Copied" : {
+      "comment" : "Replaces “Copy Diagnostics” for a moment after it was pressed.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم النسخ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کپی شد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーしました"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopyalandı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拷贝"
+          }
+        }
+      }
+    },
+    "Copy Diagnostics" : {
+      "comment" : "Settings › General › Diagnostics: copy the versions, the settings and the recent events.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ التشخيص"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnose kopieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Diagnostics"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar diagnóstico"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کپی اطلاعات عیب‌یابی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le diagnostic"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia diagnosi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "診断情報をコピー"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanılamayı Kopyala"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝诊断信息"
+          }
+        }
+      }
+    },
+    "Copy Diagnostics puts your Origami and macOS versions, your Mac model, your settings and that list on the clipboard, ready to paste into a bug report." : {
+      "comment" : "Step 2 of the Diagnostics guide.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يضع «نسخ التشخيص» إصدارَي Origami و macOS وطراز الـ Mac وإعداداتك وتلك القائمة في الحافظة، جاهزةً للصقها في بلاغ عن خلل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Diagnose kopieren“ legt deine Origami- und macOS-Version, dein Mac-Modell, deine Einstellungen und diese Liste in die Zwischenablage, bereit zum Einsetzen in einen Fehlerbericht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Diagnostics puts your Origami and macOS versions, your Mac model, your settings and that list on the clipboard, ready to paste into a bug report."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Copiar diagnóstico» pone en el portapapeles tus versiones de Origami y de macOS, el modelo de tu Mac, tus ajustes y esa lista, listos para pegarlos en un informe de error."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«کپی اطلاعات عیب‌یابی» نسخهٔ Origami و macOS، مدل Mac، تنظیمات شما و آن فهرست را در کلیپ‌بورد می‌گذارد تا در گزارش اشکال بچسبانید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Copier le diagnostic » place dans le presse-papiers vos versions d’Origami et de macOS, le modèle de votre Mac, vos réglages et cette liste, prêts à être collés dans un rapport de bogue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Copia diagnosi” mette negli appunti le versioni di Origami e di macOS, il modello del Mac, le impostazioni e quell’elenco, pronti da incollare in una segnalazione di bug."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「診断情報をコピー」は、OrigamiとmacOSのバージョン、Macの機種、設定、およびそのリストをクリップボードに入れ、バグ報告にペーストできるようにします。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Tanılamayı Kopyala”, Origami ve macOS sürümlerinizi, Mac modelinizi, ayarlarınızı ve bu listeyi bir hata raporuna yapıştırmaya hazır şekilde panoya koyar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“拷贝诊断信息”会把 Origami 和 macOS 的版本、Mac 型号、你的设置以及该列表放到剪贴板，方便粘贴到错误报告中。"
+          }
+        }
+      }
+    },
     "Couldn't change this setting. %@" : {
       "comment" : "Error under Open at login. %@ is the system's error description.",
       "localizations" : {
@@ -2601,6 +2861,71 @@
         }
       }
     },
+    "Crash reports: %lld" : {
+      "comment" : "Settings › General › Diagnostics: how many crash reports are kept.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقارير الأعطال: %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absturzberichte: %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crash reports: %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informes de fallos: %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گزارش‌های خرابی: %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapports de plantage : %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resoconti di crash: %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クラッシュレポート: %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çökme raporları: %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "崩溃报告：%lld"
+          }
+        }
+      }
+    },
     "Custom Size…" : {
       "comment" : "Menu item. Opens the panel for typing a size.",
       "localizations" : {
@@ -2662,6 +2987,201 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自定大小…"
+          }
+        }
+      }
+    },
+    "Delete All" : {
+      "comment" : "Settings › General › Diagnostics: delete every kept crash report and the list of recent events.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف الكل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete All"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar todo"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف همه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout supprimer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina tutto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて削除"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Sil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部删除"
+          }
+        }
+      }
+    },
+    "Diagnostics" : {
+      "comment" : "Section of Settings › General, and the title of its guide.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التشخيص"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnose"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostics"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnóstico"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عیب‌یابی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostic"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnosi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "診断"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanılama"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "诊断"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "comment" : "Button in the crash report banner: close it and remove its row from the menu.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاهل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بستن"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignora"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忽略"
           }
         }
       }
@@ -5522,6 +6042,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持比例"
+          }
+        }
+      }
+    },
+    "Kept on this Mac only. Nothing is sent unless you report a problem yourself." : {
+      "comment" : "Settings › General › Diagnostics: line under the number of crash reports.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحفظ على هذا الـ Mac فقط. لا يُرسَل أي شيء ما لم تُبلّغ عن مشكلة بنفسك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur auf diesem Mac gesichert. Es wird nichts gesendet, solange du nicht selbst ein Problem meldest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kept on this Mac only. Nothing is sent unless you report a problem yourself."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se guardan solo en este Mac. No se envía nada a menos que comuniques tú un problema."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فقط روی همین Mac نگه داشته می‌شوند. تا خودتان مشکلی را گزارش نکنید، چیزی فرستاده نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservés sur ce Mac uniquement. Rien n’est envoyé tant que vous ne signalez pas un problème vous-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservati solo su questo Mac. Non viene inviato nulla se non segnali tu un problema."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacにのみ保存されます。自分で問題を報告しない限り、何も送信されません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca bu Mac’te tutulur. Siz bir sorun bildirmediğiniz sürece hiçbir şey gönderilmez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅保存在这台 Mac 上。除非你自己报告问题，否则不会发送任何内容。"
           }
         }
       }
@@ -9036,6 +9621,71 @@
         }
       }
     },
+    "Origami keeps a short list of its own recent events, and any crash reports macOS wrote for it. They stay on this Mac." : {
+      "comment" : "Step 1 of the Diagnostics guide.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتفظ Origami بقائمة قصيرة بأحداثه الأخيرة وبأي تقارير أعطال كتبها macOS له. تبقى كلها على هذا الـ Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami führt eine kurze Liste seiner eigenen letzten Ereignisse und sichert Absturzberichte, die macOS dafür geschrieben hat. Sie bleiben auf diesem Mac."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami keeps a short list of its own recent events, and any crash reports macOS wrote for it. They stay on this Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami guarda una lista breve de sus propios eventos recientes y los informes de fallos que macOS haya escrito para él. Se quedan en este Mac."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami فهرست کوتاهی از رویدادهای اخیر خودش و هر گزارش خرابی‌ای را که macOS برایش نوشته نگه می‌دارد. این‌ها روی همین Mac می‌مانند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami conserve une courte liste de ses propres événements récents, ainsi que les rapports de plantage que macOS a rédigés pour lui. Ils restent sur ce Mac."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami conserva un breve elenco dei propri eventi recenti e i resoconti di crash che macOS ha scritto per l’app. Restano su questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiは自身の最近のイベントの短いリストと、macOSがOrigamiについて書き出したクラッシュレポートを保存します。これらはこのMacにとどまります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami, kendi son olaylarının kısa bir listesini ve macOS’in onun için yazdığı çökme raporlarını saklar. Bunlar bu Mac’te kalır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 会保存一份自身近期事件的简短列表，以及 macOS 为它写下的崩溃报告。它们都留在这台 Mac 上。"
+          }
+        }
+      }
+    },
     "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed." : {
       "comment" : "Remark at the end of the guide for Updates.",
       "localizations" : {
@@ -9231,6 +9881,136 @@
         }
       }
     },
+    "Origami never records window titles, app names, what you type or where your fingers are. It keeps at most 10 reports, for 30 days." : {
+      "comment" : "Note at the end of the Diagnostics guide.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يسجّل Origami أبدًا عناوين النوافذ أو أسماء التطبيقات أو ما تكتبه أو موضع أصابعك. يحتفظ بما لا يزيد على 10 تقارير لمدة 30 يومًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami zeichnet niemals Fenstertitel, App-Namen, deine Eingaben oder die Position deiner Finger auf. Es behält höchstens 10 Berichte, 30 Tage lang."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami never records window titles, app names, what you type or where your fingers are. It keeps at most 10 reports, for 30 days."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami nunca registra títulos de ventanas, nombres de apps, lo que escribes ni dónde están tus dedos. Conserva como máximo 10 informes durante 30 días."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami هرگز عنوان پنجره‌ها، نام برنامه‌ها، آنچه تایپ می‌کنید یا جای انگشتانتان را ثبت نمی‌کند. حداکثر ۱۰ گزارش را به مدت ۳۰ روز نگه می‌دارد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami n’enregistre jamais les titres des fenêtres, les noms des apps, ce que vous tapez ni la position de vos doigts. Il conserve au plus 10 rapports, pendant 30 jours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami non registra mai i titoli delle finestre, i nomi delle app, ciò che scrivi o la posizione delle dita. Conserva al massimo 10 resoconti, per 30 giorni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origamiがウインドウのタイトル、アプリ名、入力内容、指の位置を記録することはありません。レポートは最大10件、30日間保存されます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami pencere başlıklarını, uygulama adlarını, yazdıklarınızı veya parmaklarınızın yerini asla kaydetmez. En fazla 10 raporu 30 gün boyunca saklar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 绝不会记录窗口标题、App 名称、你输入的内容或手指的位置。最多保留 10 份报告，保留 30 天。"
+          }
+        }
+      }
+    },
+    "Origami quit unexpectedly last time" : {
+      "comment" : "Title of the crash report banner, and of its row in the menu.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم إنهاء Origami بشكل غير متوقع في المرة السابقة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami wurde beim letzten Mal unerwartet beendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami quit unexpectedly last time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami se cerró inesperadamente la última vez"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami دفعهٔ قبل به‌طور غیرمنتظره بسته شد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami a quitté de manière inattendue la dernière fois"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ultima volta Origami si è chiuso inaspettatamente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回、Origamiが予期せず終了しました"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami geçen sefer beklenmedik şekilde kapandı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 上次意外退出"
+          }
+        }
+      }
+    },
     "Origami tells you when a new version is available and waits for you to install it." : {
       "comment" : "Caption under Update automatically, while it is off.",
       "localizations" : {
@@ -9357,6 +10137,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "指针位于该 App 的窗口上时，Origami 不会有任何动作。"
+          }
+        }
+      }
+    },
+    "Origami will also show the crash report in Finder. Drag it into the issue if you are happy to share it." : {
+      "comment" : "Second paragraph of the alert shown before the browser opens a new issue, when there is a crash report.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيُظهر Origami أيضًا تقرير العطل في Finder. اسحبه إلى البلاغ إن كنت لا تمانع في مشاركته."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami zeigt außerdem den Absturzbericht im Finder. Ziehe ihn in das Issue, wenn du ihn teilen möchtest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami will also show the crash report in Finder. Drag it into the issue if you are happy to share it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami también mostrará el informe de fallo en el Finder. Arrástralo a la incidencia si te parece bien compartirlo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami گزارش خرابی را هم در Finder نشان می‌دهد. اگر مایلید آن را به اشتراک بگذارید، به داخل Issue بکشید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami affichera aussi le rapport de plantage dans le Finder. Faites-le glisser dans le ticket si vous acceptez de le partager."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami mostrerà anche il resoconto di crash nel Finder. Trascinalo nella segnalazione se vuoi condividerlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OrigamiはクラッシュレポートをFinderにも表示します。共有してもよければ、Issueにドラッグしてください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami çökme raporunu Finder’da da gösterecek. Paylaşmak isterseniz konuya sürükleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 还会在访达中显示崩溃报告。如果你愿意分享，请把它拖到 Issue 中。"
           }
         }
       }
@@ -10726,6 +11571,266 @@
         }
       }
     },
+    "Report a Problem opens a new issue on GitHub with a short summary filled in. Nothing is sent until you submit it there." : {
+      "comment" : "Step 3 of the Diagnostics guide.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح «الإبلاغ عن مشكلة» بلاغًا جديدًا على GitHub مع ملخص قصير معبّأ مسبقًا. لا يُرسَل أي شيء حتى ترسله أنت هناك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Problem melden“ öffnet ein neues Issue auf GitHub mit einer bereits eingetragenen kurzen Zusammenfassung. Es wird nichts gesendet, bevor du es dort absendest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a Problem opens a new issue on GitHub with a short summary filled in. Nothing is sent until you submit it there."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Informar de un problema» abre una incidencia nueva en GitHub con un breve resumen ya rellenado. No se envía nada hasta que la envíes allí."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«گزارش مشکل» یک Issue تازه در GitHub باز می‌کند که خلاصهٔ کوتاهی در آن نوشته شده است. تا همان‌جا ثبتش نکنید چیزی فرستاده نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Signaler un problème » ouvre un nouveau ticket sur GitHub avec un bref résumé déjà rempli. Rien n’est envoyé tant que vous ne le soumettez pas là-bas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Segnala un problema” apre una nuova segnalazione su GitHub con un breve riepilogo già inserito. Non viene inviato nulla finché non la invii lì."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「問題を報告」は、短い概要が入力された新しいIssueをGitHubで開きます。そこで送信するまで何も送られません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Sorun Bildir”, GitHub’da kısa bir özeti doldurulmuş yeni bir konu açar. Siz orada gönderene kadar hiçbir şey gönderilmez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“报告问题”会在 GitHub 上打开一个已填好简短摘要的新 Issue。在你提交之前不会发送任何内容。"
+          }
+        }
+      }
+    },
+    "Report a Problem…" : {
+      "comment" : "Settings › General › Diagnostics: start a bug report in the browser.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإبلاغ عن مشكلة…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem melden …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a Problem…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informar de un problema…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گزارش مشکل…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler un problème…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala un problema…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "問題を報告…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun Bildir…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "报告问题…"
+          }
+        }
+      }
+    },
+    "Report a problem on GitHub?" : {
+      "comment" : "Title of the alert shown before the browser opens a new issue.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد الإبلاغ عن مشكلة على GitHub؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem auf GitHub melden?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a problem on GitHub?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Informar de un problema en GitHub?"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشکل در GitHub گزارش شود؟"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler un problème sur GitHub ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnalare un problema su GitHub?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubで問題を報告しますか？"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub’da sorun bildirilsin mi?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要在 GitHub 上报告问题吗？"
+          }
+        }
+      }
+    },
+    "Report on GitHub…" : {
+      "comment" : "Button in the crash report banner: start a bug report in the browser.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإبلاغ على GitHub…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf GitHub melden …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report on GitHub…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informar en GitHub…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گزارش در GitHub…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler sur GitHub…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala su GitHub…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubで報告…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub’da Bildir…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 GitHub 上报告…"
+          }
+        }
+      }
+    },
     "Reset" : {
       "comment" : "Button that restores the default speeds.",
       "localizations" : {
@@ -11762,6 +12867,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示手势指示器"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "comment" : "Settings › General › Diagnostics: select the newest crash report in Finder.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار في Finder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Finder zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en el Finder"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمایش در Finder"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans le Finder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra nel Finder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finderに表示"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder’da Göster"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在访达中显示"
           }
         }
       }
@@ -14561,6 +15731,71 @@
         }
       }
     },
+    "View Report" : {
+      "comment" : "Button in the crash report banner: open the report file.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض التقرير"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bericht anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Report"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver informe"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دیدن گزارش"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le rapport"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra resoconto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レポートを表示"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raporu Görüntüle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看报告"
+          }
+        }
+      }
+    },
     "Waiting for Accessibility access" : {
       "comment" : "VoiceOver announcement.",
       "localizations" : {
@@ -15077,6 +16312,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "编写了最初的 Origami，本 App 是它的延续。"
+          }
+        }
+      }
+    },
+    "Your browser will open a new issue with a short summary of your setup already filled in. You can read and change it there, and nothing is sent until you submit it." : {
+      "comment" : "Text of the alert shown before the browser opens a new issue.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيفتح متصفحك بلاغًا جديدًا يتضمن ملخصًا قصيرًا لإعدادك معبّأً مسبقًا. يمكنك قراءته وتغييره هناك، ولا يُرسَل أي شيء حتى ترسله أنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Browser öffnet ein neues Issue, in dem eine kurze Zusammenfassung deiner Konfiguration bereits eingetragen ist. Du kannst sie dort lesen und ändern, und es wird nichts gesendet, bevor du es absendest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your browser will open a new issue with a short summary of your setup already filled in. You can read and change it there, and nothing is sent until you submit it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El navegador abrirá una incidencia nueva con un breve resumen de tu configuración ya rellenado. Allí puedes leerlo y cambiarlo, y no se envía nada hasta que la envíes."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرورگر شما یک Issue تازه باز می‌کند که خلاصهٔ کوتاهی از پیکربندی شما از پیش در آن نوشته شده است. می‌توانید همان‌جا آن را بخوانید و تغییر دهید، و تا آن را ثبت نکنید چیزی فرستاده نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre navigateur ouvrira un nouveau ticket contenant déjà un bref résumé de votre configuration. Vous pouvez le lire et le modifier sur place, et rien n’est envoyé tant que vous ne le soumettez pas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il browser aprirà una nuova segnalazione con un breve riepilogo della tua configurazione già inserito. Lì puoi leggerlo e modificarlo, e non viene inviato nulla finché non la invii."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザで新しいIssueが開き、お使いの環境の短い概要があらかじめ入力されます。そこで内容を確認して変更でき、送信するまで何も送られません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarayıcınız, kurulumunuzun kısa bir özeti önceden doldurulmuş yeni bir konu açacak. Orada okuyup değiştirebilirsiniz; siz gönderene kadar hiçbir şey gönderilmez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览器将打开一个新 Issue，其中已填好你的配置的简短摘要。你可以在那里阅读和修改，在你提交之前不会发送任何内容。"
           }
         }
       }
