@@ -52,15 +52,27 @@ struct UpdateInfo: Equatable {
     }
 
     /// What to show after launching into `version`: the summary saved when
-    /// that version was found, or just the version when none was saved (the
-    /// update was installed by hand, or by Homebrew).
-    static func installed(version: String, saved: UpdateInfo?) -> UpdateInfo {
-        if let saved, saved.version == version {
+    /// that version was found, or else one made from the notes bundled with
+    /// the app (the update was installed by hand, by Homebrew, or from a
+    /// version that did not save one).
+    static func installed(version: String, saved: UpdateInfo?, bundledNotes: String? = nil) -> UpdateInfo {
+        if let saved, saved.version == version, !saved.summary.isEmpty {
             return UpdateInfo(version: version,
                               summary: saved.summary,
                               notesURL: saved.notesURL ?? releasePage(forVersion: version))
         }
-        return UpdateInfo(version: version, summary: [], notesURL: releasePage(forVersion: version))
+        return UpdateInfo(version: version,
+                          summary: ReleaseNotesSummary.lines(from: bundledNotes),
+                          notesURL: saved?.version == version ? (saved?.notesURL ?? releasePage(forVersion: version))
+                                                              : releasePage(forVersion: version))
+    }
+
+    /// The release notes shipped inside the app, if the build bundled any.
+    static func bundledReleaseNotes(in bundle: Bundle = .main) -> String? {
+        guard let url = bundle.url(forResource: "ReleaseNotes", withExtension: "md"),
+              let text = try? String(contentsOf: url, encoding: .utf8),
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return text
     }
 }
 

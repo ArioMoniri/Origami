@@ -11,6 +11,9 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- After any update, however it was installed, a banner says "Updated to" the
+  new version with the first lines of what changed. The notes travel inside
+  the app, so this also works after a Homebrew or manual update.
 - **Set exact size**: give a window a size by typing numbers. After a resize
   the size shown by the gesture indicator stays for two seconds and can be
   clicked; a small panel opens under it with width and height fields, a lock

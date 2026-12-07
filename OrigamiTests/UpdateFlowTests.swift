@@ -142,6 +142,11 @@ final class UpdateFlowTests: XCTestCase {
         XCTAssertEqual(other.summary, [])
         XCTAssertEqual(other.notesURL?.absoluteString, "https://github.com/ArioMoniri/Origami/releases/tag/v2.2.1")
         XCTAssertEqual(UpdateInfo.installed(version: "2.2.0", saved: nil).summary, [])
+        // With nothing saved, the notes bundled with the app are used.
+        let bundled = UpdateInfo.installed(version: "2.2.1", saved: nil,
+                                           bundledNotes: "### Added\n\n- A banner that says what changed.\n- Another thing.\n")
+        XCTAssertEqual(bundled.summary, ["A banner that says what changed.", "Another thing."])
+        XCTAssertEqual(UpdateInfo.installed(version: "2.2.0", saved: info, bundledNotes: "- Ignored.").summary, info.summary)
         // A version that is not one never ends up in a link.
         XCTAssertEqual(UpdateInfo.releasePage(forVersion: "2.2/../x")?.absoluteString, UpdateInfo.releasesPage)
     }

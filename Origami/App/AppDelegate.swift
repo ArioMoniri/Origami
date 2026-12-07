@@ -208,7 +208,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             event = .launchedUpdated(UpdateInfo.sample)
         default:
             event = state.justUpdatedToVersion.map {
-                .launchedUpdated(UpdateInfo.installed(version: $0, saved: updates.saved))
+                .launchedUpdated(UpdateInfo.installed(version: $0, saved: updates.saved,
+                                                      bundledNotes: UpdateInfo.bundledReleaseNotes()))
             }
         }
         guard let event else { return }
