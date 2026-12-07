@@ -7,6 +7,31 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-07
+
+### Added
+
+- **What's New, in the app.** A window lists what changed in a version, by
+  section (New, Improved, Fixed, Removed, Security), with each change as its
+  own row and links that open on GitHub. It opens once by itself on the first
+  launch after an update, and from the menu, from Settings › About › What's
+  New and from **Release Notes** in the update banner, which no longer opens
+  the browser. For a version that is not installed yet it offers **Install
+  Update…**; **View on GitHub** opens the release page.
+
+### Changed
+
+- After an update, What's New opens instead of the "Updated to" banner. The
+  banner went away by itself after twenty seconds, and right after a relaunch
+  or a login it was easy never to see it. The first row of the menu, **What's
+  New in Origami**, stays until the window has been closed once.
+
+### Fixed
+
+- Settings › Gestures › Window sizes no longer shows "Name" on every size
+  without a name. Such a size shows its aspect ratio (16:10, 16:9, 4:3…)
+  where the name would go, and the name can still be typed there.
+
 ## [2.2.0] - 2026-12-07
 
 ### Added
@@ -258,7 +283,8 @@ everything underneath them is new.
 The original release by Kenty Wang: hold ⌥⌘, drag with one finger to move a
 window and with two fingers to resize it.
 
-[Unreleased]: https://github.com/ArioMoniri/Origami/compare/v2.2.0...master
+[Unreleased]: https://github.com/ArioMoniri/Origami/compare/v2.2.1...master
+[2.2.1]: https://github.com/ArioMoniri/Origami/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/ArioMoniri/Origami/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/ArioMoniri/Origami/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/ArioMoniri/Origami/compare/v2.1.0...v2.1.1

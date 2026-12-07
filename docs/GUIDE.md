@@ -234,12 +234,18 @@ Origami looks for a new version once a day.
    once; **Later** leaves it for the next time you quit.
 2. With it off, the same banner appears when a new version is found, and
    nothing is downloaded until you choose **Install Update…**
-3. After an update, the banner says **Updated to 2.2.0** and lists what
-   changed. **Release Notes** opens the full list on GitHub.
+3. After an update, the **What's New** window opens once, in front of
+   your other windows but without taking the keyboard. It lists what
+   changed, grouped into New, Improved, Fixed, Removed and Security.
+   **Continue** closes it; **View on GitHub** opens the release page.
 
 The banner never takes the keyboard and goes away by itself after twenty
-seconds. Until you have dealt with it, the first row of the Origami menu
-brings it back. **Check Now** in Settings looks for a new version straight
+seconds. Its **Release Notes** button opens the same What's New window for
+the new version, with **Install Update…** as its main button. Until you
+have dealt with an update, the first row of the Origami menu brings it
+back; after an update that row is **What's New in Origami**, until you have
+closed the window once. Settings › About › **What's New** opens it at any
+time. **Check Now** in Settings looks for a new version straight
 away. Every update is signed, and Origami checks the signature before
 installing it.
 

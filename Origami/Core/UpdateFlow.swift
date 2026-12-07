@@ -15,6 +15,10 @@ struct UpdateInfo: Equatable {
     let summary: [String]
     /// The page with the full release notes.
     let notesURL: URL?
+    /// The full release notes, Markdown or HTML, for the What's New window.
+    let releaseNotes: String?
+    /// When the version was released, if known.
+    let date: Date?
 
     static let releasesPage = "https://github.com/ArioMoniri/Origami/releases"
 
@@ -34,13 +38,17 @@ struct UpdateInfo: Equatable {
     var stored: [String: Any] {
         var dictionary: [String: Any] = ["version": version, "summary": summary]
         if let notesURL { dictionary["notes"] = notesURL.absoluteString }
+        if let releaseNotes { dictionary["text"] = releaseNotes }
+        if let date { dictionary["date"] = date.timeIntervalSince1970 }
         return dictionary
     }
 
-    init(version: String, summary: [String], notesURL: URL?) {
+    init(version: String, summary: [String], notesURL: URL?, releaseNotes: String? = nil, date: Date? = nil) {
         self.version = version
         self.summary = summary
         self.notesURL = notesURL
+        self.releaseNotes = releaseNotes
+        self.date = date
     }
 
     init?(stored: Any?) {
@@ -49,22 +57,34 @@ struct UpdateInfo: Equatable {
         self.version = version
         self.summary = (dictionary["summary"] as? [String]) ?? []
         self.notesURL = (dictionary["notes"] as? String).flatMap { URL(string: $0) }
+        self.releaseNotes = dictionary["text"] as? String
+        self.date = (dictionary["date"] as? Double).map { Date(timeIntervalSince1970: $0) }
     }
 
     /// What to show after launching into `version`: the summary saved when
     /// that version was found, or else one made from the notes bundled with
     /// the app (the update was installed by hand, by Homebrew, or from a
-    /// version that did not save one).
+    /// version that did not save one). The full notes for the What's New
+    /// window are the bundled ones, which are always this version's.
     static func installed(version: String, saved: UpdateInfo?, bundledNotes: String? = nil) -> UpdateInfo {
-        if let saved, saved.version == version, !saved.summary.isEmpty {
+        let same = saved?.version == version ? saved : nil
+        let text = bundledNotes ?? same?.releaseNotes
+        let date = same?.date ?? bundledNotes.flatMap { notes -> Date? in
+            let parsed = ReleaseNotes.parse(notes)
+            return parsed.version == version ? parsed.date : nil
+        }
+        if let same, !same.summary.isEmpty {
             return UpdateInfo(version: version,
-                              summary: saved.summary,
-                              notesURL: saved.notesURL ?? releasePage(forVersion: version))
+                              summary: same.summary,
+                              notesURL: same.notesURL ?? releasePage(forVersion: version),
+                              releaseNotes: text,
+                              date: date)
         }
         return UpdateInfo(version: version,
-                          summary: ReleaseNotesSummary.lines(from: bundledNotes),
-                          notesURL: saved?.version == version ? (saved?.notesURL ?? releasePage(forVersion: version))
-                                                              : releasePage(forVersion: version))
+                          summary: ReleaseNotesSummary.lines(from: bundledNotes ?? same?.releaseNotes),
+                          notesURL: same?.notesURL ?? releasePage(forVersion: version),
+                          releaseNotes: text,
+                          date: date)
     }
 
     /// The release notes shipped inside the app, if the build bundled any.
@@ -125,7 +145,7 @@ enum UpdateEvent: Equatable {
     /// or skipped it in the updater's own window, or it could not be
     /// installed.
     case sessionEnded
-    /// The user has seen "Updated to …" and closed it.
+    /// The user has seen What's New for the new version and closed it.
     case acknowledged
 }
 

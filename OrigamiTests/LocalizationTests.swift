@@ -211,7 +211,7 @@ final class LocalizationTests: XCTestCase {
             "Turn Off in “\(text)”",
             "Turn Back On in “\(text)”",
             "Origami \(text) is available",
-            "Updated to \(text)",
+            "What's New in Origami \(text)",
             "Downloading Origami \(text)…",
             "Crash reports: \(count)",
             "Use \(text)",

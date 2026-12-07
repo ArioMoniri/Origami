@@ -81,11 +81,7 @@ struct AboutSettingsTab: View {
     }
 
     private func openWhatsNew() {
-        env.settings.lastSeenVersion = AppInfo.version
-        if env.state.justUpdatedToVersion != nil {
-            env.state.justUpdatedToVersion = nil
-        }
-        NSWorkspace.shared.open(OrigamiLinks.releases)
+        env.actions.showWhatsNew()
     }
 }
 

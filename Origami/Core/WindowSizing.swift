@@ -32,6 +32,28 @@ struct SizePreset: Equatable, Hashable, Identifiable {
         return trimmed.isEmpty ? numbers : "\(trimmed) (\(numbers))"
     }
 
+    /// The common aspect ratio of the size, such as "16:10" or "9:16", or
+    /// `nil` when it is not close to one. Shown in place of a name.
+    var aspectRatio: String? {
+        SizePreset.aspectRatio(width: width, height: height)
+    }
+
+    /// Ratios worth naming, landscape; portrait ones are these turned round.
+    static let commonRatios: [(Int, Int)] = [(16, 10), (16, 9), (4, 3), (3, 2), (5, 4), (21, 9), (32, 9), (1, 1)]
+
+    static func aspectRatio(width: Int, height: Int) -> String? {
+        guard width > 0, height > 0 else { return nil }
+        let value = Double(width) / Double(height)
+        for (long, short) in commonRatios {
+            for (w, h) in [(long, short), (short, long)] {
+                let ratio = Double(w) / Double(h)
+                // Within half a percent: 1366 x 768 is 16:9, 1512 x 982 is not 3:2.
+                if abs(value - ratio) / ratio < 0.005 { return "\(w):\(h)" }
+            }
+        }
+        return nil
+    }
+
     /// The sizes offered until the user changes the list: common laptop and
     /// desktop sizes, and the two device sizes designers ask for most.
     static let defaults: [SizePreset] = [
