@@ -185,7 +185,7 @@ struct DiagnosticsSection: View {
     @State private var copied = false
 
     /// What the section adds to the height of the General pane.
-    static let height: CGFloat = 132
+    static let height: CGFloat = 152
 
     var body: some View {
         Section {

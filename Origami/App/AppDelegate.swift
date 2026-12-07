@@ -125,7 +125,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         // Under the update banner when both are up, otherwise under the icon.
         crashBanner.anchor = { [weak self] in self?.updateBanner?.frame ?? self?.statusMenu?.statusItemFrame }
         self.crashBanner = crashBanner
-        lookForCrashReports(preview: UserDefaults.standard.bool(forKey: LaunchArgument.previewCrashReport))
+        // The unit tests run inside the app: leave the user's crash reports
+        // and what they have been told about them alone.
+        if !Diagnostics.isTestHost {
+            lookForCrashReports(preview: UserDefaults.standard.bool(forKey: LaunchArgument.previewCrashReport))
+        }
 
         let arguments = UserDefaults.standard
         if let point = RelaunchPoint(argument: arguments.string(forKey: LaunchArgument.resume)) {
@@ -210,9 +214,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private func startDiagnostics() {
         Diagnostics.log(.launched(version: DiagnosticVersion(AppInfo.version),
                                   build: DiagnosticVersion(AppInfo.build)))
-        UncaughtExceptionRecorder.install(store: crashReports.store)
-        metricSubscriber = MetricDiagnosticsSubscriber(store: crashReports.store) { [weak self] in
-            self?.crashReports.check()
+        if !Diagnostics.isTestHost {
+            installCrashCapture()
         }
 
         // The log follows what the rest of the app already publishes: the
@@ -263,6 +266,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             }
         }
         #endif
+    }
+
+    /// Writes down uncaught exceptions, and takes in what MetricKit reports.
+    private func installCrashCapture() {
+        UncaughtExceptionRecorder.install(store: crashReports.store)
+        metricSubscriber = MetricDiagnosticsSubscriber(store: crashReports.store) { [weak self] in
+            self?.crashReports.check()
+        }
     }
 
     /// Looks for crash reports written since the last launch, off the main
@@ -448,8 +459,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             // front window of the app in front.
             mover.retargetSizing(at: CGEvent(source: nil)?.location,
                                  frontmostPID: state.frontmostApp?.pid,
-                                 excluding: Set(settings.excludedBundleIDs)) {
-                DispatchQueue.main.async { [weak self] in
+                                 excluding: Set(settings.excludedBundleIDs)) { [weak self] in
+                DispatchQueue.main.async {
                     self?.showExactSizePanel(near: nil)
                 }
             }

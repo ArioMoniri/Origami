@@ -27,8 +27,14 @@ enum Diagnostics {
         return base.appendingPathComponent("Origami/Diagnostics", isDirectory: true)
     }()
 
-    /// The breadcrumbs of this run and of the end of the one before.
-    static let breadcrumbs = BreadcrumbStore(fileURL: folder.appendingPathComponent("breadcrumbs.log"))
+    /// Whether this process is the host of the unit tests. The tests run
+    /// inside the app, and what they make the app do (swipes, permission
+    /// resets, update events) must not end up in the user's own list.
+    static let isTestHost = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
+    /// The breadcrumbs of this run and of the end of the one before. Kept in
+    /// memory only while the unit tests run.
+    static let breadcrumbs = BreadcrumbStore(fileURL: isTestHost ? nil : folder.appendingPathComponent("breadcrumbs.log"))
 
     private static let loggers: [DiagnosticCategory: Logger] = {
         var loggers: [DiagnosticCategory: Logger] = [:]
