@@ -34,7 +34,7 @@ settings:
     # Version shown to users, and the build number Sparkle compares. The release
     # workflow overrides both: MARKETING_VERSION from the tag and
     # CURRENT_PROJECT_VERSION from the commit count, so it always increases.
-    MARKETING_VERSION: "2.1.2"
+    MARKETING_VERSION: "2.2.0"
     CURRENT_PROJECT_VERSION: "1"
     # Universal binary (arm64 + x86_64). Debug builds only the active
     # architecture for speed.
