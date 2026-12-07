@@ -52,8 +52,14 @@ def section(changelog, version):
 
 
 def notes(changelog, version):
-    """The section for `version`, or the Unreleased one."""
-    for name in (version, "Unreleased"):
+    """The section for `version`, else for its release without a pre-release
+    suffix (2.1.2 for 2.1.2-rc.1), else the Unreleased one."""
+    names = [version]
+    base = version.split("-", 1)[0]
+    if base != version:
+        names.append(base)
+    names.append("Unreleased")
+    for name in names:
         lines = section(changelog, name)
         if lines and any(line.startswith(("-", "*")) for line in lines):
             return lines
@@ -167,6 +173,9 @@ def self_test():
     # What makes generate_appcast embed the file in the feed.
     assert "<!DOCTYPE" not in page and "<body" not in page
 
+    # A release candidate uses the notes of the release it leads to.
+    assert notes("# Changelog\n\n## [Unreleased]\n\n## [1.2.0]\n\n- Second.\n", "1.2.0-rc.1") == notes(
+        "# Changelog\n\n## [Unreleased]\n\n## [1.2.0]\n\n- Second.\n", "1.2.0")
     # A version without its own heading falls back to Unreleased.
     assert notes(sample, "2.3.0-beta.1") == ["### Added", "", "- Something not out yet."]
     # No section with a list item at all is an error.
