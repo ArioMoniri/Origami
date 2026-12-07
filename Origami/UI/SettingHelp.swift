@@ -4,6 +4,7 @@
 // setting: a drawing, two or three numbered steps and one remark. Each
 // setting supplies only its content; the button and the popover are shared.
 
+import AppKit
 import SwiftUI
 
 /// What one setting's guide says.
@@ -176,6 +177,7 @@ struct SettingHelpButton: View {
     var modifiers: ModifierCombo = .default
 
     @State private var isShown = false
+    @State private var escapeMonitor: Any?
 
     var body: some View {
         Button(action: { isShown.toggle() }) {
@@ -190,6 +192,25 @@ struct SettingHelpButton: View {
             SettingHelpView(help: help, modifiers: modifiers)
                 .origamiPopoverBackground()
                 .onExitCommand { isShown = false }
+        }
+        .onChange(of: isShown) { shown in watchEscape(shown) }
+        .onDisappear { watchEscape(false) }
+    }
+
+    /// Esc closes the guide. `onExitCommand` only hears it when something
+    /// inside the popover has keyboard focus, which, without "Keyboard
+    /// navigation" switched on in System Settings, nothing has. So the key
+    /// is also watched for here while the guide is open.
+    private func watchEscape(_ watching: Bool) {
+        if let escapeMonitor {
+            NSEvent.removeMonitor(escapeMonitor)
+            self.escapeMonitor = nil
+        }
+        guard watching else { return }
+        escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            guard event.keyCode == 53 else { return event }
+            isShown = false
+            return nil
         }
     }
 }
