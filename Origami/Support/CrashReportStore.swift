@@ -298,11 +298,26 @@ enum UncaughtExceptionRecorder {
         }
     }
 
+    /// Taken by the first exception to arrive. Another one raised while it is
+    /// being written down (on this thread or another) goes straight on to
+    /// the previous handler, so the handler can never call itself in a loop
+    /// or write two files for one crash. Taken by the first exception and
+    /// never given back: the process is on its way out.
+    private static let recording = NSLock()
+    /// The reason is text from whoever raised the exception. It is kept
+    /// short, so a report cannot carry much more than the error itself.
+    static let maximumReasonLength = 500
+    static let maximumFrames = 128
+
     private static func record(_ exception: NSException) {
+        guard recording.try() else {
+            previous?(exception)
+            return
+        }
         let info = Bundle.main.infoDictionary
         let text = ExceptionReport.text(name: exception.name.rawValue,
-                                        reason: exception.reason,
-                                        callStack: exception.callStackSymbols,
+                                        reason: exception.reason.map { String($0.prefix(maximumReasonLength)) },
+                                        callStack: Array(exception.callStackSymbols.prefix(maximumFrames)),
                                         version: (info?["CFBundleShortVersionString"] as? String) ?? "",
                                         build: (info?["CFBundleVersion"] as? String) ?? "",
                                         system: SystemFacts.system,
