@@ -267,9 +267,6 @@ struct ExactSizeView: View {
         }
         .padding(14)
         .frame(width: 380)
-        // The panel has no visible title bar; without this the content is
-        // still kept clear of it and sits under an empty band.
-        .ignoresSafeArea()
         .onAppear { focus = .width }
     }
 }
@@ -329,6 +326,11 @@ final class ExactSizePanelController: NSObject, NSWindowDelegate {
         let hosting = NSHostingController(rootView: ExactSizeView(model: model, cancel: { [weak self] in
             self?.close()
         }))
+        // The panel has no visible title bar. Without this the content is
+        // still kept clear of it, under an empty band as tall as one.
+        if #available(macOS 13.3, *) {
+            hosting.safeAreaRegions = []
+        }
         let panel = ExactSizePanel(
             contentRect: NSRect(x: 0, y: 0, width: 380, height: 170),
             styleMask: [.titled, .closable, .nonactivatingPanel, .fullSizeContentView],
