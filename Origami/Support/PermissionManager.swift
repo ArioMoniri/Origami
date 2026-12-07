@@ -322,6 +322,7 @@ final class PermissionManager: ObservableObject {
     func request() {
         refresh()
         guard !isTrusted else { return }
+        Diagnostics.log(.permission(.requested))
         if waitingSince == nil { waitingSince = now() }
         if !hasShownSystemPrompt {
             hasShownSystemPrompt = true
@@ -365,6 +366,7 @@ final class PermissionManager: ObservableObject {
             if position == 0 { ownEntryReset = succeeded }
         }
         if resetFailed == ownEntryReset { resetFailed = !ownEntryReset }
+        Diagnostics.log(.permission(ownEntryReset ? .reset : .resetFailed))
         // Ask as if for the first time, so the system sheet is requested
         // again instead of only opening the list.
         hasShownSystemPrompt = false
@@ -376,6 +378,8 @@ final class PermissionManager: ObservableObject {
     /// to a newly started process. The new copy reopens where the user was.
     /// Call only in response to a user click.
     func relaunch(resumingAt point: RelaunchPoint) {
+        Diagnostics.log(.permission(.relaunch))
+        Diagnostics.breadcrumbs.flush()
         actions.relaunch(point.arguments)
     }
 

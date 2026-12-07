@@ -11,6 +11,7 @@ final class OrigamiIntentTests: XCTestCase {
         XCTAssertFalse(ResumeOrigamiIntent.openAppWhenRun)
         XCTAssertFalse(ToggleOrigamiIntent.openAppWhenRun)
         XCTAssertFalse(GetOrigamiStatusIntent.openAppWhenRun)
+        XCTAssertFalse(SetWindowSizeIntent.openAppWhenRun)
     }
 
     func testEveryStatusHasAName() {

@@ -33,6 +33,7 @@ Free and open source. Signed and notarized by Apple. Updates itself.
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Swipe **three fingers** (optional) | Left or right fills that half, up fills the screen, down puts the window back |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Drag with the **mouse** (optional) | Left button moves the window, right button resizes it from the nearest corner |
 | | Click the size shown after a resize, or choose **Resize Window To** in the menu | Sets an exact size: type a width and a height, or pick a preset |
+| A shortcut you record (optional) | Point at a window and press it | Opens the same panel for that window, ready for typing |
 
 You never click, and you never aim for a title bar or an edge: Origami acts on
 whichever window the pointer is over. Keep one finger still and only the other
@@ -132,6 +133,7 @@ are in the [user guide](docs/GUIDE.md).
 | Three-finger swipes | With the keys held, swipe left or right for a half, up to fill the screen, down to put the window back. Off by default. |
 | Use with a mouse | With the keys held, left-drag moves the window under the pointer and right-drag resizes it from the nearest corner. Off by default. |
 | Window sizes | The presets offered under **Resize Window To** and in the exact-size panel. Starts with 1280 × 800, 1440 × 900, 1512 × 982, 1920 × 1080, 1024 × 768, iPhone and iPad; add, rename and remove your own. |
+| Exact size shortcut | A keyboard shortcut you record that opens the exact-size panel for the window under the pointer, from any app. None by default; <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd> is suggested. |
 | Bring window to front | Raise the window you are moving. Turn it off to rearrange background windows. |
 | Gesture indicator | A small label with the live window size. On a MacBook with a notch it can appear in the notch: Automatic, Floating only or Off. |
 | Haptic feedback | A light tap on Force Touch trackpads, for example at a snap zone. |
@@ -217,7 +219,7 @@ the walkthrough and Settings › General offer **Reset and Ask Again** and
 <summary><b>Can I pause Origami from Shortcuts or a Focus?</b></summary>
 
 Yes, on macOS 13 or later. The Shortcuts app has **Pause Origami**, **Resume Origami**, **Toggle
-Origami** and **Get Origami Status**. They run in the background and never bring
+Origami**, **Get Origami Status** and **Set Window Size**. They run in the background and never bring
 Origami to the front.
 
 </details>

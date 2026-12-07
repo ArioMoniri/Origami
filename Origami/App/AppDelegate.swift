@@ -14,6 +14,12 @@ import Foundation
 ///                                  gesture on the window under the pointer
 ///     -OrigamiPreviewUpdate available|installed
 ///                                  show the update banner with sample text
+///     -OrigamiPreviewCrashReport YES
+///                                  show the crash report banner for a
+///                                  sample report
+///     -OrigamiCrashNow YES|exception
+///                                  (Debug builds only) crash two seconds
+///                                  after launch, to test crash reports
 @main
 final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private enum LaunchArgument {
@@ -23,6 +29,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         /// Set by "Restart Origami"; see `RelaunchPoint`.
         static let resume = RelaunchPoint.argumentName
         static let previewUpdate = "OrigamiPreviewUpdate"
+        static let previewCrashReport = "OrigamiPreviewCrashReport"
+        #if DEBUG
+        static let crashNow = "OrigamiCrashNow"
+        #endif
     }
 
     /// There is no storyboard or nib, so nothing else would create the
@@ -45,6 +55,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private let updates = UpdateCenter()
     private var updater: UpdaterController?
     private var updateBanner: UpdateBannerController?
+    private let crashReports = CrashReportCenter(store: CrashReportStore.standard(),
+                                                 breadcrumbs: Diagnostics.breadcrumbs)
+    private var crashBanner: CrashBannerController?
+    private var metricSubscriber: MetricDiagnosticsSubscriber?
     private var touchSource: MultitouchSource?
     private var modifierMonitor: ModifierMonitor?
     private var windowMover: WindowMover?
@@ -57,6 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private var onboarding: OnboardingWindowController?
     private var settingsWindow: SettingsWindowController?
     private var exactSizePanel: ExactSizePanelController?
+    private var sizeShortcut: SizeShortcutController?
 
     private var cancellables: Set<AnyCancellable> = []
     private var workspaceObserver: NSObjectProtocol?
@@ -66,14 +81,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
                                                                 permissions: permissions,
                                                                 loginItem: loginItem,
                                                                 updates: updates,
+                                                                crashReports: crashReports,
                                                                 actions: self)
 
     // MARK: - NSApplicationDelegate
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        startDiagnostics()
         updater = UpdaterController(center: updates)
         // Lets Shortcuts actions reach this instance's settings.
         OrigamiControl.shared.attach(settings: settings, isTrusted: { [permissions] in permissions.isTrusted })
+        OrigamiControl.shared.attach(resize: { [weak self] size, completion in
+            guard let self else { return completion(nil) }
+            self.applyExactSize(size, completion: completion)
+        })
 
         permissions.$isTrusted
             .removeDuplicates()
@@ -93,10 +114,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             self?.showExactSizePanel(near: anchor)
         }
         self.hud = hud
+        sizeShortcut = SizeShortcutController(settings: settings, state: state) { [weak self] in
+            self?.toggleExactSizePanelForShortcut()
+        }
         let banner = UpdateBannerController(env: environment)
         banner.anchor = { [weak self] in self?.statusMenu?.statusItemFrame }
         updateBanner = banner
         announceUpdate(preview: UserDefaults.standard.string(forKey: LaunchArgument.previewUpdate))
+        let crashBanner = CrashBannerController(env: environment)
+        // Under the update banner when both are up, otherwise under the icon.
+        crashBanner.anchor = { [weak self] in self?.updateBanner?.frame ?? self?.statusMenu?.statusItemFrame }
+        self.crashBanner = crashBanner
+        // The unit tests run inside the app: leave the user's crash reports
+        // and what they have been told about them alone.
+        if !Diagnostics.isTestHost {
+            lookForCrashReports(preview: UserDefaults.standard.bool(forKey: LaunchArgument.previewCrashReport))
+        }
 
         let arguments = UserDefaults.standard
         if let point = RelaunchPoint(argument: arguments.string(forKey: LaunchArgument.resume)) {
@@ -120,6 +153,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         mouseFallback?.stop()
         coordinator?.stop()
         permissions.stopMonitoring()
+        Diagnostics.log(.terminating)
+        Diagnostics.breadcrumbs.flush()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -170,6 +205,116 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
                                             sink: coordinator)
         mouse.start()
         mouseFallback = mouse
+    }
+
+    // MARK: - Diagnostics
+
+    /// Starts Origami's own log and the capture of crashes. Everything
+    /// stays on this Mac; see `Diagnostics` and `CrashReportStore`.
+    private func startDiagnostics() {
+        Diagnostics.log(.launched(version: DiagnosticVersion(AppInfo.version),
+                                  build: DiagnosticVersion(AppInfo.build)))
+        if !Diagnostics.isTestHost {
+            installCrashCapture()
+        }
+
+        // The log follows what the rest of the app already publishes: the
+        // state of things, never what they were about.
+        permissions.$isTrusted
+            .removeDuplicates()
+            .sink { Diagnostics.log(.accessibilityTrusted($0)) }
+            .store(in: &cancellables)
+        settings.$isPaused
+            .removeDuplicates()
+            .sink { Diagnostics.log(.paused($0)) }
+            .store(in: &cancellables)
+        state.$hasTrackpad
+            .removeDuplicates()
+            .dropFirst()
+            .sink { Diagnostics.log(.trackpadAvailable($0)) }
+            .store(in: &cancellables)
+        state.$isArmed
+            .removeDuplicates()
+            .dropFirst()
+            .sink { Diagnostics.log(.armed($0)) }
+            .store(in: &cancellables)
+        state.$activeGesture
+            .removeDuplicates()
+            .dropFirst()
+            .sink { kind in
+                if let kind {
+                    Diagnostics.log(.gestureBegan(kind))
+                } else {
+                    Diagnostics.log(.gestureEnded)
+                }
+            }
+            .store(in: &cancellables)
+
+        #if DEBUG
+        if let mode = UserDefaults.standard.string(forKey: LaunchArgument.crashNow), mode != "NO" {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                Diagnostics.breadcrumbs.flush()
+                if mode == "exception" {
+                    // On a thread of its own: AppKit catches what is
+                    // raised on the main thread and carries on.
+                    Thread.detachNewThread {
+                        NSException(name: .genericException, reason: "OrigamiCrashNow", userInfo: nil).raise()
+                    }
+                } else {
+                    fatalError("OrigamiCrashNow")
+                }
+            }
+        }
+        #endif
+    }
+
+    /// Writes down uncaught exceptions, and takes in what MetricKit reports.
+    private func installCrashCapture() {
+        UncaughtExceptionRecorder.install(store: crashReports.store)
+        metricSubscriber = MetricDiagnosticsSubscriber(store: crashReports.store) { [weak self] in
+            self?.crashReports.check()
+        }
+    }
+
+    /// Looks for crash reports written since the last launch, off the main
+    /// thread, and once more a little later: macOS can take a few seconds
+    /// to finish writing a report, and Origami may be reopened sooner than
+    /// that. `preview` shows the banner for a sample report instead.
+    private func lookForCrashReports(preview: Bool) {
+        if preview {
+            crashReports.check()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                guard let sample = AppDelegate.sampleCrashReport() else { return }
+                self?.crashReports.showPreview(sample: sample)
+            }
+            return
+        }
+        // After the menu bar icon and the update banner are in place.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            self?.crashReports.check()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in
+            self?.crashReports.check()
+        }
+    }
+
+    /// A stand-in report for `-OrigamiPreviewCrashReport`, written to the
+    /// temporary folder so it is not counted as a real one.
+    private static func sampleCrashReport() -> URL? {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Origami-sample-crash-report.txt")
+        let text = ExceptionReport.text(name: "SampleException",
+                                        reason: "This is a sample report, shown by -OrigamiPreviewCrashReport. Origami did not crash.",
+                                        callStack: ["0   Origami   sample frame"],
+                                        version: AppInfo.version,
+                                        build: AppInfo.build,
+                                        system: SystemFacts.system,
+                                        date: Date())
+        do {
+            try Data(text.utf8).write(to: url, options: .atomic)
+            return url
+        } catch {
+            return nil
+        }
     }
 
     /// Flags the first launch of a new version so the menu can mention it
@@ -294,6 +439,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
             exactSizePanel = ExactSizePanelController(env: environment)
         }
         exactSizePanel?.show(near: anchor)
+    }
+
+    func toggleExactSizePanelForShortcut() {
+        if exactSizePanel == nil {
+            exactSizePanel = ExactSizePanelController(env: environment)
+        }
+        guard let panel = exactSizePanel else { return }
+        switch SizeShortcut.response(panelIsOpen: panel.isOpen,
+                                     isTrusted: permissions.isTrusted,
+                                     isPaused: settings.isPaused) {
+        case .closePanel:
+            panel.close()
+        case .explain(let obstacle):
+            panel.show(explaining: obstacle)
+        case .openPanel:
+            guard let mover = windowMover else { return }
+            // The window under the pointer, as for a gesture, or else the
+            // front window of the app in front.
+            mover.retargetSizing(at: CGEvent(source: nil)?.location,
+                                 frontmostPID: state.frontmostApp?.pid,
+                                 excluding: Set(settings.excludedBundleIDs)) { [weak self] in
+                DispatchQueue.main.async {
+                    self?.showExactSizePanel(near: nil)
+                }
+            }
+        }
     }
 
     func showOnboarding() {

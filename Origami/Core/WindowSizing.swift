@@ -232,4 +232,21 @@ enum ExactSize {
         if frontmostIsUsable { return .frontmost }
         return nil
     }
+
+    /// Which window the keyboard shortcut opens the panel for.
+    enum ShortcutTarget: Equatable {
+        /// The window the pointer is over, as for a gesture.
+        case underPointer
+        /// The front window of the app the user is in.
+        case frontmost
+    }
+
+    /// The window under the pointer when Origami may act on it (not the
+    /// desktop, a full-screen window or an ignored app); otherwise the
+    /// frontmost app's front window; otherwise nothing.
+    static func shortcutTarget(pointerIsUsable: Bool, frontmostIsUsable: Bool) -> ShortcutTarget? {
+        if pointerIsUsable { return .underPointer }
+        if frontmostIsUsable { return .frontmost }
+        return nil
+    }
 }

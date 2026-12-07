@@ -49,9 +49,11 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         env.settings.$isPaused.sink { _ in refresh() }.store(in: &cancellables)
         env.settings.$modifiers.sink { _ in refresh() }.store(in: &cancellables)
         env.settings.$excludedBundleIDs.sink { _ in refresh() }.store(in: &cancellables)
+        env.settings.$sizeShortcut.sink { _ in refresh() }.store(in: &cancellables)
         env.permissions.$isTrusted.sink { _ in refresh() }.store(in: &cancellables)
         env.state.$justUpdatedToVersion.sink { _ in refresh() }.store(in: &cancellables)
         env.updates.$phase.sink { _ in refresh() }.store(in: &cancellables)
+        env.crashReports.$notice.sink { _ in refresh() }.store(in: &cancellables)
 
         finishObserver = NotificationCenter.default.addObserver(
             forName: .origamiOnboardingFinished,
@@ -165,8 +167,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         // 0. A new version, until the user has dealt with it. The row
         // brings its banner back.
-        if let row = updateItem() {
-            menu.addItem(row)
+        let update = updateItem()
+        if let update { menu.addItem(update) }
+        // A crash report, until the user has dismissed it. The row brings
+        // its banner back too.
+        let crash = crashItem()
+        if let crash { menu.addItem(crash) }
+        if update != nil || crash != nil {
             menu.addItem(NSMenuItem.separator())
         }
 
@@ -250,6 +257,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         return item
     }
 
+    private func crashItem() -> NSMenuItem? {
+        guard env.crashReports.notice.pending != nil else { return nil }
+        let item = actionItem(CrashBannerContent.title, #selector(showCrashReport(_:)))
+        item.image = NSImage(systemSymbolName: "exclamationmark.bubble", accessibilityDescription: nil)
+        return item
+    }
+
     private func resizeItem() -> NSMenuItem {
         let submenu = NSMenu()
         for (index, preset) in env.settings.sizePresets.enumerated() {
@@ -260,7 +274,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if !env.settings.sizePresets.isEmpty {
             submenu.addItem(NSMenuItem.separator())
         }
-        submenu.addItem(actionItem(String(localized: "Custom Size…"), #selector(showExactSize(_:))))
+        let custom = actionItem(String(localized: "Custom Size…"), #selector(showExactSize(_:)))
+        // The user's shortcut for this, shown the way menus show one.
+        if let shortcut = env.settings.sizeShortcut,
+           let key = shortcut.menuKeyEquivalent(translator: { KeyboardLayout.character(forKeyCode: $0) }) {
+            custom.keyEquivalent = key
+            custom.keyEquivalentModifierMask = shortcut.modifiers.eventFlags
+        }
+        submenu.addItem(custom)
 
         let item = NSMenuItem(title: String(localized: "Resize Window To"), action: nil, keyEquivalent: "")
         item.submenu = submenu
@@ -340,6 +361,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
     @objc private func showUpdate(_ sender: Any?) {
         env.actions.showUpdateBanner()
+    }
+
+    @objc private func showCrashReport(_ sender: Any?) {
+        env.crashReports.requestBanner()
     }
 
     @objc private func showOnboarding(_ sender: Any?) {

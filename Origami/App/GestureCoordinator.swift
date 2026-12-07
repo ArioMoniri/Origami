@@ -381,6 +381,7 @@ final class GestureCoordinator {
         pendingSnap = nil
         tracker.cancel().forEach { handle($0) }
         guard let point = cursorLocation() else { return }
+        Diagnostics.log(.swipe(swipe))
         mover.snap(at: point,
                    to: swipe.snap,
                    bringToFront: tuning.bringToFront,

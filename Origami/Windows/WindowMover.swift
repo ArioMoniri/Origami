@@ -141,6 +141,7 @@ final class WindowMover: WindowMoving {
         let stage = StageManagerState.current()
         guard let window = AXWindow.window(at: point, excluding: excluding, screens: screens, stage: stage),
               let frame = window.currentFrame() else {
+            Diagnostics.log(.windowUnavailable(.find))
             report(nil)
             return
         }
@@ -179,6 +180,7 @@ final class WindowMover: WindowMoving {
             report(frame)
         } else {
             // The window stopped answering: closed, hung, or access revoked.
+            Diagnostics.log(.windowUnavailable(delta.dw != 0 || delta.dh != 0 ? .resize : .move))
             closeSession()
             report(nil)
         }
@@ -204,7 +206,10 @@ final class WindowMover: WindowMoving {
         let screens = self.screens
         let stage = StageManagerState.current()
         guard let window = AXWindow.window(at: point, excluding: excluding, screens: screens, stage: stage),
-              window.canMove, let frame = window.currentFrame() else { return }
+              window.canMove, let frame = window.currentFrame() else {
+            Diagnostics.log(.windowUnavailable(.snap))
+            return
+        }
         let key = WindowKey(element: window.element)
 
         let goal: CGRect
@@ -245,6 +250,36 @@ final class WindowMover: WindowMoving {
                 return
             }
             completion(frame, self.screens.screen(forWindow: frame)?.visibleFrame)
+        }
+    }
+
+    /// Makes the window the keyboard shortcut is for the one a typed size
+    /// goes to: the window under `point` (Accessibility coordinates) when
+    /// Origami may act on it, or else the front window of the app with
+    /// `frontmostPID`. See `ExactSize.shortcutTarget`. With neither there is
+    /// no target, whatever was touched before. Calls back on the mover's
+    /// queue.
+    func retargetSizing(at point: CGPoint?,
+                        frontmostPID: pid_t?,
+                        excluding excludedBundleIDs: Set<String>,
+                        completion: @escaping () -> Void) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            let under = point
+                .flatMap { AXWindow.window(at: $0,
+                                           excluding: excludedBundleIDs,
+                                           screens: self.screens,
+                                           stage: StageManagerState.current()) }
+                .flatMap { $0.isUsableForSizing ? $0 : nil }
+            let front = under == nil
+                ? frontmostPID.flatMap { AXWindow.frontWindow(ofApplication: $0, excluding: excludedBundleIDs) }
+                : nil
+            switch ExactSize.shortcutTarget(pointerIsUsable: under != nil, frontmostIsUsable: front != nil) {
+            case .some(.underPointer): self.lastWindow = under
+            case .some(.frontmost): self.lastWindow = front
+            case .none: self.lastWindow = nil
+            }
+            completion()
         }
     }
 

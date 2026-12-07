@@ -55,6 +55,13 @@ open -a Origami --args -OrigamiDemo YES
 The update banner has no feed to read in a local build. To see it with sample
 text, launch with `-OrigamiPreviewUpdate available`, `ready` or `installed`.
 
+The crash report banner can be seen without a crash: launch with
+`-OrigamiPreviewCrashReport YES`. To make a real report, a Debug build
+crashes two seconds after launch with `-OrigamiCrashNow YES` (or
+`-OrigamiCrashNow exception` for an uncaught Objective-C exception); open
+Origami again a few seconds later and the banner appears. The argument is
+compiled out of Release builds.
+
 In Xcode, add `-OrigamiDemo YES` under Product › Scheme › Edit Scheme… › Run ›
 Arguments.
 
@@ -70,6 +77,41 @@ permissions.
 
 If you change the gesture engine, add or update a test. If you fix a bug in it,
 add a test that fails without your fix.
+
+## Logging and diagnostics
+
+Origami has one log, `Diagnostics`, and one rule for it: it records what
+Origami did, never what the user was doing it to.
+
+```swift
+Diagnostics.log(.gestureBegan(.resize))
+Diagnostics.log(.accessibilityError(.move, code: result.rawValue))
+```
+
+Each call writes to the unified log (`os.Logger`, subsystem
+`com.ariomoniri.Origami`, categories `app`, `input`, `windows`, `permissions`
+and `updates`; watch them in Console or with
+`log stream --predicate 'subsystem == "com.ariomoniri.Origami"'`) and adds a
+line to the rolling list of the last 200 events in
+`~/Library/Application Support/Origami/Diagnostics/breadcrumbs.log`, which
+**Copy Diagnostics** includes.
+
+- Log at the points that explain a failure afterwards: a state change, the
+  start and end of something, an error from macOS with its number. Not every
+  frame of a gesture; a repeat of the previous event is only counted.
+- What can be logged is the closed list `DiagnosticEvent` in `Origami/Core`.
+  To log something new, add a case there, with a category and a message made
+  of fixed words, and add it to the samples in `DiagnosticsTests`.
+- A case may carry switches, numbers, values from a fixed list (an `enum`)
+  and a `DiagnosticVersion`. It may **not** carry a `String`, a point, a size
+  or a rectangle: no window titles, no app names or bundle identifiers, no
+  typed text, no finger or window coordinates. `DiagnosticsTests` fails if a
+  case does. Do not add a way to pass text, and do not use `print`, `NSLog`
+  or a `Logger` of your own.
+- Nothing in this area may open a network connection. Reports leave the Mac
+  only when the user attaches them to an issue.
+- If you change what is stored, update [PRIVACY.md](PRIVACY.md) in the same
+  pull request.
 
 ## Translating
 

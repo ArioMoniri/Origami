@@ -16,6 +16,9 @@ final class ExactSizeModel: ObservableObject {
         /// The app gave the window another size than the one asked for.
         case accepted(width: Int, height: Int)
         case noWindow
+        /// Opened by the keyboard shortcut while Origami cannot resize
+        /// anything: it says why.
+        case obstacle(SizeShortcut.Obstacle)
     }
 
     enum Field: Hashable {
@@ -58,6 +61,21 @@ final class ExactSizeModel: ObservableObject {
         } else {
             hasTarget = false
             message = .noWindow
+        }
+    }
+
+    /// Nothing can be resized at the moment: says why, in place of a size.
+    func explain(_ obstacle: SizeShortcut.Obstacle) {
+        hasTarget = false
+        message = .obstacle(obstacle)
+    }
+
+    /// Whether the message is a plain statement and not something to fix
+    /// in the fields.
+    var messageIsCalm: Bool {
+        switch message {
+        case .some(.noWindow), .some(.obstacle): return true
+        default: return false
         }
     }
 
@@ -155,6 +173,10 @@ final class ExactSizeModel: ObservableObject {
             return String(localized: "The window is now \(width) × \(height).")
         case .some(.noWindow):
             return String(localized: "There is no window to resize.")
+        case .some(.obstacle(.needsAccess)):
+            return String(localized: "Origami needs Accessibility access.")
+        case .some(.obstacle(.paused)):
+            return String(localized: "Origami is paused.")
         }
     }
 }
@@ -215,7 +237,7 @@ struct ExactSizeView: View {
             if let text = model.messageText {
                 Text(text)
                     .font(.footnote)
-                    .foregroundColor(model.message == .noWindow ? .secondary : .orange)
+                    .foregroundColor(model.messageIsCalm ? .secondary : .orange)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -303,6 +325,16 @@ final class ExactSizePanelController: NSObject, NSWindowDelegate {
         }
     }
 
+    /// Opens the panel only to say why there is nothing to resize.
+    func show(explaining obstacle: SizeShortcut.Obstacle) {
+        close()
+        present(target: nil, anchor: nil, obstacle: obstacle)
+    }
+
+    var isOpen: Bool {
+        panel != nil
+    }
+
     func close() {
         guard let panel else { return }
         self.panel = nil
@@ -311,7 +343,7 @@ final class ExactSizePanelController: NSObject, NSWindowDelegate {
         panel.orderOut(nil)
     }
 
-    private func present(target: ExactSizeTarget?, anchor: CGRect?) {
+    private func present(target: ExactSizeTarget?, anchor: CGRect?, obstacle: SizeShortcut.Obstacle? = nil) {
         let actions = env.actions
         let model = ExactSizeModel(settings: env.settings) { [weak actions] size, completion in
             guard let actions else {
@@ -321,6 +353,7 @@ final class ExactSizePanelController: NSObject, NSWindowDelegate {
             actions.applyExactSize(size, completion: completion)
         }
         model.load(target)
+        if let obstacle { model.explain(obstacle) }
         model.onDone = { [weak self] in self?.close() }
 
         let hosting = NSHostingController(rootView: ExactSizeView(model: model, cancel: { [weak self] in

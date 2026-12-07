@@ -75,6 +75,7 @@ struct GestureSettingsTab: View {
                         .fixedSize(horizontal: false, vertical: true)
                     SettingHelpButton(help: help(.exactSize), modifiers: settings.modifiers)
                 }
+                ShortcutRecorderRow(settings: settings, state: env.state)
             } header: {
                 Text("Window sizes")
             }
