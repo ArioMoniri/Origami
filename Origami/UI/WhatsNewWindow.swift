@@ -94,7 +94,8 @@ struct WhatsNewView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-                .padding(.top, 34)
+                // Under the transparent title bar and its buttons.
+                .padding(.top, 22)
                 .padding(.bottom, 20)
                 .padding(.horizontal, 32)
 
@@ -180,10 +181,13 @@ struct WhatsNewView: View {
                 }
                 .keyboardShortcut(.cancelAction)
             }
+            // Drawn in the accent colour even while the window is not key:
+            // it opens after an update without taking the keyboard, and its
+            // main button should still look like one.
             Button(action: primary) {
                 Text(content.primaryTitle)
-                    .frame(minWidth: 80)
             }
+            .buttonStyle(OrigamiPrimaryButtonStyle())
             .keyboardShortcut(.defaultAction)
         }
         .controlSize(.large)
@@ -257,7 +261,7 @@ struct WhatsNewItemRow: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.vertical, 13)
         .accessibilityElement(children: .combine)
     }
 
