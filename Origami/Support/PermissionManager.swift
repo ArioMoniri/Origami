@@ -142,6 +142,30 @@ enum PermissionTroubleshooting {
     }
 }
 
+/// Where the user was when they chose "Restart Origami", so the copy that
+/// opens can take them back there instead of starting with no window at all.
+enum RelaunchPoint: String, Equatable {
+    /// The permission step of the first-run walkthrough.
+    case onboardingFirstRun = "onboarding-first"
+    /// The permission step, reached from "How It Works".
+    case onboarding
+    /// Settings › General.
+    case settings
+
+    static let argumentName = "OrigamiResume"
+
+    /// The launch arguments that carry this to the next copy.
+    var arguments: [String] {
+        ["-" + RelaunchPoint.argumentName, rawValue]
+    }
+
+    /// What a launch argument's value means; `nil` for none or nonsense.
+    init?(argument: String?) {
+        guard let argument, let point = RelaunchPoint(rawValue: argument) else { return nil }
+        self = point
+    }
+}
+
 final class PermissionManager: ObservableObject {
     /// The calls into the system, gathered so tests can replace them.
     struct SystemActions {
@@ -155,8 +179,9 @@ final class PermissionManager: ObservableObject {
         /// Runs a tool with arguments and waits for it. Returns whether it
         /// ran and exited with status 0. No shell is involved.
         var run: (URL, [String]) -> Bool = SystemActions.runTool
-        /// Opens a second copy of Origami and quits this one.
-        var relaunch: () -> Void = SystemActions.relaunchApp
+        /// Opens a second copy of Origami, with these launch arguments, and
+        /// quits this one.
+        var relaunch: ([String]) -> Void = SystemActions.relaunchApp
         /// This app's bundle identifier.
         var bundleIdentifier: () -> String? = { Bundle.main.bundleIdentifier }
 
@@ -175,9 +200,10 @@ final class PermissionManager: ObservableObject {
             return process.terminationStatus == 0
         }
 
-        static func relaunchApp() {
+        static func relaunchApp(arguments: [String]) {
             let configuration = NSWorkspace.OpenConfiguration()
             configuration.createsNewApplicationInstance = true
+            configuration.arguments = arguments
             NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL,
                                                configuration: configuration) { _, error in
                 // Only quit once the new copy is on its way; if it could not
@@ -347,9 +373,10 @@ final class PermissionManager: ObservableObject {
     }
 
     /// Quits Origami and opens it again, for when macOS applies a grant only
-    /// to a newly started process. Call only in response to a user click.
-    func relaunch() {
-        actions.relaunch()
+    /// to a newly started process. The new copy reopens where the user was.
+    /// Call only in response to a user click.
+    func relaunch(resumingAt point: RelaunchPoint) {
+        actions.relaunch(point.arguments)
     }
 
     /// Shows Origami itself in Finder, so it can be dragged into the list in

@@ -18,6 +18,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         static let showOnboarding = "OrigamiShowOnboarding"
         static let showSettings = "OrigamiShowSettings"
         static let demo = "OrigamiDemo"
+        /// Set by "Restart Origami"; see `RelaunchPoint`.
+        static let resume = RelaunchPoint.argumentName
     }
 
     /// There is no storyboard or nib, so nothing else would create the
@@ -87,7 +89,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         self.hud = hud
 
         let arguments = UserDefaults.standard
-        if !settings.hasCompletedOnboarding || arguments.bool(forKey: LaunchArgument.showOnboarding) {
+        if let point = RelaunchPoint(argument: arguments.string(forKey: LaunchArgument.resume)) {
+            resume(at: point)
+        } else if !settings.hasCompletedOnboarding || arguments.bool(forKey: LaunchArgument.showOnboarding) {
             showOnboarding()
         }
         if arguments.bool(forKey: LaunchArgument.showSettings) {
@@ -251,6 +255,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     func showOnboarding() {
         if onboarding == nil { onboarding = OnboardingWindowController(env: environment) }
         onboarding?.show()
+    }
+
+    /// Opened by "Restart Origami": go back to where the user pressed it.
+    private func resume(at point: RelaunchPoint) {
+        switch point {
+        case .settings:
+            showSettings()
+        case .onboarding, .onboardingFirstRun:
+            let steps = OnboardingModel.steps(trusted: permissions.isTrusted,
+                                              firstRun: point == .onboardingFirstRun,
+                                              resuming: true)
+            // Access is on and the walkthrough was already seen: nothing
+            // to show, the menu bar icon says Origami is on.
+            guard !steps.isEmpty else { return }
+            if onboarding == nil { onboarding = OnboardingWindowController(env: environment) }
+            onboarding?.show(resume: point)
+        }
     }
 
     func showSettings() {

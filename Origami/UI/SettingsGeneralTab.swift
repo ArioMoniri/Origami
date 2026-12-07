@@ -181,7 +181,10 @@ struct GeneralSettingsTab: View {
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                StaleEntryHelp(permissions: permissions, centered: false, reset: { resetAccess() })
+                StaleEntryHelp(permissions: permissions,
+                               centered: false,
+                               reset: { resetAccess() },
+                               restart: { permissions.relaunch(resumingAt: .settings) })
             }
         }
     }

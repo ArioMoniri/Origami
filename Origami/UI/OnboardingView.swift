@@ -74,7 +74,8 @@ struct OnboardingView: View {
                                         action: { model.openAccessibilityList() })
                     if !model.granted {
                         StaleEntryHelp(permissions: model.env.permissions,
-                                       reset: { model.resetAndAskAgain() })
+                                       reset: { model.resetAndAskAgain() },
+                                       restart: { model.restart() })
                     }
                 }
                 .padding(.horizontal, 24)
@@ -440,6 +441,7 @@ struct StaleEntryHelp: View {
     @ObservedObject var permissions: PermissionManager
     var centered = true
     let reset: () -> Void
+    let restart: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -463,7 +465,7 @@ struct StaleEntryHelp: View {
                         Text("Reset and Ask Again")
                     }
                     .help(Text("Forgets Origami's entry in the list, and the one left behind by the original Origami, so macOS asks again and adds this copy."))
-                    Button(action: { permissions.relaunch() }) {
+                    Button(action: restart) {
                         Text("Restart Origami")
                     }
                     .help(Text("Quits Origami and opens it again, for when macOS applies the change only to a newly opened app."))

@@ -33,20 +33,35 @@ final class OnboardingModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private var isTornDown = false
 
-    init(env: UIEnvironment) {
+    /// - Parameter resume: set when this copy of Origami was opened by
+    ///   "Restart Origami" on the permission step. The walkthrough then
+    ///   starts at that step, not at the practice sheet again.
+    init(env: UIEnvironment, resume: RelaunchPoint? = nil) {
         self.env = env
         self.practice = PracticeModel(state: env.state)
-        let firstRun = !env.settings.hasCompletedOnboarding
+        // The copy that was quit may already have recorded the walkthrough
+        // as seen, so after a restart the answer comes from the restart.
+        let firstRun = resume.map { $0 == .onboardingFirstRun } ?? !env.settings.hasCompletedOnboarding
         self.isFirstRun = firstRun
         self.hasTrackpad = env.state.hasTrackpad
 
-        let trusted = env.permissions.isTrusted
-        var list: [OnboardingStep] = [.practice]
-        if !trusted { list.append(.permission) }
-        if firstRun { list.append(.ready) }
-        self.steps = list
+        let list = OnboardingModel.steps(trusted: env.permissions.isTrusted,
+                                         firstRun: firstRun,
+                                         resuming: resume != nil)
+        // Never empty: the caller does not open the window for no steps.
+        self.steps = list.isEmpty ? [.practice] : list
 
         self.openAtLogin = firstRun ? true : env.loginItem.isEnabled
+    }
+
+    /// The steps of one showing. After a restart from the permission step
+    /// the practice step is not repeated; an empty list means there is
+    /// nothing left to show.
+    static func steps(trusted: Bool, firstRun: Bool, resuming: Bool) -> [OnboardingStep] {
+        var list: [OnboardingStep] = resuming ? [] : [.practice]
+        if !trusted { list.append(.permission) }
+        if firstRun { list.append(.ready) }
+        return list
     }
 
     var step: OnboardingStep {
@@ -145,6 +160,13 @@ final class OnboardingModel: ObservableObject {
         env.permissions.startMonitoring()
         env.permissions.resetAndRequest()
         noteRequested()
+    }
+
+    /// "Restart Origami" in the same help. The copy that opens comes back
+    /// to this step.
+    func restart() {
+        guard step == .permission, !granted else { return }
+        env.permissions.relaunch(resumingAt: isFirstRun ? .onboardingFirstRun : .onboarding)
     }
 
     private func requestAccess(evenWhileWaiting: Bool = false) {
