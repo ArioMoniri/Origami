@@ -87,7 +87,7 @@ struct UpdateBannerView: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
                 Image(nsImage: NSApplication.shared.applicationIconImage)
                     .resizable()
                     .frame(width: 32, height: 32)
@@ -132,7 +132,7 @@ struct UpdateBannerView: View {
                         Button(action: { perform(item.element) }) {
                             Text(UpdateBannerContent.label(item.element))
                         }
-                        .keyboardShortcut(.defaultAction)
+                        .buttonStyle(BannerPrimaryButtonStyle())
                     } else {
                         Button(action: { perform(item.element) }) {
                             Text(UpdateBannerContent.label(item.element))
@@ -149,6 +149,27 @@ struct UpdateBannerView: View {
         .background(shape.fill(Color(nsColor: .windowBackgroundColor)))
         .overlay(shape.strokeBorder(origamiSeparator(contrast), lineWidth: 1))
         .clipShape(shape)
+    }
+}
+
+/// The banner's main button. The panel never becomes the key window, and
+/// in a window that is not key the system draws even its default button
+/// grey; this one keeps the accent colour so the main action stands out.
+private struct BannerPrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        let radius: CGFloat = {
+            if #available(macOS 26.0, *) { return 11 }
+            return 5
+        }()
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return configuration.label
+            .font(.system(size: NSFont.smallSystemFontSize, weight: .medium))
+            .foregroundColor(Color(nsColor: .alternateSelectedControlTextColor))
+            .padding(.horizontal, 10)
+            .frame(height: 22)
+            .background(shape.fill(Color.accentColor))
+            .overlay(shape.fill(Color.black.opacity(configuration.isPressed ? 0.16 : 0)))
+            .contentShape(shape)
     }
 }
 

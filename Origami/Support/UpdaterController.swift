@@ -178,6 +178,9 @@ private final class UpdaterEvents: NSObject, SPUUpdaterDelegate, SPUStandardUser
     /// The update was downloaded in the background and will be installed
     /// when Origami quits. Keeping the block lets the banner offer
     /// "Install and Relaunch"; either way it is still installed on quit.
+    /// Taking the block also stops Sparkle's further checks until then,
+    /// which is what is wanted: there is nothing newer to find than a
+    /// version that is already waiting.
     func updater(_ updater: SPUUpdater,
                  willInstallUpdateOnQuit item: SUAppcastItem,
                  immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool {
