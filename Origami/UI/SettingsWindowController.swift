@@ -37,7 +37,7 @@ enum SettingsTab: Int, CaseIterable {
     /// Height of the General pane for what it currently shows, so the window
     /// fits its rows without scrolling.
     static func generalHeight(showsUpdates: Bool, accessIsOff: Bool, showsAccessHelp: Bool) -> CGFloat {
-        var height: CGFloat = 328
+        var height: CGFloat = 340
         // The Updates section is only there when the updater is set up.
         if showsUpdates { height += 180 }
         if accessIsOff { height += 44 }

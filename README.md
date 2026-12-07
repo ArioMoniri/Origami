@@ -32,13 +32,15 @@ Free and open source. Signed and notarized by Apple. Updates itself.
 | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>⇧</kbd> | Pinch or spread | Resizes and keeps the aspect ratio |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Swipe **three fingers** (optional) | Left or right fills that half, up fills the screen, down puts the window back |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Drag with the **mouse** (optional) | Left button moves the window, right button resizes it from the nearest corner |
+| | Click the size shown after a resize, or choose **Resize Window To** in the menu | Sets an exact size: type a width and a height, or pick a preset |
 
 You never click, and you never aim for a title bar or an edge: Origami acts on
 whichever window the pointer is over. Keep one finger still and only the other
 side of the window moves. Slide both fingers together and it moves without
 changing size.
 
-Origami lives in the menu bar and has no Dock icon.
+Origami lives in the menu bar and has no Dock icon. Each feature is described
+step by step in the [user guide](docs/GUIDE.md).
 
 ## Install
 
@@ -107,8 +109,12 @@ from this source by the public workflow described in
 
 ## Settings
 
-Open **Settings…** from the menu-bar icon. The menu also has **Pause Origami**
-and **How It Works**, which reopens the practice step.
+Open **Settings…** from the menu-bar icon. The menu also has **Pause Origami**,
+**Turn Off in "App"** for the app you were just in (**Turn Back On in "App"**
+once it is ignored), **Resize Window To** with your size presets and
+**Custom Size…**, and **How It Works**, which reopens the practice step. Every
+setting has an info button (ⓘ) that opens its steps beside it; the same steps
+are in the [user guide](docs/GUIDE.md).
 
 <details>
 <summary><b>All settings</b></summary>
@@ -123,10 +129,11 @@ and **How It Works**, which reopens the practice step.
 | Resize one direction at a time | A pinch that runs mostly along one direction changes only the width or only the height. Off by default. |
 | Three-finger swipes | With the keys held, swipe left or right for a half, up to fill the screen, down to put the window back. Off by default. |
 | Use with a mouse | With the keys held, left-drag moves the window under the pointer and right-drag resizes it from the nearest corner. Off by default. |
+| Window sizes | The presets offered under **Resize Window To** and in the exact-size panel. Starts with 1280 × 800, 1440 × 900, 1512 × 982, 1920 × 1080, 1024 × 768, iPhone and iPad; add, rename and remove your own. |
 | Bring window to front | Raise the window you are moving. Turn it off to rearrange background windows. |
 | Gesture indicator | A small label with the live window size. On a MacBook with a notch it can appear in the notch: Automatic, Floating only or Off. |
 | Haptic feedback | A light tap on Force Touch trackpads, for example at a snap zone. |
-| Ignored apps | Apps Origami leaves alone: games, virtual machines, remote-desktop clients. |
+| Ignored apps | Apps Origami leaves alone: games, virtual machines, remote-desktop clients. **Turn Off in "App"** in the menu adds the app you were just in. |
 | Open at login | Start Origami when you log in. |
 | Update automatically | Install new versions in the background. |
 
@@ -196,8 +203,11 @@ could change it; if that happens, expect an update or a note in the
 
 That Origami is switched on under System Settings › Privacy & Security ›
 Accessibility, that it is not paused, and that the app you are pointing at is
-not in the ignored list. Full-screen windows cannot be moved or resized. More in
-[SUPPORT.md](SUPPORT.md).
+not in the ignored list. Full-screen windows cannot be moved or resized. If the
+switch is on and Origami still says access is off, an entry from the original
+Origami or an earlier build is usually in the way: after ten seconds of waiting,
+the walkthrough and Settings › General offer **Reset and Ask Again** and
+**Restart Origami**. More in [SUPPORT.md](SUPPORT.md).
 
 </details>
 
@@ -294,6 +304,7 @@ trackpad, launch with `-OrigamiDemo YES`. More in [CONTRIBUTING.md](CONTRIBUTING
 
 ## More
 
+- [User guide](docs/GUIDE.md)
 - [Roadmap](ROADMAP.md) and how Origami compares with other window tools
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Security](SECURITY.md)

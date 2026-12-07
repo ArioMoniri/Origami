@@ -37,7 +37,11 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   waiting, onboarding and Settings › General now explain this and offer
   **Reset and Ask Again**, which clears Origami's entry and the original
   Origami's (`tccutil reset Accessibility`) and asks macOS again so that this
-  copy is listed, and **Restart Origami**.
+  copy is listed, and **Restart Origami**, which reopens Origami on the step
+  or the Settings pane it was pressed in.
+- Settings › Gestures could reach under the Dock on a 1440 × 900 screen. Each
+  pane is now given the height that fits between the menu bar and the Dock,
+  and scrolls for the rest.
 - The keyboard focus ring around the main onboarding button was drawn around an
   earlier, wider frame, past the button's edge. The button now draws its shape
   and its ring from one frame.
