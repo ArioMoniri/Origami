@@ -177,6 +177,7 @@ struct SettingHelpButton: View {
         .help(Text("How \(help.title) works"))
         .popover(isPresented: $isShown, arrowEdge: .trailing) {
             SettingHelpView(help: help, modifiers: modifiers)
+                .origamiPopoverBackground()
                 .onExitCommand { isShown = false }
         }
     }

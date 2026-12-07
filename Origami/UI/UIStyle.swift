@@ -266,6 +266,20 @@ extension View {
         }
     }
 
+    /// A solid background for a popover's content. macOS 26 draws popovers
+    /// as clear glass, and over a settings pane the text underneath shows
+    /// through the guide's own text. Earlier releases already draw an
+    /// opaque enough material and are left alone.
+    @ViewBuilder
+    func origamiPopoverBackground() -> some View {
+        if #available(macOS 26.0, *) {
+            background(Color(nsColor: .windowBackgroundColor))
+                .presentationBackground(Color(nsColor: .windowBackgroundColor))
+        } else {
+            self
+        }
+    }
+
     /// Cross-fades text when it changes. Before macOS 13 the text simply
     /// changes.
     @ViewBuilder

@@ -45,6 +45,17 @@ enum SettingsTab: Int, CaseIterable {
         return height
     }
 
+    /// The height a pane gets on a screen: what it wants, or less when the
+    /// screen between the menu bar and the Dock is shorter than that. The
+    /// pane's form scrolls for the rest. `chrome` is the title bar and
+    /// toolbar above the pane.
+    static func fittedHeight(_ wanted: CGFloat,
+                             visibleHeight: CGFloat,
+                             chrome: CGFloat,
+                             margin: CGFloat = 12) -> CGFloat {
+        max(200, min(wanted, visibleHeight - margin * 2 - chrome))
+    }
+
     /// Content size of the tab. Forms scroll if a translation runs longer.
     var contentSize: NSSize {
         switch self {
@@ -62,6 +73,45 @@ enum SettingsTab: Int, CaseIterable {
 /// Toolbar-style tabs that resize the window to each pane, like a standard
 /// macOS settings window.
 final class SettingsTabViewController: NSTabViewController {
+    override func tabView(_ tabView: NSTabView, willSelect tabViewItem: NSTabViewItem?) {
+        // The tab view sizes the window to the pane it is about to show, so
+        // the pane must already know how much room this screen has.
+        fitPanes()
+        super.tabView(tabView, willSelect: tabViewItem)
+    }
+
+    /// Height of the title bar and toolbar above the pane.
+    private var chromeHeight: CGFloat {
+        guard isViewLoaded, let window = view.window else { return 88 }
+        let probe = NSRect(x: 0, y: 0, width: 100, height: 100)
+        return window.frameRect(forContentRect: probe).height - probe.height
+    }
+
+    /// The size a pane is given on the screen the window is on.
+    func fittedContentSize(for tab: SettingsTab) -> NSSize {
+        var size = tab.contentSize
+        let screen = (isViewLoaded ? view.window?.screen : nil) ?? NSScreen.main
+        if let visible = screen?.visibleFrame {
+            size.height = SettingsTab.fittedHeight(size.height,
+                                                   visibleHeight: visible.height,
+                                                   chrome: chromeHeight)
+        }
+        return size
+    }
+
+    /// Tells every pane its size on this screen. A pane taller than the
+    /// space between the menu bar and the Dock would otherwise push the
+    /// window under the Dock.
+    func fitPanes() {
+        for (index, item) in tabViewItems.enumerated() {
+            guard let tab = SettingsTab(rawValue: index) else { continue }
+            let size = fittedContentSize(for: tab)
+            if item.viewController?.preferredContentSize != size {
+                item.viewController?.preferredContentSize = size
+            }
+        }
+    }
+
     override func tabView(_ tabView: NSTabView, didSelect tabViewItem: NSTabViewItem?) {
         super.tabView(tabView, didSelect: tabViewItem)
         resizeWindow(animated: !OrigamiMotion.systemReduceMotion)
@@ -73,7 +123,8 @@ final class SettingsTabViewController: NSTabViewController {
         guard let tab = SettingsTab(rawValue: index) else { return }
         window.title = tab.title
 
-        let contentRect = NSRect(origin: .zero, size: tab.contentSize)
+        fitPanes()
+        let contentRect = NSRect(origin: .zero, size: fittedContentSize(for: tab))
         var frame = window.frameRect(forContentRect: contentRect)
         let current = window.frame
         // Keep the title bar where it is; grow or shrink downwards.
@@ -175,6 +226,17 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         target.makeKeyAndOrderFront(nil)
     }
 
+    /// A pane whose size is set here, from `SettingsTab`, and not by its
+    /// SwiftUI content: left to itself the hosting controller insists on the
+    /// content's full height and the window cannot be made shorter.
+    private static func pane<Content: View>(_ content: Content) -> NSViewController {
+        let hosting = NSHostingController(rootView: content)
+        if #available(macOS 13.0, *) {
+            hosting.sizingOptions = []
+        }
+        return hosting
+    }
+
     private func makeWindow() -> OrigamiWindow {
         let tabs = SettingsTabViewController()
         tabs.tabStyle = .toolbar
@@ -183,14 +245,14 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             let controller: NSViewController
             switch tab {
             case .general:
-                controller = NSHostingController(rootView: GeneralSettingsTab(env: env))
+                controller = SettingsWindowController.pane(GeneralSettingsTab(env: env))
             case .gestures:
-                controller = NSHostingController(rootView: GestureSettingsTab(env: env, testPad: testPad))
+                controller = SettingsWindowController.pane(GestureSettingsTab(env: env, testPad: testPad))
             case .about:
-                controller = NSHostingController(rootView: AboutSettingsTab(env: env))
+                controller = SettingsWindowController.pane(AboutSettingsTab(env: env))
             }
             controller.title = tab.title
-            controller.preferredContentSize = tab.contentSize
+            controller.preferredContentSize = tabs.fittedContentSize(for: tab)
             let item = NSTabViewItem(viewController: controller)
             item.label = tab.title
             item.image = NSImage(systemSymbolName: tab.symbolName, accessibilityDescription: tab.title)

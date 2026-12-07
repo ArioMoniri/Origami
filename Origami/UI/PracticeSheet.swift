@@ -364,6 +364,7 @@ struct KeyComboPicker: View {
         .accessibilityHint(Text("Change the keys"))
         .popover(isPresented: $isChoosing, arrowEdge: .bottom) {
             KeyComboList(settings: settings)
+                .origamiPopoverBackground()
         }
     }
 }

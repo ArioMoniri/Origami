@@ -116,3 +116,29 @@ final class UpdaterConfigurationTests: XCTestCase {
         XCTAssertFalse(UpdaterController.isConfigured(["SUFeedURL": "not a url", "SUPublicEDKey": key]))
     }
 }
+
+final class SettingsSizeTests: XCTestCase {
+    func testAPaneIsNeverTallerThanTheSpaceAboveTheDock() {
+        // 1440 × 900 with the menu bar and the Dock: 789 points are usable.
+        let fitted = SettingsTab.fittedHeight(700, visibleHeight: 789, chrome: 88)
+        XCTAssertEqual(fitted, 677)
+        XCTAssertLessThanOrEqual(fitted + 88 + 24, 789)
+        // Room to spare: the pane keeps its own height.
+        XCTAssertEqual(SettingsTab.fittedHeight(700, visibleHeight: 1200, chrome: 88), 700)
+        XCTAssertEqual(SettingsTab.fittedHeight(330, visibleHeight: 789, chrome: 88), 330)
+        // A tiny screen still leaves something to scroll in.
+        XCTAssertEqual(SettingsTab.fittedHeight(700, visibleHeight: 250, chrome: 88), 200)
+    }
+
+    func testGeneralGrowsWithWhatItShows() {
+        let plain = SettingsTab.generalHeight(showsUpdates: false, accessIsOff: false, showsAccessHelp: false)
+        let updates = SettingsTab.generalHeight(showsUpdates: true, accessIsOff: false, showsAccessHelp: false)
+        let off = SettingsTab.generalHeight(showsUpdates: false, accessIsOff: true, showsAccessHelp: false)
+        let help = SettingsTab.generalHeight(showsUpdates: false, accessIsOff: true, showsAccessHelp: true)
+        XCTAssertGreaterThan(updates, plain)
+        XCTAssertGreaterThan(off, plain)
+        XCTAssertGreaterThan(help, off)
+        // The help is only ever shown while access is off.
+        XCTAssertEqual(SettingsTab.generalHeight(showsUpdates: false, accessIsOff: false, showsAccessHelp: true), plain)
+    }
+}

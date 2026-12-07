@@ -230,7 +230,17 @@ struct ExactSizeView: View {
                     }
                     .controlSize(.small)
                     .padding(.vertical, 1)
+                    .padding(.trailing, 20)
                 }
+                // The row scrolls sideways; fading its far end shows there
+                // is more, where a hard edge would look cut off.
+                .mask(
+                    HStack(spacing: 0) {
+                        Rectangle()
+                        LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                            .frame(width: 24)
+                    }
+                )
                 .disabled(!model.hasTarget)
             }
 
@@ -257,6 +267,9 @@ struct ExactSizeView: View {
         }
         .padding(14)
         .frame(width: 380)
+        // The panel has no visible title bar; without this the content is
+        // still kept clear of it and sits under an empty band.
+        .ignoresSafeArea()
         .onAppear { focus = .width }
     }
 }
