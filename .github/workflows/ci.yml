@@ -38,9 +38,9 @@ jobs:
         run: |
           # Build with the newest installed Xcode so the app is linked against
           # the current macOS SDK, and record which one it was.
-          newest="$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
+          newest="$(find /Applications -maxdepth 1 -name 'Xcode_*.app' ! -iname '*beta*' | sort -V | tail -n 1)"
           if [[ -n "$newest" ]]; then sudo xcode-select -s "$newest"; fi
-          echo "::notice title=Toolchain::$(xcodebuild -version | tr '\n' ' ')with macOS SDK $(xcrun --sdk macosx --show-sdk-version), on macOS $(sw_vers -productVersion). Installed: $(ls /Applications | grep -i "^Xcode" | tr "\n" " ")"
+          echo "::notice title=Toolchain::$(xcodebuild -version | tr '\n' ' ')with macOS SDK $(xcrun --sdk macosx --show-sdk-version), on macOS $(sw_vers -productVersion). Installed: $(find /Applications -maxdepth 1 -iname 'Xcode*' -exec basename {} \; | sort -V | tr '\n' ' ')"
 
       - name: Show toolchain
         run: |
@@ -104,7 +104,10 @@ jobs:
         run: shellcheck scripts/*.sh
 
       - name: Python syntax
-        run: python3 -m py_compile scripts/dmg/make-background.py scripts/check-strings.py
+        run: python3 -m py_compile scripts/dmg/make-background.py scripts/check-strings.py scripts/release-notes.py
+
+      - name: Release notes from the changelog
+        run: python3 scripts/release-notes.py --self-test
 
       - name: Translations
         run: python3 scripts/check-strings.py

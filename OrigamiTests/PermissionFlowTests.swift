@@ -46,7 +46,7 @@ final class PermissionManagerRequestTests: XCTestCase {
     private var runs: [[String]] = []
     private var tools: [URL] = []
     private var failingRuns: Set<Int> = []
-    private var relaunches = 0
+    private var relaunches: [[String]] = []
     private var bundleIdentifier: String? = "com.example.Origami"
     private var clock = Date(timeIntervalSinceReferenceDate: 1_000)
 
@@ -60,7 +60,7 @@ final class PermissionManagerRequestTests: XCTestCase {
         runs = []
         tools = []
         failingRuns = []
-        relaunches = 0
+        relaunches = []
         bundleIdentifier = "com.example.Origami"
         clock = Date(timeIntervalSinceReferenceDate: 1_000)
     }
@@ -78,7 +78,7 @@ final class PermissionManagerRequestTests: XCTestCase {
                 self.runs.append(arguments)
                 return !self.failingRuns.contains(self.runs.count - 1)
             },
-            relaunch: { [unowned self] in self.relaunches += 1 },
+            relaunch: { [unowned self] arguments in self.relaunches.append(arguments) },
             bundleIdentifier: { [unowned self] in self.bundleIdentifier })
         return PermissionManager(trustCheck: { [unowned self] in self.trusted },
                                  flow: flow,
@@ -187,8 +187,9 @@ final class PermissionManagerRequestTests: XCTestCase {
 
     func testRelaunchIsHandedToTheSystem() {
         let manager = manager(.systemPrompt)
-        manager.relaunch()
-        XCTAssertEqual(relaunches, 1)
+        manager.relaunch(resumingAt: .onboardingFirstRun)
+        manager.relaunch(resumingAt: .settings)
+        XCTAssertEqual(relaunches, [["-OrigamiResume", "onboarding-first"], ["-OrigamiResume", "settings"]])
     }
 
     func testSystemPromptFlowIsUnchanged() {
@@ -277,6 +278,45 @@ final class AccessibilityTrustTests: XCTestCase {
             return .apiDisabled
         })
         XCTAssertEqual(probes, 0)
+    }
+
+    func testARelaunchPointSurvivesTheTripThroughLaunchArguments() {
+        for point in [RelaunchPoint.onboardingFirstRun, .onboarding, .settings] {
+            XCTAssertEqual(point.arguments.count, 2)
+            XCTAssertEqual(point.arguments[0], "-" + RelaunchPoint.argumentName)
+            XCTAssertEqual(RelaunchPoint(argument: point.arguments[1]), point)
+        }
+        XCTAssertNil(RelaunchPoint(argument: nil))
+        XCTAssertNil(RelaunchPoint(argument: "YES"))
+    }
+
+    func testOnboardingResumesAtThePermissionStepAfterARestart() {
+        // Still no access: straight back to the step the user was on.
+        XCTAssertEqual(OnboardingModel.steps(trusted: false, firstRun: true, resuming: true),
+                       [.permission, .ready])
+        XCTAssertEqual(OnboardingModel.steps(trusted: false, firstRun: false, resuming: true),
+                       [.permission])
+        // The restart was all it took: finish the walkthrough.
+        XCTAssertEqual(OnboardingModel.steps(trusted: true, firstRun: true, resuming: true), [.ready])
+        XCTAssertEqual(OnboardingModel.steps(trusted: true, firstRun: false, resuming: true), [])
+        // An ordinary showing is unchanged.
+        XCTAssertEqual(OnboardingModel.steps(trusted: false, firstRun: true, resuming: false),
+                       [.practice, .permission, .ready])
+        XCTAssertEqual(OnboardingModel.steps(trusted: true, firstRun: true, resuming: false),
+                       [.practice, .ready])
+        XCTAssertEqual(OnboardingModel.steps(trusted: true, firstRun: false, resuming: false), [.practice])
+    }
+
+    func testTheProbeIsNeverSentToOrigamiItself() {
+        // An app's calls about itself are answered without permission, so a
+        // probe of the focused app while Origami is focused proves nothing.
+        let dock = (bundleIdentifier: Optional("com.apple.dock"), pid: pid_t(11))
+        let finder = (bundleIdentifier: Optional("com.apple.finder"), pid: pid_t(12))
+        let own = (bundleIdentifier: Optional("com.ariomoniri.Origami"), pid: pid_t(13))
+        XCTAssertEqual(AccessibilityTrust.probeTarget(running: [own, finder, dock], ownPID: 13), 11)
+        XCTAssertEqual(AccessibilityTrust.probeTarget(running: [own, finder], ownPID: 13), 12)
+        XCTAssertNil(AccessibilityTrust.probeTarget(running: [own], ownPID: 13))
+        XCTAssertNil(AccessibilityTrust.probeTarget(running: [dock], ownPID: 11))
     }
 
     func testAWorkingCallCountsWhenTheProcessCheckSaysNo() {

@@ -149,6 +149,8 @@ struct KeyCapToggleStyle: ToggleStyle {
 /// drawn here; before that the system's ring cannot be turned off, so it is
 /// left alone and given the same shape.
 struct OrigamiPrimaryButtonStyle: ButtonStyle {
+    static let height: CGFloat = 30
+
     var isFocused = false
 
     func makeBody(configuration: Configuration) -> some View {
@@ -167,21 +169,30 @@ struct OrigamiPrimaryButtonStyle: ButtonStyle {
             return false
         }
 
+        /// macOS 26 draws its push buttons as capsules; earlier releases
+        /// use a rounded rectangle. The button follows the system it is on.
+        private var cornerRadius: CGFloat {
+            if #available(macOS 26.0, *) { return OrigamiPrimaryButtonStyle.height / 2 }
+            return 7
+        }
+
         var body: some View {
-            let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
+            let radius = cornerRadius
+            let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
             label
                 .font(.body.weight(.medium))
                 .lineLimit(1)
                 .foregroundColor(Color(nsColor: .alternateSelectedControlTextColor))
                 .padding(.horizontal, 16)
-                .frame(minWidth: 116, minHeight: 30)
+                .frame(minWidth: 116)
+                .frame(height: OrigamiPrimaryButtonStyle.height)
                 .background(shape.fill(Color.accentColor))
                 .overlay(shape.fill(Color.black.opacity(isPressed ? 0.16 : 0)))
                 .opacity(isEnabled ? 1 : 0.45)
                 .contentShape(shape)
                 .contentShape(.focusEffect, shape)
                 .overlay(
-                    RoundedRectangle(cornerRadius: 9.5, style: .continuous)
+                    RoundedRectangle(cornerRadius: radius + 2.5, style: .continuous)
                         .stroke(Color(nsColor: .keyboardFocusIndicatorColor), lineWidth: 3)
                         .padding(-2.5)
                         .opacity(drawsOwnRing ? 1 : 0)
@@ -252,6 +263,20 @@ extension View {
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
+        }
+    }
+
+    /// A solid background for a popover's content. macOS 26 draws popovers
+    /// as clear glass, and over a settings pane the text underneath shows
+    /// through the guide's own text. Earlier releases already draw an
+    /// opaque enough material and are left alone.
+    @ViewBuilder
+    func origamiPopoverBackground() -> some View {
+        if #available(macOS 26.0, *) {
+            background(Color(nsColor: .windowBackgroundColor))
+                .presentationBackground(Color(nsColor: .windowBackgroundColor))
+        } else {
+            self
         }
     }
 

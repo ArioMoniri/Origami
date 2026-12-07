@@ -230,7 +230,17 @@ struct ExactSizeView: View {
                     }
                     .controlSize(.small)
                     .padding(.vertical, 1)
+                    .padding(.trailing, 20)
                 }
+                // The row scrolls sideways; fading its far end shows there
+                // is more, where a hard edge would look cut off.
+                .mask(
+                    HStack(spacing: 0) {
+                        Rectangle()
+                        LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                            .frame(width: 24)
+                    }
+                )
                 .disabled(!model.hasTarget)
             }
 
@@ -316,6 +326,11 @@ final class ExactSizePanelController: NSObject, NSWindowDelegate {
         let hosting = NSHostingController(rootView: ExactSizeView(model: model, cancel: { [weak self] in
             self?.close()
         }))
+        // The panel has no visible title bar. Without this the content is
+        // still kept clear of it, under an empty band as tall as one.
+        if #available(macOS 13.3, *) {
+            hosting.safeAreaRegions = []
+        }
         let panel = ExactSizePanel(
             contentRect: NSRect(x: 0, y: 0, width: 380, height: 170),
             styleMask: [.titled, .closable, .nonactivatingPanel, .fullSizeContentView],

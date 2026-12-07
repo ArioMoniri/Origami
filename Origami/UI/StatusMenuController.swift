@@ -51,6 +51,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         env.settings.$excludedBundleIDs.sink { _ in refresh() }.store(in: &cancellables)
         env.permissions.$isTrusted.sink { _ in refresh() }.store(in: &cancellables)
         env.state.$justUpdatedToVersion.sink { _ in refresh() }.store(in: &cancellables)
+        env.updates.$phase.sink { _ in refresh() }.store(in: &cancellables)
 
         finishObserver = NotificationCenter.default.addObserver(
             forName: .origamiOnboardingFinished,
@@ -84,6 +85,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
     }
 
+    /// The menu bar icon's frame on screen, for what appears under it.
+    var statusItemFrame: NSRect? {
+        guard let button = statusItem.button, let window = button.window else { return nil }
+        return window.convertToScreen(button.convert(button.bounds, to: nil))
+    }
+
     // MARK: NSMenuDelegate
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -112,7 +119,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         guard let button = statusItem.button else { return }
         let trusted = env.permissions.isTrusted
         let paused = env.settings.isPaused
-        let updated = env.state.justUpdatedToVersion != nil
+        let updated = env.state.justUpdatedToVersion != nil || env.updates.phase != .none
 
         button.appearsDisabled = paused || !trusted
 
@@ -155,6 +162,13 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         let trusted = env.permissions.isTrusted
         let paused = env.settings.isPaused
+
+        // 0. A new version, until the user has dealt with it. The row
+        // brings its banner back.
+        if let row = updateItem() {
+            menu.addItem(row)
+            menu.addItem(NSMenuItem.separator())
+        }
 
         // 1. Status
         if !trusted {
@@ -211,11 +225,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         menu.addItem(NSMenuItem.separator())
 
-        // 5. What's new, only after an update
-        if let version = env.state.justUpdatedToVersion {
-            menu.addItem(actionItem(String(localized: "What's New in \(version)"), #selector(showWhatsNew(_:))))
-        }
-
         menu.addItem(actionItem(String(localized: "How It Works"), #selector(showOnboarding(_:))))
         menu.addItem(actionItem(String(localized: "Settings…"), #selector(showSettings(_:)), key: ","))
 
@@ -223,6 +232,22 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
 
         menu.addItem(actionItem(String(localized: "About Origami"), #selector(showAbout(_:))))
         menu.addItem(actionItem(String(localized: "Quit Origami"), #selector(quit(_:)), key: "q"))
+    }
+
+    private func updateItem() -> NSMenuItem? {
+        let item: NSMenuItem
+        switch env.updates.phase {
+        case .none:
+            return nil
+        case .available(let info), .ready(let info):
+            item = actionItem(String(localized: "Origami \(info.version) is available"), #selector(showUpdate(_:)))
+        case .downloading(let info):
+            item = disabledItem(String(localized: "Downloading Origami \(info.version)…"))
+        case .installed(let info):
+            item = actionItem(String(localized: "Updated to \(info.version)"), #selector(showUpdate(_:)))
+        }
+        item.image = NSImage(systemSymbolName: "arrow.down.circle", accessibilityDescription: nil)
+        return item
     }
 
     private func resizeItem() -> NSMenuItem {
@@ -313,12 +338,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
     }
 
-    @objc private func showWhatsNew(_ sender: Any?) {
-        if let version = env.state.justUpdatedToVersion {
-            env.settings.lastSeenVersion = version
-        }
-        env.state.justUpdatedToVersion = nil
-        NSWorkspace.shared.open(OrigamiLinks.releases)
+    @objc private func showUpdate(_ sender: Any?) {
+        env.actions.showUpdateBanner()
     }
 
     @objc private func showOnboarding(_ sender: Any?) {

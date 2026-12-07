@@ -210,7 +210,9 @@ final class LocalizationTests: XCTestCase {
             "Origami is on — hold \(text)",
             "Turn Off in “\(text)”",
             "Turn Back On in “\(text)”",
-            "What's New in \(text)",
+            "Origami \(text) is available",
+            "Updated to \(text)",
+            "Downloading Origami \(text)…",
         ]
         for resource in resources {
             XCTAssertTrue(keys.contains(resource.key), "No catalog entry for the key “\(resource.key)”")

@@ -11,6 +11,10 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
     private var window: OrigamiWindow?
     private var model: OnboardingModel?
     private var homeFrame: NSRect?
+    /// Follows System Settings while the window waits beside it.
+    private var asideTimer: Timer?
+    /// Where System Settings was the last time the window was placed.
+    private var placedBeside: NSRect?
 
     init(env: UIEnvironment) {
         self.env = env
@@ -21,14 +25,15 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
         window?.isVisible ?? false
     }
 
-    func show() {
+    /// - Parameter resume: see `OnboardingModel.init`.
+    func show(resume: RelaunchPoint? = nil) {
         if let existing = self.window, existing.isVisible {
             NSApp.activate(ignoringOtherApps: true)
             existing.makeKeyAndOrderFront(nil)
             return
         }
 
-        let newModel = OnboardingModel(env: env)
+        let newModel = OnboardingModel(env: env, resume: resume)
         let wasFirstRun = newModel.isFirstRun
         newModel.onWaitingChanged = { [weak self] waiting in
             self?.setWaiting(waiting)
@@ -89,6 +94,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
         }
         window = nil
         homeFrame = nil
+        stopFollowingSystemSettings()
     }
 
     // MARK: Private
@@ -101,16 +107,25 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
         if waiting {
             homeFrame = window.frame
             window.level = .floating
+            placedBeside = OnboardingWindowController.systemSettingsFrame()
             moveAside(animated: animate)
-            // System Settings takes a moment to open, and may open anywhere.
-            // Look again once it has, and step out of its way.
-            for delay in [0.8, 2.0, 4.0] {
-                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
-                    guard let self, self.homeFrame != nil else { return }
-                    self.moveAside(animated: animate)
-                }
+            // System Settings may open a moment later or, when the user
+            // reads the system's sheet first, much later, and anywhere. Keep
+            // looking while waiting, and step out of its way when it opens
+            // or moves. The window is only moved when System Settings has
+            // changed, so it stays where the user drags it.
+            let timer = Timer(timeInterval: 0.8, repeats: true) { [weak self] _ in
+                guard let self, self.homeFrame != nil else { return }
+                let settings = OnboardingWindowController.systemSettingsFrame()
+                guard settings != self.placedBeside else { return }
+                self.placedBeside = settings
+                self.moveAside(animated: animate)
             }
+            timer.tolerance = 0.2
+            RunLoop.main.add(timer, forMode: .common)
+            asideTimer = timer
         } else {
+            stopFollowingSystemSettings()
             window.level = .normal
             if let homeFrame {
                 window.setFrame(homeFrame, display: true, animate: animate)
@@ -119,6 +134,12 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
             NSApp.activate(ignoringOtherApps: true)
             window.makeKeyAndOrderFront(nil)
         }
+    }
+
+    private func stopFollowingSystemSettings() {
+        asideTimer?.invalidate()
+        asideTimer = nil
+        placedBeside = nil
     }
 
     /// Puts the window next to System Settings when it is open, otherwise in

@@ -106,11 +106,33 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Origami $version (build $build_number), pre-release: $prerelease"
 
+      - name: Take the release notes from the changelog
+        id: notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # The same notes go into the update feed, where the app's update
+          # banner reads its "what's new" lines, and into the GitHub Release.
+          # Done before the build, so a changelog without an entry for this
+          # version stops the run early.
+          notes_md="$RUNNER_TEMP/release-notes.md"
+          notes_html="$RUNNER_TEMP/release-notes.html"
+          if ! python3 scripts/release-notes.py "$VERSION" > "$notes_md" \
+            || ! python3 scripts/release-notes.py "$VERSION" --format html > "$notes_html"; then
+            echo "::error title=No release notes::CHANGELOG.md has no section for $VERSION and nothing under Unreleased."
+            exit 1
+          fi
+          cat "$notes_md"
+          {
+            echo "notes_md=$notes_md"
+            echo "notes_html=$notes_html"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Select the newest Xcode
         run: |
           # Build with the newest installed Xcode so the app is linked against
           # the current macOS SDK, and record which one it was.
-          newest="$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -v -i beta | sort -V | tail -n 1 || true)"
+          newest="$(find /Applications -maxdepth 1 -name 'Xcode_*.app' ! -iname '*beta*' | sort -V | tail -n 1)"
           if [[ -n "$newest" ]]; then sudo xcode-select -s "$newest"; fi
           echo "::notice title=Toolchain::$(xcodebuild -version | tr '\n' ' ')with macOS SDK $(xcrun --sdk macosx --show-sdk-version), on macOS $(sw_vers -productVersion)"
 
@@ -252,6 +274,7 @@ jobs:
           SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
           DMG_PATH: ${{ steps.dmg.outputs.dmg_path }}
           DMG_NAME: ${{ steps.dmg.outputs.dmg_name }}
+          NOTES_HTML: ${{ steps.notes.outputs.notes_html }}
         run: |
           # Sparkle's command line tools come with the Swift package.
           generate_appcast="$(find build/DerivedData/SourcePackages/artifacts -type f -name generate_appcast | head -n 1)"
@@ -264,10 +287,14 @@ jobs:
           rm -rf "$updates"
           mkdir -p "$updates"
           cp "$DMG_PATH" "$updates/"
+          # generate_appcast takes an item's release notes from a file with
+          # the archive's name and the extension .html, .md or .txt.
+          cp "$NOTES_HTML" "$updates/${DMG_NAME%.dmg}.html"
 
           # The key goes in on standard input, never on a command line.
           printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$generate_appcast" \
             --ed-key-file - \
+            --embed-release-notes \
             --download-url-prefix "https://github.com/$REPO/releases/download/$TAG/" \
             --link "https://github.com/$REPO" \
             --full-release-notes-url "https://github.com/$REPO/releases/tag/$TAG" \
@@ -283,6 +310,10 @@ jobs:
             echo "::error title=Bad appcast::The appcast does not point at $DMG_NAME in release $TAG."
             exit 1
           fi
+          if ! grep -q "<description" "$appcast" || ! grep -q "<li>" "$appcast"; then
+            echo "::error title=Appcast without notes::generate_appcast did not embed the release notes. The update banner would have nothing to show."
+            exit 1
+          fi
           cat "$appcast"
           echo "appcast_path=$appcast" >> "$GITHUB_OUTPUT"
 
@@ -293,6 +324,7 @@ jobs:
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
           DMG_PATH: ${{ steps.dmg.outputs.dmg_path }}
           APPCAST_PATH: ${{ steps.appcast.outputs.appcast_path }}
+          NOTES_MD: ${{ steps.notes.outputs.notes_md }}
           SHA256: ${{ steps.dmg.outputs.sha256 }}
         run: |
           # A second copy under a fixed name, so that
@@ -305,7 +337,9 @@ jobs:
             # Re-run for a tag that already has a release: replace the assets.
             gh release upload "$TAG" "$DMG_PATH" "$STABLE_DMG" "$APPCAST_PATH" --repo "$REPO" --clobber
           else
-            flags=(--title "Origami $VERSION" --generate-notes --target "$GITHUB_SHA")
+            # The changelog section first, then GitHub's list of merged
+            # pull requests.
+            flags=(--title "Origami $VERSION" --notes-file "$NOTES_MD" --generate-notes --target "$GITHUB_SHA")
             [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease)
             # gh uploads the assets before it publishes the release, so
             # "latest" never points at a release without its appcast.

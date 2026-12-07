@@ -206,9 +206,11 @@ rm ~/Desktop/DeveloperID.p12 ~/Desktop/sparkle_private_key.txt ~/Downloads/AuthK
    5. builds the universal Release app, signs it with Developer ID and the
       hardened runtime, and packages `Origami-2.0.0.dmg`;
    6. notarizes the DMG and staples the ticket to it;
-   7. generates `appcast.xml`, signed with the Sparkle key;
-   8. creates the GitHub Release with auto-generated notes and both files.
-4. Open the release, tidy the generated notes if you like, download the DMG
+   7. generates `appcast.xml`, signed with the Sparkle key, with the release
+      notes embedded in it;
+   8. creates the GitHub Release with those notes, GitHub's list of merged
+      pull requests under them, and both files.
+4. Open the release, tidy the notes if you like, download the DMG
    and check it once on a real Mac:
 
    ```sh
@@ -217,6 +219,20 @@ rm ~/Desktop/DeveloperID.p12 ~/Desktop/sparkle_private_key.txt ~/Downloads/AuthK
    ```
 
 Things worth knowing:
+
+- **The release notes come from `CHANGELOG.md`.** Before tagging, rename the
+  `## [Unreleased]` heading to `## [2.0.0] - <date>` (and start a new, empty
+  Unreleased section). The workflow runs `scripts/release-notes.py 2.0.0`,
+  which prints that section; if there is none it uses what is under
+  Unreleased, and if that is empty too the run stops before anything is
+  built. The notes are used twice: as the body of the GitHub Release, and,
+  as HTML, in `appcast.xml`. The app's update banner shows the first few list
+  items from the feed ("Origami 2.0.0 is available" and, after the update,
+  "Updated to 2.0.0"), so put what matters most to users first and keep the
+  first lines of each entry readable on their own. Try it with
+  `python3 scripts/release-notes.py 2.0.0` and
+  `open -a Origami --args -OrigamiPreviewUpdate available` (or `installed`,
+  `ready`), which shows the banner with sample text.
 
 - **The version comes from the tag**, not from `project.yml`. Keeping
   `MARKETING_VERSION` in `project.yml` in step is good manners for local

@@ -1821,6 +1821,71 @@
         }
       }
     },
+    "Check Now looks for a new version straight away." : {
+      "comment" : "Step 3 of the guide for Updates. Check Now is the name of a button.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«التحقق الآن» يبحث فورًا عن إصدار جديد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Jetzt suchen“ sucht sofort nach einer neuen Version."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Now looks for a new version straight away."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Buscar ahora» busca una versión nueva al momento."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«اکنون بررسی شود» بی‌درنگ به‌دنبال نسخهٔ جدید می‌گردد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Rechercher » lance immédiatement la recherche d’une nouvelle version."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Verifica ora” cerca subito una nuova versione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「今すぐ確認」を押すと、すぐに新しいバージョンを探します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Şimdi Denetle” hemen yeni bir sürüm arar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“立即检查”会马上查找新版本。"
+          }
+        }
+      }
+    },
     "Choose Override System Protections, then confirm each warning." : {
       "comment" : "Manual step 3 on macOS 27.3 and later. The option name comes from beta reports and is unverified in every language; correct it to match macOS.",
       "localizations" : {
@@ -2662,6 +2727,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "Downloaded. It will be installed when you quit Origami." : {
+      "comment" : "Line under the title of the update banner when the update is already downloaded.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التنزيل. سيُثبَّت عند إنهاء Origami."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladen. Die Installation erfolgt, wenn du Origami beendest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded. It will be installed when you quit Origami."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargada. Se instalará cuando salgas de Origami."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دریافت شد. هنگام خروج از Origami نصب می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargée. Elle sera installée lorsque vous quitterez Origami."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scaricato. Verrà installato quando esci da Origami."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロード済みです。Origami を終了するとインストールされます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İndirildi. Origami’den çıktığınızda yüklenecek."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已下载。退出 Origami 时将进行安装。"
+          }
+        }
+      }
+    },
+    "Downloading Origami %@…" : {
+      "comment" : "Menu row while an update downloads in the background. %@ is a version number.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تنزيل Origami ⁦%@⁩…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ wird geladen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading Origami %@…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargando Origami %@…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال دریافت Origami ⁦%@⁩…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement d’Origami %@…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download di Origami %@…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ をダウンロード中…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ indiriliyor…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载 Origami %@…"
           }
         }
       }
@@ -5136,6 +5331,136 @@
         }
       }
     },
+    "Install Update…" : {
+      "comment" : "Button in the update banner: opens the updater's window for the new version.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تثبيت التحديث…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update installieren …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Update…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar actualización…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نصب به‌روزرسانی…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer la mise à jour…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installa aggiornamento…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートをインストール…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeyi Yükle…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装更新…"
+          }
+        }
+      }
+    },
+    "Install and Relaunch" : {
+      "comment" : "Button in the update banner: install the downloaded update now and reopen Origami.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تثبيت وإعادة التشغيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installieren und neu starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install and Relaunch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar y reiniciar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نصب و راه‌اندازی مجدد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer et relancer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installa e riavvia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストールして再起動"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükle ve Yeniden Başlat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装并重新启动"
+          }
+        }
+      }
+    },
     "Keep proportions" : {
       "comment" : "Tooltip and VoiceOver label of the lock button between width and height.",
       "localizations" : {
@@ -5327,6 +5652,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要按住的按键：%@"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "comment" : "Button in the update banner: close it for now.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاحقًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Später"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más tarde"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعداً"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più tardi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonra"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "稍后"
           }
         }
       }
@@ -6046,6 +6436,71 @@
         }
       }
     },
+    "New versions download in the background and are installed when Origami quits." : {
+      "comment" : "Caption under Update automatically, while it is on.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُنزَّل الإصدارات الجديدة في الخلفية وتُثبَّت عند إنهاء Origami."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Versionen werden im Hintergrund geladen und installiert, wenn Origami beendet wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New versions download in the background and are installed when Origami quits."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las versiones nuevas se descargan en segundo plano y se instalan al salir de Origami."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخه‌های جدید در پس‌زمینه دریافت و هنگام خروج از Origami نصب می‌شوند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouvelles versions sont téléchargées en arrière-plan et installées lorsque vous quittez Origami."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nuove versioni vengono scaricate in background e installate quando esci da Origami."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいバージョンはバックグラウンドでダウンロードされ、Origami の終了時にインストールされます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni sürümler arka planda indirilir ve Origami’den çıkıldığında yüklenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新版本会在后台下载，并在退出 Origami 时安装。"
+          }
+        }
+      }
+    },
     "No sizes yet." : {
       "comment" : "Shown in the empty list of size presets.",
       "localizations" : {
@@ -6371,6 +6826,71 @@
         }
       }
     },
+    "OK" : {
+      "comment" : "Button that closes the \"Updated to\" banner.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موافق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأیید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamam"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
+          }
+        }
+      }
+    },
     "Off" : {
       "comment" : "State label: gesture indicator style, and Accessibility access switched off.",
       "localizations" : {
@@ -6501,6 +7021,71 @@
         }
       }
     },
+    "Off: the banner tells you a new version is available. Choose Install Update there when you are ready." : {
+      "comment" : "Step 2 of the guide for Updates. Install Update is the name of a button.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف: يخبرك الشعار بتوفر إصدار جديد. اختر «تثبيت التحديث» هناك عندما تكون مستعدًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus: Das Banner meldet, dass eine neue Version verfügbar ist. Wähle dort „Update installieren“, wenn du so weit bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off: the banner tells you a new version is available. Choose Install Update there when you are ready."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado: el aviso te indica que hay una versión nueva. Elige «Instalar actualización» allí cuando quieras."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خاموش: اعلان به شما می‌گوید نسخهٔ جدیدی در دسترس است. هر وقت آماده بودید، همان‌جا «نصب به‌روزرسانی» را انتخاب کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé : la bannière vous indique qu’une nouvelle version est disponible. Choisissez-y « Installer la mise à jour » quand vous êtes prêt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non attivo: il banner ti avvisa che è disponibile una nuova versione. Scegli “Installa aggiornamento” quando vuoi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフ：新しいバージョンが利用可能になるとバナーでお知らせします。準備ができたら、そこで「アップデートをインストール」を選びます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapalı: Afiş yeni bir sürümün çıktığını bildirir. Hazır olduğunuzda oradan “Güncellemeyi Yükle”yi seçin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭：横幅会告诉你有新版本可用。准备好后，在横幅上选取“安装更新”。"
+          }
+        }
+      }
+    },
     "On" : {
       "comment" : "State label: Accessibility access, the menu bar item's VoiceOver value, and the status in Shortcuts.",
       "localizations" : {
@@ -6627,6 +7212,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在带刘海的显示器上，“自动”会将其显示在刘海中；“仅浮动”则保持为标签。"
+          }
+        }
+      }
+    },
+    "On: a new version downloads in the background and is installed when you quit Origami. A banner under the menu bar icon says what changed." : {
+      "comment" : "Step 1 of the guide for Updates.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل: يُنزَّل الإصدار الجديد في الخلفية ويُثبَّت عند إنهاء Origami. يوضّح شعار أسفل أيقونة شريط القائمة ما الذي تغيّر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein: Eine neue Version wird im Hintergrund geladen und installiert, wenn du Origami beendest. Ein Banner unter dem Menüleistensymbol zeigt, was sich geändert hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On: a new version downloads in the background and is installed when you quit Origami. A banner under the menu bar icon says what changed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activado: la versión nueva se descarga en segundo plano y se instala al salir de Origami. Un aviso bajo el icono de la barra de menús indica qué ha cambiado."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روشن: نسخهٔ جدید در پس‌زمینه دریافت و هنگام خروج از Origami نصب می‌شود. اعلانی زیر نماد نوار منو می‌گوید چه چیزی تغییر کرده است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activé : une nouvelle version est téléchargée en arrière-plan et installée lorsque vous quittez Origami. Une bannière sous l’icône de la barre des menus indique ce qui a changé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivo: una nuova versione viene scaricata in background e installata quando esci da Origami. Un banner sotto l’icona nella barra dei menu indica cosa è cambiato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オン：新しいバージョンはバックグラウンドでダウンロードされ、Origami の終了時にインストールされます。メニューバーアイコンの下のバナーに変更点が表示されます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık: Yeni sürüm arka planda indirilir ve Origami’den çıktığınızda yüklenir. Menü çubuğu simgesinin altındaki bir afiş nelerin değiştiğini söyler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启：新版本会在后台下载，并在退出 Origami 时安装。菜单栏图标下方的横幅会说明更新内容。"
           }
         }
       }
@@ -7606,6 +8256,71 @@
         }
       }
     },
+    "Origami %@ is available" : {
+      "comment" : "Title of the update banner and of its row in the menu. %@ is a version number such as 2.2.0.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ⁦%@⁩ متوفر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ ist verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ is available"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ está disponible"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ⁦%@⁩ در دسترس است"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ est disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ è disponibile"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ を利用できます"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ kullanılabilir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami %@ 现已可用"
+          }
+        }
+      }
+    },
     "Origami Status" : {
       "comment" : "Name of the value type returned by the Shortcuts actions.",
       "localizations" : {
@@ -8321,6 +9036,71 @@
         }
       }
     },
+    "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed." : {
+      "comment" : "Remark at the end of the guide for Updates.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبحث Origami عن إصدار جديد مرة واحدة يوميًا. كل تحديث موقَّع، ويُتحقق من التوقيع قبل التثبيت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami sucht einmal täglich nach einer neuen Version. Jedes Update ist signiert, und die Signatur wird vor der Installation geprüft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami busca una versión nueva una vez al día. Cada actualización está firmada y la firma se comprueba antes de instalarla."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami روزی یک بار به‌دنبال نسخهٔ جدید می‌گردد. هر به‌روزرسانی امضا شده است و امضا پیش از نصب بررسی می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami recherche une nouvelle version une fois par jour. Chaque mise à jour est signée, et la signature est vérifiée avant l’installation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami cerca una nuova versione una volta al giorno. Ogni aggiornamento è firmato e la firma viene verificata prima dell’installazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami は 1 日に 1 回、新しいバージョンを確認します。アップデートはすべて署名されており、インストール前に署名が検証されます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami günde bir kez yeni sürüm arar. Her güncelleme imzalıdır ve yüklenmeden önce imzası doğrulanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 每天查找一次新版本。每个更新都经过签名，安装前会验证签名。"
+          }
+        }
+      }
+    },
     "Origami needs Accessibility access." : {
       "comment" : "Spoken result of Get Origami Status.",
       "localizations" : {
@@ -8447,6 +9227,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origami 至少需要两个按键，以免在你键入时触发。"
+          }
+        }
+      }
+    },
+    "Origami tells you when a new version is available and waits for you to install it." : {
+      "comment" : "Caption under Update automatically, while it is off.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخبرك Origami عند توفر إصدار جديد وينتظر أن تثبّته."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami meldet, wenn eine neue Version verfügbar ist, und wartet, bis du sie installierst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami tells you when a new version is available and waits for you to install it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami te avisa cuando hay una versión nueva y espera a que la instales."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami هنگام انتشار نسخهٔ جدید به شما خبر می‌دهد و منتظر می‌ماند تا آن را نصب کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami vous prévient lorsqu’une nouvelle version est disponible et attend que vous l’installiez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ti avvisa quando è disponibile una nuova versione e attende che tu la installi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいバージョンが利用可能になると Origami がお知らせし、インストールするまで待ちます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami yeni bir sürüm çıktığında haber verir ve yüklemenizi bekler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有新版本时 Origami 会通知你，并等待你来安装。"
           }
         }
       }
@@ -9682,6 +10527,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手势开始时，将指针下方的窗口置于最前。"
+          }
+        }
+      }
+    },
+    "Release Notes" : {
+      "comment" : "Button in the update banner: opens the release page in the browser.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملاحظات الإصدار"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versionshinweise"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release Notes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de la versión"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یادداشت‌های انتشار"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes de version"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note di rilascio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リリースノート"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm Notları"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发布说明"
           }
         }
       }
@@ -13196,6 +14106,71 @@
         }
       }
     },
+    "Updated to %@" : {
+      "comment" : "Title of the banner and menu row shown after an update. %@ is a version number.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التحديث إلى ⁦%@⁩"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf %@ aktualisiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated to %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizado a %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به ⁦%@⁩ به‌روزرسانی شد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis à jour vers %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornato a %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ にアップデートしました"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sürümüne güncellendi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已更新到 %@"
+          }
+        }
+      }
+    },
     "Updates" : {
       "comment" : "Section title in Settings.",
       "localizations" : {
@@ -13257,71 +14232,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新"
-          }
-        }
-      }
-    },
-    "Updates install in the background and apply the next time Origami starts." : {
-      "comment" : "Caption under Update automatically.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تُثبَّت التحديثات في الخلفية وتُطبَّق عند تشغيل Origami في المرة القادمة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updates werden im Hintergrund installiert und beim nächsten Start von Origami wirksam."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updates install in the background and apply the next time Origami starts."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las actualizaciones se instalan en segundo plano y se aplican la próxima vez que se abra Origami."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "به‌روزرسانی‌ها در پس‌زمینه نصب می‌شوند و دفعهٔ بعد که Origami باز شود اعمال می‌شوند."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les mises à jour s’installent en arrière-plan et s’appliquent au prochain démarrage d’Origami."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gli aggiornamenti vengono installati in background e applicati al prossimo avvio di Origami."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アップデートはバックグラウンドでインストールされ、Origamiの次回起動時に適用されます。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Güncellemeler arka planda yüklenir ve Origami’nin bir sonraki açılışında uygulanır."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "更新会在后台安装，并在下次启动 Origami 时生效。"
           }
         }
       }
@@ -13972,71 +14882,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新功能"
-          }
-        }
-      }
-    },
-    "What's New in %@" : {
-      "comment" : "Menu item shown after an update. %@ is a version number.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ما الجديد في ⁦%@⁩"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuheiten in %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What's New in %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novedades de la versión %@"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تازه‌های نسخهٔ ⁦%@⁩"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouveautés de la version %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novità della versione %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@の新機能"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ Sürümündeki Yenilikler"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 的新功能"
           }
         }
       }

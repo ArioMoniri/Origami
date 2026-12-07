@@ -4,6 +4,7 @@
 // setting: a drawing, two or three numbered steps and one remark. Each
 // setting supplies only its content; the button and the popover are shared.
 
+import AppKit
 import SwiftUI
 
 /// What one setting's guide says.
@@ -11,7 +12,7 @@ struct SettingHelp: Equatable {
     /// The settings that have a guide.
     enum Topic: String, CaseIterable {
         case keys, speed, snapToEdges, singleAxis, swipes, mouse, ignoredApps
-        case indicator, bringToFront, haptics, exactSize
+        case indicator, bringToFront, haptics, exactSize, updates
     }
 
     /// What the drawing shows: how the gesture is made, and what it does.
@@ -143,6 +144,17 @@ struct SettingHelp: Equatable {
                     String(localized: "Or choose a size from Resize Window To in the Origami menu."),
                 ],
                 note: String(localized: "If the app does not allow that size, Origami shows the size it accepted."))
+        case .updates:
+            return SettingHelp(
+                topic: topic,
+                title: String(localized: "Updates"),
+                picture: .symbol("arrow.down.circle"),
+                steps: [
+                    String(localized: "On: a new version downloads in the background and is installed when you quit Origami. A banner under the menu bar icon says what changed."),
+                    String(localized: "Off: the banner tells you a new version is available. Choose Install Update there when you are ready."),
+                    String(localized: "Check Now looks for a new version straight away."),
+                ],
+                note: String(localized: "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed."))
         case .haptics:
             return SettingHelp(
                 topic: topic,
@@ -165,6 +177,7 @@ struct SettingHelpButton: View {
     var modifiers: ModifierCombo = .default
 
     @State private var isShown = false
+    @State private var escapeMonitor: Any?
 
     var body: some View {
         Button(action: { isShown.toggle() }) {
@@ -177,7 +190,27 @@ struct SettingHelpButton: View {
         .help(Text("How \(help.title) works"))
         .popover(isPresented: $isShown, arrowEdge: .trailing) {
             SettingHelpView(help: help, modifiers: modifiers)
+                .origamiPopoverBackground()
                 .onExitCommand { isShown = false }
+        }
+        .onChange(of: isShown) { shown in watchEscape(shown) }
+        .onDisappear { watchEscape(false) }
+    }
+
+    /// Esc closes the guide. `onExitCommand` only hears it when something
+    /// inside the popover has keyboard focus, which, without "Keyboard
+    /// navigation" switched on in System Settings, nothing has. So the key
+    /// is also watched for here while the guide is open.
+    private func watchEscape(_ watching: Bool) {
+        if let escapeMonitor {
+            NSEvent.removeMonitor(escapeMonitor)
+            self.escapeMonitor = nil
+        }
+        guard watching else { return }
+        escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            guard event.keyCode == 53 else { return event }
+            isShown = false
+            return nil
         }
     }
 }

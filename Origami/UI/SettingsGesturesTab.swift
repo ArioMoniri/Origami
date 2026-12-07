@@ -93,8 +93,10 @@ struct GestureSettingsTab: View {
             }
         }
         .origamiGroupedForm()
-        .frame(width: SettingsTab.gestures.contentSize.width,
-               height: SettingsTab.gestures.contentSize.height)
+        // As tall as the window: shorter than the pane's own height on a
+        // screen where that would reach under the Dock.
+        .frame(width: SettingsTab.gestures.contentSize.width)
+        .frame(maxHeight: SettingsTab.gestures.contentSize.height)
         .onDisappear {
             testPad.setPracticing(false)
         }
@@ -278,7 +280,10 @@ struct SizePresetsEditor: View {
             Divider()
 
             HStack(spacing: 6) {
-                TextField("Add a size, for example 1280 × 800", text: $newSize)
+                TextField(text: $newSize, prompt: Text("Add a size, for example 1280 × 800")) {
+                    Text("Add a size, for example 1280 × 800")
+                }
+                    .labelsHidden()
                     .textFieldStyle(.roundedBorder)
                     .controlSize(.small)
                     .onSubmit { add() }
@@ -304,9 +309,14 @@ struct SizePresetsEditor: View {
 
     private func row(_ preset: SizePreset) -> some View {
         HStack(spacing: 8) {
-            TextField("Name", text: name(of: preset))
-                .textFieldStyle(.plain)
-                .accessibilityLabel(Text("Name"))
+            // In a grouped form a text field's title is drawn beside it as
+            // a label; here it is the placeholder of an unnamed size.
+            TextField(text: name(of: preset), prompt: Text("Name")) {
+                Text("Name")
+            }
+            .labelsHidden()
+            .textFieldStyle(.plain)
+            .accessibilityLabel(Text("Name"))
             Text(verbatim: ExactSize.label(width: preset.width, height: preset.height))
                 .font(.callout.monospacedDigit())
                 .foregroundColor(.secondary)

@@ -34,7 +34,7 @@ settings:
     # Version shown to users, and the build number Sparkle compares. The release
     # workflow overrides both: MARKETING_VERSION from the tag and
     # CURRENT_PROJECT_VERSION from the commit count, so it always increases.
-    MARKETING_VERSION: "2.1.1"
+    MARKETING_VERSION: "2.1.2"
     CURRENT_PROJECT_VERSION: "1"
     # Universal binary (arm64 + x86_64). Debug builds only the active
     # architecture for speed.
@@ -63,8 +63,21 @@ targets:
           - Resources/Origami.entitlements
     dependencies:
       - package: Sparkle
+    # The notes for this version, cut from CHANGELOG.md, travel inside the app
+    # so the "Updated to" banner can say what changed even when the update did
+    # not come through the built-in updater (Homebrew, a manual download, or an
+    # update from a version older than the banner).
+    postBuildScripts:
+      - name: Bundle release notes
+        basedOnDependencyAnalysis: false
+        script: |
+          version="${MARKETING_VERSION%%-*}"
+          out="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ReleaseNotes.md"
+          mkdir -p "$(dirname "$out")"
+          /usr/bin/python3 "${SRCROOT}/scripts/release-notes.py" "$version" --format md > "$out" 2>/dev/null || : > "$out"
     settings:
       base:
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
         PRODUCT_NAME: Origami
         PRODUCT_BUNDLE_IDENTIFIER: com.ariomoniri.Origami
         INFOPLIST_FILE: Origami/Resources/Info.plist

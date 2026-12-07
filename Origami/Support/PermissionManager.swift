@@ -40,7 +40,7 @@ enum AccessibilityTrust {
     ///
     ///  * `.success`: the call was answered, so the process is trusted.
     ///  * `.noValue`: the call was let through and there was simply nothing
-    ///    to report (no app has keyboard focus), so the process is trusted.
+    ///    to report, so the process is trusted.
     ///  * `.apiDisabled`: what macOS answers to a process without access.
     ///  * Everything else (`.cannotComplete`, `.notImplemented`, `.failure`
     ///    and the rest) can come from a busy or missing target as well as
@@ -57,15 +57,42 @@ enum AccessibilityTrust {
         processTrusted || provesTrust(probe())
     }
 
-    /// Asks the system-wide element which app has keyboard focus. A process
-    /// without access is refused at once, before any other app is asked, so
-    /// this is cheap exactly when it is made: while access is off. (No
-    /// messaging timeout is set: on the system-wide element that would
-    /// change it for every Accessibility call Origami makes.)
+    /// Apps that are always running and always answer, in the order they are
+    /// tried as the target of the probe.
+    static let probeTargets = ["com.apple.dock", "com.apple.finder", "com.apple.systemuiserver"]
+
+    /// The process the probe is sent to: the first of `probeTargets` that is
+    /// running, and never Origami itself.
+    ///
+    /// The target has to be another process. macOS answers an app's
+    /// Accessibility calls about itself without any permission, and that
+    /// includes asking the system-wide element for the focused app while
+    /// Origami is the focused app, which is exactly when its onboarding
+    /// window is open. Such a call succeeds and proves nothing.
+    static func probeTarget(running: [(bundleIdentifier: String?, pid: pid_t)], ownPID: pid_t) -> pid_t? {
+        for identifier in probeTargets {
+            if let match = running.first(where: { $0.bundleIdentifier == identifier && $0.pid != ownPID }) {
+                return match.pid
+            }
+        }
+        return nil
+    }
+
+    /// Asks another app (the Dock, normally) for its role. A process without
+    /// access is refused with `.apiDisabled` before the Dock is ever asked,
+    /// so this is cheap exactly when it is made: while access is off. The
+    /// short messaging timeout applies to this one element only.
     static func liveProbe() -> AXError {
-        let systemWide = AXUIElementCreateSystemWide()
+        let running = NSWorkspace.shared.runningApplications.map {
+            (bundleIdentifier: $0.bundleIdentifier, pid: $0.processIdentifier)
+        }
+        guard let pid = probeTarget(running: running, ownPID: ProcessInfo.processInfo.processIdentifier) else {
+            return .cannotComplete
+        }
+        let target = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(target, 0.5)
         var value: CFTypeRef?
-        return AXUIElementCopyAttributeValue(systemWide, kAXFocusedApplicationAttribute as CFString, &value)
+        return AXUIElementCopyAttributeValue(target, kAXRoleAttribute as CFString, &value)
     }
 
     /// The check the app uses.
@@ -115,6 +142,30 @@ enum PermissionTroubleshooting {
     }
 }
 
+/// Where the user was when they chose "Restart Origami", so the copy that
+/// opens can take them back there instead of starting with no window at all.
+enum RelaunchPoint: String, Equatable {
+    /// The permission step of the first-run walkthrough.
+    case onboardingFirstRun = "onboarding-first"
+    /// The permission step, reached from "How It Works".
+    case onboarding
+    /// Settings › General.
+    case settings
+
+    static let argumentName = "OrigamiResume"
+
+    /// The launch arguments that carry this to the next copy.
+    var arguments: [String] {
+        ["-" + RelaunchPoint.argumentName, rawValue]
+    }
+
+    /// What a launch argument's value means; `nil` for none or nonsense.
+    init?(argument: String?) {
+        guard let argument, let point = RelaunchPoint(rawValue: argument) else { return nil }
+        self = point
+    }
+}
+
 final class PermissionManager: ObservableObject {
     /// The calls into the system, gathered so tests can replace them.
     struct SystemActions {
@@ -128,8 +179,9 @@ final class PermissionManager: ObservableObject {
         /// Runs a tool with arguments and waits for it. Returns whether it
         /// ran and exited with status 0. No shell is involved.
         var run: (URL, [String]) -> Bool = SystemActions.runTool
-        /// Opens a second copy of Origami and quits this one.
-        var relaunch: () -> Void = SystemActions.relaunchApp
+        /// Opens a second copy of Origami, with these launch arguments, and
+        /// quits this one.
+        var relaunch: ([String]) -> Void = SystemActions.relaunchApp
         /// This app's bundle identifier.
         var bundleIdentifier: () -> String? = { Bundle.main.bundleIdentifier }
 
@@ -148,9 +200,10 @@ final class PermissionManager: ObservableObject {
             return process.terminationStatus == 0
         }
 
-        static func relaunchApp() {
+        static func relaunchApp(arguments: [String]) {
             let configuration = NSWorkspace.OpenConfiguration()
             configuration.createsNewApplicationInstance = true
+            configuration.arguments = arguments
             NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL,
                                                configuration: configuration) { _, error in
                 // Only quit once the new copy is on its way; if it could not
@@ -320,9 +373,10 @@ final class PermissionManager: ObservableObject {
     }
 
     /// Quits Origami and opens it again, for when macOS applies a grant only
-    /// to a newly started process. Call only in response to a user click.
-    func relaunch() {
-        actions.relaunch()
+    /// to a newly started process. The new copy reopens where the user was.
+    /// Call only in response to a user click.
+    func relaunch(resumingAt point: RelaunchPoint) {
+        actions.relaunch(point.arguments)
     }
 
     /// Shows Origami itself in Finder, so it can be dragged into the list in

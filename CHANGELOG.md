@@ -7,8 +7,13 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-07
+
 ### Added
 
+- After any update, however it was installed, a banner says "Updated to" the
+  new version with the first lines of what changed. The notes travel inside
+  the app, so this also works after a Homebrew or manual update.
 - **Set exact size**: give a window a size by typing numbers. After a resize
   the size shown by the gesture indicator stays for two seconds and can be
   clicked; a small panel opens under it with width and height fields, a lock
@@ -25,6 +30,12 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   when the setting is useful.
 - A written user guide, `docs/GUIDE.md`, linked from Settings › About and from
   each guide.
+- **Update banner**: when a new version is ready, a small card under the menu
+  bar icon says "Origami 2.2.0 is available" with the first lines of what
+  changed and **Install and Relaunch**, **Release Notes** and **Later**. After
+  an update it says "Updated to 2.2.0" in the same way. It never takes the
+  keyboard, goes away by itself, and the first row of the menu brings it
+  back until you have dealt with it.
 
 ### Fixed
 
@@ -37,12 +48,23 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   waiting, onboarding and Settings › General now explain this and offer
   **Reset and Ask Again**, which clears Origami's entry and the original
   Origami's (`tccutil reset Accessibility`) and asks macOS again so that this
-  copy is listed, and **Restart Origami**.
+  copy is listed, and **Restart Origami**, which reopens Origami on the step
+  or the Settings pane it was pressed in.
+- Settings › Gestures could reach under the Dock on a 1440 × 900 screen. Each
+  pane is now given the height that fits between the menu bar and the Dock,
+  and scrolls for the rest.
 - The keyboard focus ring around the main onboarding button was drawn around an
   earlier, wider frame, past the button's edge. The button now draws its shape
   and its ring from one frame.
 
 ### Changed
+
+- **Update automatically** now only decides whether a new version is
+  installed without asking. Switched off, Origami still looks for a new
+  version once a day and announces it with the banner; it no longer stops
+  looking. The "What's New" row in the menu is replaced by the banner's row.
+- Release notes are part of the update feed and of each GitHub Release, taken
+  from this file by `scripts/release-notes.py`.
 
 - The pictured Accessibility row in onboarding is now a button that opens
   System Settings, and the step says plainly that macOS only lets you turn the
@@ -205,7 +227,8 @@ everything underneath them is new.
 The original release by Kenty Wang: hold ⌥⌘, drag with one finger to move a
 window and with two fingers to resize it.
 
-[Unreleased]: https://github.com/ArioMoniri/Origami/compare/v2.1.1...master
+[Unreleased]: https://github.com/ArioMoniri/Origami/compare/v2.1.2...master
+[2.1.2]: https://github.com/ArioMoniri/Origami/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/ArioMoniri/Origami/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/ArioMoniri/Origami/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/ArioMoniri/Origami/releases/tag/v2.0.0
