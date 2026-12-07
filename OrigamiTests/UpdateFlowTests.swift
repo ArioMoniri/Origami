@@ -116,7 +116,7 @@ final class UpdateFlowTests: XCTestCase {
         // Under an icon in the middle of the menu bar: centred on it.
         var origin = UpdateBannerController.origin(size: size, anchor: NSRect(x: 900, y: 872, width: 28, height: 24), visible: visible)
         XCTAssertEqual(origin.x, 914 - 174)
-        XCTAssertEqual(origin.y, 870 - 6 - 160)
+        XCTAssertEqual(origin.y, 870 - 10 - 160)
         // An icon at the right end: kept inside the screen.
         origin = UpdateBannerController.origin(size: size, anchor: NSRect(x: 1400, y: 872, width: 28, height: 24), visible: visible)
         XCTAssertEqual(origin.x, 1440 - 348 - 10)

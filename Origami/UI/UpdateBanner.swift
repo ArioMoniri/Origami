@@ -218,7 +218,7 @@ final class UpdateBannerController {
         var origin = NSPoint(x: visible.maxX - size.width - margin, y: visible.maxY - size.height - margin)
         if let anchor, !anchor.isEmpty {
             origin.x = anchor.midX - size.width / 2
-            origin.y = min(anchor.minY, visible.maxY) - 6 - size.height
+            origin.y = min(anchor.minY, visible.maxY) - margin - size.height
         }
         origin.x = min(max(origin.x, visible.minX + margin), visible.maxX - size.width - margin)
         origin.y = min(max(origin.y, visible.minY + margin), visible.maxY - size.height - margin)
