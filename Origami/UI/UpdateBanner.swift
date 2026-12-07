@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // The update banner: a small card under the menu bar icon that says a new
-// version is available, or that Origami has just been updated, with a few
-// lines of what changed. It never takes the keyboard or brings Origami to
-// the front, and it goes away by itself; the row in the menu stays. The
-// card and the panel are shared with the crash report banner.
+// version is available, with a few lines of what changed. It never takes
+// the keyboard or brings Origami to the front, and it goes away by itself;
+// the row in the menu stays. Release Notes opens the What's New window.
+// After an update Origami opens What's New itself instead of a banner: a
+// window stays until it is closed, where a banner that goes away by itself
+// was easy to miss right after a relaunch or a login. The card and the
+// panel are shared with the crash report banner.
 
 import AppKit
 import Combine
@@ -30,11 +33,10 @@ struct UpdateBannerContent: Equatable {
         case installAndRelaunch
         /// Open the updater's window for the available update.
         case install
+        /// Open the What's New window for the new version.
         case releaseNotes
         /// Close the banner; the menu row stays.
         case later
-        /// Close the banner and the menu row.
-        case acknowledge
     }
 
     let title: String
@@ -46,7 +48,8 @@ struct UpdateBannerContent: Equatable {
 
     init?(phase: UpdatePhase) {
         switch phase {
-        case .none, .downloading:
+        case .none, .downloading, .installed:
+            // After an update the What's New window says it instead.
             return nil
         case .available(let info):
             title = String(localized: "Origami \(info.version) is available")
@@ -58,11 +61,6 @@ struct UpdateBannerContent: Equatable {
             detail = String(localized: "Downloaded. It will be installed when you quit Origami.")
             summary = info.summary
             actions = [.later, .releaseNotes, .installAndRelaunch]
-        case .installed(let info):
-            title = String(localized: "Updated to \(info.version)")
-            detail = nil
-            summary = info.summary
-            actions = [.releaseNotes, .acknowledge]
         }
     }
 
@@ -72,7 +70,6 @@ struct UpdateBannerContent: Equatable {
         case .install: return String(localized: "Install Update…")
         case .releaseNotes: return String(localized: "Release Notes")
         case .later: return String(localized: "Later")
-        case .acknowledge: return String(localized: "OK")
         }
     }
 }
@@ -377,7 +374,6 @@ final class UpdateBannerController {
     }
 
     private func perform(_ action: UpdateBannerContent.Action) {
-        let info = env.updates.phase.info
         switch action {
         case .installAndRelaunch:
             hide()
@@ -386,30 +382,10 @@ final class UpdateBannerController {
             hide()
             env.updates.showInstaller?()
         case .releaseNotes:
-            if let url = info?.notesURL ?? URL(string: UpdateInfo.releasesPage) {
-                NSWorkspace.shared.open(url)
-            }
-            // Reading the notes of the installed version is seeing it.
-            if case .installed = env.updates.phase {
-                acknowledge()
-            } else {
-                hide()
-            }
+            hide()
+            env.actions.showReleaseNotes()
         case .later:
             hide()
-        case .acknowledge:
-            acknowledge()
         }
-    }
-
-    /// "Updated to …" has been seen: the banner and the menu row go, and
-    /// the version is not announced again.
-    private func acknowledge() {
-        hide()
-        if let version = env.state.justUpdatedToVersion {
-            env.settings.lastSeenVersion = version
-            env.state.justUpdatedToVersion = nil
-        }
-        env.updates.handle(.acknowledged)
     }
 }

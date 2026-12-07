@@ -4,6 +4,7 @@
 
     python3 scripts/release-notes.py 2.2.0                  # Markdown
     python3 scripts/release-notes.py 2.2.0 --format html    # HTML fragment
+    python3 scripts/release-notes.py 2.2.0 --heading        # with "## [2.2.0] - date"
     python3 scripts/release-notes.py --self-test
 
 The release workflow uses the Markdown as the body of the GitHub Release and
@@ -15,6 +16,10 @@ the "## [Unreleased]" section is used, so that a pre-release such as
 2.2.0-beta.1 can be cut before the changelog is given its heading. With
 neither, or with an empty section, the script fails: a release without
 notes is a mistake.
+
+With --heading the Markdown starts with the section's own heading line, such
+as "## [2.2.0] - 2026-12-07". The build bundles that form with the app as
+ReleaseNotes.md, so its What's New window can show the release date.
 
 The HTML is a fragment with no DOCTYPE and no <body>. Sparkle's
 generate_appcast embeds such a file in the feed as the item's description.
@@ -51,9 +56,10 @@ def section(changelog, version):
     return lines if found is not None else None
 
 
-def notes(changelog, version):
-    """The section for `version`, else for its release without a pre-release
-    suffix (2.1.2 for 2.1.2-rc.1), else the Unreleased one."""
+def chosen(changelog, version):
+    """The name of the section used for `version`: its own, else that of
+    its release without a pre-release suffix (2.1.2 for 2.1.2-rc.1), else
+    Unreleased. None when none of them has a list item."""
     names = [version]
     base = version.split("-", 1)[0]
     if base != version:
@@ -62,7 +68,27 @@ def notes(changelog, version):
     for name in names:
         lines = section(changelog, name)
         if lines and any(line.startswith(("-", "*")) for line in lines):
-            return lines
+            return name
+    return None
+
+
+def notes(changelog, version):
+    """The section for `version`, else for its release without a pre-release
+    suffix (2.1.2 for 2.1.2-rc.1), else the Unreleased one."""
+    name = chosen(changelog, version)
+    return section(changelog, name) if name else None
+
+
+def heading(changelog, version):
+    """The heading line of the section `notes` uses, such as
+    "## [2.2.0] - 2026-12-07"."""
+    name = chosen(changelog, version)
+    if not name:
+        return None
+    for line in changelog.splitlines():
+        match = HEADING.match(line)
+        if match and match.group("name").lower() == name.lower():
+            return line.rstrip()
     return None
 
 
@@ -178,6 +204,10 @@ def self_test():
         "# Changelog\n\n## [Unreleased]\n\n## [1.2.0]\n\n- Second.\n", "1.2.0")
     # A version without its own heading falls back to Unreleased.
     assert notes(sample, "2.3.0-beta.1") == ["### Added", "", "- Something not out yet."]
+    # The heading travels with the bundled notes, for the release date.
+    assert heading(sample, "2.2.0") == "## [2.2.0] - 2026-12-08"
+    assert heading(sample, "2.3.0-beta.1") == "## [Unreleased]"
+    assert heading("# Changelog\n", "1.0.0") is None
     # No section with a list item at all is an error.
     assert notes("# Changelog\n\n## [Unreleased]\n\n## [1.0.0]\n\n- First.\n", "9.9.9") is None
     assert notes("# Changelog\n", "1.0.0") is None
@@ -199,6 +229,8 @@ def main():
     parser.add_argument("version", nargs="?", help="for example 2.2.0 (a leading v is ignored)")
     parser.add_argument("--format", choices=["md", "html"], default="md")
     parser.add_argument("--changelog", default=None, help="path of the changelog (default: CHANGELOG.md beside scripts/)")
+    parser.add_argument("--heading", action="store_true",
+                        help="start the Markdown with the section's heading line")
     parser.add_argument("--self-test", action="store_true")
     arguments = parser.parse_args()
 
@@ -211,12 +243,18 @@ def main():
     path = pathlib.Path(arguments.changelog) if arguments.changelog else \
         pathlib.Path(__file__).resolve().parent.parent / "CHANGELOG.md"
     version = arguments.version[1:] if arguments.version.startswith("v") else arguments.version
-    lines = notes(path.read_text(encoding="utf-8"), version)
+    changelog = path.read_text(encoding="utf-8")
+    lines = notes(changelog, version)
     if not lines:
         print("release-notes.py: %s has no notes for %s and no Unreleased section with entries."
               % (path.name, version), file=sys.stderr)
         return 1
-    print(to_html(lines) if arguments.format == "html" else "\n".join(lines))
+    if arguments.format == "html":
+        print(to_html(lines))
+    elif arguments.heading:
+        print("\n".join([heading(changelog, version), ""] + lines))
+    else:
+        print("\n".join(lines))
     return 0
 
 

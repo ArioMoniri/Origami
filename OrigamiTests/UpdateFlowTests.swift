@@ -104,10 +104,8 @@ final class UpdateFlowTests: XCTestCase {
         XCTAssertEqual(ready?.actions, [.later, .releaseNotes, .installAndRelaunch])
         XCTAssertNotNil(ready?.detail)
 
-        let installed = UpdateBannerContent(phase: .installed(info))
-        XCTAssertEqual(installed?.actions, [.releaseNotes, .acknowledge])
-        XCTAssertTrue(installed?.title.contains("2.2.0") ?? false)
-        XCTAssertNotEqual(installed?.title, available?.title)
+        // After an update the What's New window opens instead of a banner.
+        XCTAssertNil(UpdateBannerContent(phase: .installed(info)))
     }
 
     func testBannerStaysOnTheScreenUnderTheIcon() {

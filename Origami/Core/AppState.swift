@@ -20,8 +20,8 @@ final class AppState: ObservableObject {
     @Published var targetFrame: CGRect?
     /// Snap zone the window would land in if released now.
     @Published var pendingSnap: SnapTarget?
-    /// The version Origami was just updated to, until the user has seen
-    /// the "Updated to …" banner or opened What's New.
+    /// The version Origami was just updated to, until the user has
+    /// closed the What's New window for it.
     @Published var justUpdatedToVersion: String?
     /// While `true` (the onboarding practice step is on screen) gestures are
     /// routed to `practiceUpdates` instead of to real windows, so the
@@ -73,8 +73,14 @@ protocol AppActions: AnyObject {
     var canCheckForUpdates: Bool { get }
     /// "Update automatically": install new versions without asking.
     var updatesAutomatically: Bool { get set }
-    /// Brings the update banner back (from its row in the menu).
+    /// Brings the update banner back (from its row in the menu), or after
+    /// an update the What's New window.
     func showUpdateBanner()
+    /// Opens What's New for the version that is running.
+    func showWhatsNew()
+    /// Opens What's New for the update on offer, or else for the version
+    /// that is running.
+    func showReleaseNotes()
     func quit()
 }
 

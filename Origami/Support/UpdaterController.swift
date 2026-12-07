@@ -36,7 +36,7 @@ final class UpdateCenter: ObservableObject {
         Diagnostics.log(UpdateCenter.diagnostic(for: event))
         switch event {
         case .found(let info, _), .offered(let info), .readyToInstall(let info):
-            // Kept so "Updated to …" can say what changed after the relaunch.
+            // Kept so What's New can say what changed after the relaunch.
             defaults.set(info.stored, forKey: UpdateCenter.savedKey)
         case .acknowledged:
             defaults.removeObject(forKey: UpdateCenter.savedKey)
@@ -163,14 +163,17 @@ final class UpdaterController {
 }
 
 extension UpdateInfo {
-    /// What the banner needs from an item of the update feed.
+    /// What the banner and the What's New window need from an item of the
+    /// update feed. The release workflow embeds the notes in the feed as HTML.
     init(item: SUAppcastItem) {
         let version = item.displayVersionString
         self.init(version: version,
                   summary: ReleaseNotesSummary.lines(from: item.itemDescription),
                   notesURL: item.fullReleaseNotesURL
                       ?? item.releaseNotesURL
-                      ?? UpdateInfo.releasePage(forVersion: version))
+                      ?? UpdateInfo.releasePage(forVersion: version),
+                  releaseNotes: item.itemDescription,
+                  date: ReleaseNotes.feedDate(item.dateString))
     }
 }
 

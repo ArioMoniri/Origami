@@ -251,7 +251,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         case .downloading(let info):
             item = disabledItem(String(localized: "Downloading Origami \(info.version)…"))
         case .installed(let info):
-            item = actionItem(String(localized: "Updated to \(info.version)"), #selector(showUpdate(_:)))
+            // Until the What's New window has been closed once.
+            item = actionItem(String(localized: "What's New in Origami \(info.version)"), #selector(showUpdate(_:)))
+            item.image = NSImage(systemSymbolName: "sparkles", accessibilityDescription: nil)
+            return item
         }
         item.image = NSImage(systemSymbolName: "arrow.down.circle", accessibilityDescription: nil)
         return item

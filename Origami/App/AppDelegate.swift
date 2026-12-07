@@ -12,8 +12,11 @@ import Foundation
 ///     -OrigamiShowSettings YES     open Settings
 ///     -OrigamiDemo YES             after two seconds, play a scripted
 ///                                  gesture on the window under the pointer
-///     -OrigamiPreviewUpdate available|installed
-///                                  show the update banner with sample text
+///     -OrigamiPreviewUpdate available|ready|installed
+///                                  show the update banner (or, for
+///                                  installed, What's New) with sample text
+///     -OrigamiPreviewWhatsNew YES  open What's New with the release notes
+///                                  bundled with the app
 ///     -OrigamiPreviewCrashReport YES
 ///                                  show the crash report banner for a
 ///                                  sample report
@@ -29,6 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         /// Set by "Restart Origami"; see `RelaunchPoint`.
         static let resume = RelaunchPoint.argumentName
         static let previewUpdate = "OrigamiPreviewUpdate"
+        static let previewWhatsNew = "OrigamiPreviewWhatsNew"
         static let previewCrashReport = "OrigamiPreviewCrashReport"
         #if DEBUG
         static let crashNow = "OrigamiCrashNow"
@@ -55,6 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     private let updates = UpdateCenter()
     private var updater: UpdaterController?
     private var updateBanner: UpdateBannerController?
+    private var whatsNew: WhatsNewWindowController?
     private let crashReports = CrashReportCenter(store: CrashReportStore.standard(),
                                                  breadcrumbs: Diagnostics.breadcrumbs)
     private var crashBanner: CrashBannerController?
@@ -330,13 +335,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         }
     }
 
-    /// Says "Updated to …" on the first launch of a new version, with the
-    /// summary saved when that version was found. `preview` shows a banner
-    /// with sample text instead, for screenshots and for checking the
-    /// layout without an update feed.
+    /// Opens What's New on the first launch of a new version, with the
+    /// release notes bundled with the app. `preview` shows sample text
+    /// instead, for screenshots and for checking the layout without an
+    /// update feed.
+    ///
+    /// Until 2.2.0 this was a banner that went away by itself after twenty
+    /// seconds. Shown a second after launch, which after an update is often
+    /// while the Mac is still logging in or the user is looking elsewhere
+    /// after the relaunch, it was easy never to see. The window stays until
+    /// it is closed, and the menu row stays until then too.
     private func announceUpdate(preview: String?) {
-        // The banner goes when the version is marked as seen anywhere
-        // (What's New in Settings › About does that too).
+        // The menu row goes when the version is marked as seen.
         state.$justUpdatedToVersion
             .dropFirst()
             .filter { $0 == nil }
@@ -357,10 +367,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
                                                       bundledNotes: UpdateInfo.bundledReleaseNotes()))
             }
         }
-        guard let event else { return }
+        let previewWhatsNew = UserDefaults.standard.bool(forKey: LaunchArgument.previewWhatsNew)
+        guard event != nil || previewWhatsNew else { return }
         // After the menu bar icon is in place, so the banner can sit under it.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
-            self?.updates.handle(event)
+            guard let self else { return }
+            if let event {
+                self.updates.handle(event)
+                if case .launchedUpdated(let info) = event {
+                    // In front once, without taking the keyboard from the
+                    // app the user is in.
+                    self.whatsNewController().show(WhatsNewContent(info: info, mode: .installed), activate: false)
+                }
+            }
+            if previewWhatsNew {
+                self.showWhatsNew()
+            }
         }
     }
 
@@ -511,7 +533,57 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
     }
 
     func showUpdateBanner() {
-        updates.requestBanner()
+        if case .installed = updates.phase {
+            showWhatsNew()
+        } else {
+            updates.requestBanner()
+        }
+    }
+
+    func showWhatsNew() {
+        let info: UpdateInfo
+        if case .installed(let installed) = updates.phase {
+            info = installed
+        } else {
+            info = UpdateInfo.installed(version: AppInfo.version, saved: nil,
+                                        bundledNotes: UpdateInfo.bundledReleaseNotes())
+        }
+        whatsNewController().show(WhatsNewContent(info: info, mode: .installed), activate: true)
+    }
+
+    func showReleaseNotes() {
+        switch updates.phase {
+        case .available(let info):
+            whatsNewController().show(WhatsNewContent(info: info, mode: .available), activate: true)
+        case .ready(let info):
+            whatsNewController().show(WhatsNewContent(info: info, mode: .ready), activate: true)
+        case .none, .downloading, .installed:
+            showWhatsNew()
+        }
+    }
+
+    private func whatsNewController() -> WhatsNewWindowController {
+        if let whatsNew { return whatsNew }
+        let controller = WhatsNewWindowController()
+        controller.onClose = { [weak self] content in
+            guard let self, content.mode == .installed else { return }
+            // Seen: the menu row goes and the version is not announced again.
+            self.settings.lastSeenVersion = AppInfo.version
+            if self.state.justUpdatedToVersion != nil {
+                self.state.justUpdatedToVersion = nil
+            } else if case .installed = self.updates.phase {
+                self.updates.handle(.acknowledged)
+            }
+        }
+        controller.onInstall = { [weak self] mode in
+            switch mode {
+            case .available: self?.updates.showInstaller?()
+            case .ready: self?.updates.installNow?()
+            case .installed: break
+            }
+        }
+        whatsNew = controller
+        return controller
     }
 
     func quit() {

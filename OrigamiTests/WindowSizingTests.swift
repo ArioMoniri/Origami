@@ -382,4 +382,20 @@ final class ExactSizePanelPlacementTests: XCTestCase {
         let origin = ExactSizePanelController.origin(panelSize: panel, anchor: nil, target: nil, screens: [screen])
         XCTAssertEqual(origin, CGPoint(x: 720 - 190, y: 437.5 - 85))
     }
+
+    // MARK: Aspect ratio
+
+    func testUnnamedSizesShowTheirAspectRatio() {
+        XCTAssertEqual(SizePreset(width: 1280, height: 800).aspectRatio, "16:10")
+        XCTAssertEqual(SizePreset(width: 1440, height: 900).aspectRatio, "16:10")
+        XCTAssertEqual(SizePreset(width: 1920, height: 1080).aspectRatio, "16:9")
+        XCTAssertEqual(SizePreset(width: 1366, height: 768).aspectRatio, "16:9")
+        XCTAssertEqual(SizePreset(width: 1024, height: 768).aspectRatio, "4:3")
+        XCTAssertEqual(SizePreset(width: 768, height: 1024).aspectRatio, "3:4")
+        XCTAssertEqual(SizePreset(width: 1080, height: 1920).aspectRatio, "9:16")
+        XCTAssertEqual(SizePreset(width: 800, height: 800).aspectRatio, "1:1")
+        XCTAssertNil(SizePreset(width: 1512, height: 982).aspectRatio, "not close enough to 3:2")
+        XCTAssertNil(SizePreset(width: 390, height: 844).aspectRatio)
+        XCTAssertNil(SizePreset.aspectRatio(width: 0, height: 100))
+    }
 }
