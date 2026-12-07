@@ -29,6 +29,13 @@ final class AppState: ObservableObject {
     @Published var isPracticing = false
     /// Gesture deltas for the onboarding practice sheet. Sent on the main thread.
     let practiceUpdates = PassthroughSubject<GestureUpdate, Never>()
+    /// Settings is recording a keyboard shortcut: the one already set is
+    /// switched off meanwhile, so pressing it again records it instead of
+    /// running it.
+    @Published var isRecordingShortcut = false
+    /// macOS refused the shortcut for "Set exact size" (another app has
+    /// those keys), so pressing it does nothing.
+    @Published var sizeShortcutIsUnavailable = false
     /// The app that was frontmost before the menu opened, for the menu row
     /// that switches Origami off in it (see `IgnoreSuggestion`). `isRegular`
     /// is false for background and menu-bar-only apps.
@@ -58,6 +65,9 @@ protocol AppActions: AnyObject {
     /// Opens the panel for typing a size. `anchor` is what it should appear
     /// under, in screen coordinates; without one it opens over the window.
     func showExactSizePanel(near anchor: CGRect?)
+    /// What the keyboard shortcut does: opens that panel for the window
+    /// under the pointer, or closes it when it is open.
+    func toggleExactSizePanelForShortcut()
     func checkForUpdates()
     /// `false` in builds with no update feed configured (local and CI builds).
     var canCheckForUpdates: Bool { get }

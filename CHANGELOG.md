@@ -23,6 +23,18 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Window titles, app names, typed text and finger positions are never
   recorded. [PRIVACY.md](PRIVACY.md) says exactly what is stored and where.
 - The bug report form asks for the diagnostics and the crash report.
+- **Exact size shortcut**: a keyboard shortcut of your choice opens the
+  **Set Exact Size** panel from any app. Record it in Settings › Gestures ›
+  Window sizes: click the field and press the keys, with at least one of ⌃, ⌥
+  or ⌘ (⌃⌥⌘S is offered with one click). Pressing it opens the panel for the
+  window under the pointer, or else for the front window of the app you are
+  in, filled with that window's size; type, press Return, and the keyboard is
+  back where it was. Pressing it again closes the panel. No shortcut is set
+  until you record one. Settings warns when the keys are ones macOS or most
+  apps already use, such as ⌘Q, or when another app holds them. The shortcut
+  is shown beside **Custom Size…** in the menu.
+- Shortcuts action **Set Window Size** (macOS 13 or later), with a width and a
+  height.
 
 ## [2.1.2] - 2026-12-07
 

@@ -16,6 +16,7 @@ them next to the control.
 - [Three-finger swipes](#three-finger-swipes)
 - [Use with a mouse](#use-with-a-mouse)
 - [Set exact size](#set-exact-size)
+- [Exact size shortcut](#exact-size-shortcut)
 - [Ignored apps](#ignored-apps)
 - [Gesture indicator](#gesture-indicator)
 - [Bring window to front](#bring-window-to-front)
@@ -132,6 +133,48 @@ of the app you were in.
   Settings › Gestures › Window sizes, where sizes can be named, removed and
   added by typing, for example, `1280 × 800` or `1280x800`.
 
+## Exact size shortcut
+
+*Settings › Gestures › Window sizes › Exact size shortcut*
+
+A keyboard shortcut of your own that opens the **Set Exact Size** panel from
+any app. None is set until you record one.
+
+To record it:
+
+1. Click the field beside **Exact size shortcut** (it says **Record
+   Shortcut**), or reach it with Tab and press Space.
+2. Press the keys: one key together with at least one of ⌃, ⌥ or ⌘. Esc
+   cancels, and Delete removes the shortcut. **Use ⌃⌥⌘S** sets the suggested
+   one with a click.
+
+To use it:
+
+1. Point at a window and press the shortcut. The panel opens over the top of
+   that window with its width and height filled in.
+2. Type a width, press Tab, type a height, and press Return. The keyboard goes
+   back to the app you were in.
+3. Esc, or the shortcut again, closes the panel without changing anything.
+
+- With no window under the pointer (the desktop, the menu bar, an
+  [ignored app](#ignored-apps), a full-screen window), the panel is for the
+  front window of the app you are in.
+- While Origami is paused, or before it has
+  [Accessibility access](#accessibility-access), the panel opens only to say
+  so.
+- A key alone, or with only ⇧, cannot be a shortcut: you would type it by
+  accident. The keys you hold for gestures need another key added.
+- Settings warns, in orange, when the keys already do something in macOS or in
+  most apps (⌘Q, ⌘W, ⌘Tab, ⌘Space, ⌃ with an arrow key and the like): as
+  Origami's shortcut they would stop doing that everywhere. It also says so
+  when macOS does not accept the keys because another app holds them.
+- The clear button (✕) removes the shortcut. Once set, it is shown beside
+  **Custom Size…** in the menu, and in the tooltip of the size you can click
+  after a resize.
+
+On macOS 13 or later the Shortcuts app also has **Set Window Size**, with a
+width and a height, which acts like a size chosen from the menu.
+
 ## Ignored apps
 
 *Settings › Gestures › Ignored apps*
@@ -238,7 +281,9 @@ Origami has no Dock icon. Its menu, at the right of the menu bar, shows:
 - whether Origami is on and which keys to hold;
 - **Pause Origami**, to switch it off until you resume (hold ⌥ for **Pause for
   1 Hour**);
-- **Resize Window To**, see [Set exact size](#set-exact-size);
+- **Resize Window To**, see [Set exact size](#set-exact-size); your
+  [shortcut](#exact-size-shortcut), if you have recorded one, is shown beside
+  **Custom Size…**;
 - **How It Works**, the practice sheet;
 - **Settings…**
 

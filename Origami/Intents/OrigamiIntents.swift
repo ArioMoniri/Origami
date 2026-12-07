@@ -78,3 +78,46 @@ struct GetOrigamiStatusIntent: AppIntent {
         return .result(value: status, dialog: IntentDialog(status.spokenSummary))
     }
 }
+
+/// Why "Set Window Size" could not do it, as Shortcuts shows it.
+@available(macOS 13.0, *)
+struct SetWindowSizeFailure: Error, CustomLocalizedStringResourceConvertible {
+    let reason: OrigamiControl.SizeFailure
+
+    var localizedStringResource: LocalizedStringResource {
+        switch reason {
+        case .needsAccess:
+            return "Origami needs Accessibility access."
+        case .tooSmall:
+            return "The smallest size is \(Int(ExactSize.minimum.width)) × \(Int(ExactSize.minimum.height))."
+        case .noWindow:
+            return "There is no window to resize."
+        }
+    }
+}
+
+@available(macOS 13.0, *)
+struct SetWindowSizeIntent: AppIntent {
+    static let title: LocalizedStringResource = "Set Window Size"
+    static let description: IntentDescription? = IntentDescription("Gives a window a width and a height in points: the window Origami last moved or resized, or else the front window of the app in front.")
+    static let openAppWhenRun: Bool = false
+
+    @Parameter(title: "Width")
+    var width: Int
+
+    @Parameter(title: "Height")
+    var height: Int
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        let result: Result<CGSize, OrigamiControl.SizeFailure> = await withCheckedContinuation { continuation in
+            OrigamiControl.shared.setWindowSize(width: width, height: height) { result in
+                continuation.resume(returning: result)
+            }
+        }
+        if case .failure(let reason) = result {
+            throw SetWindowSizeFailure(reason: reason)
+        }
+        return .result()
+    }
+}

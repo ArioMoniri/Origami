@@ -49,6 +49,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         env.settings.$isPaused.sink { _ in refresh() }.store(in: &cancellables)
         env.settings.$modifiers.sink { _ in refresh() }.store(in: &cancellables)
         env.settings.$excludedBundleIDs.sink { _ in refresh() }.store(in: &cancellables)
+        env.settings.$sizeShortcut.sink { _ in refresh() }.store(in: &cancellables)
         env.permissions.$isTrusted.sink { _ in refresh() }.store(in: &cancellables)
         env.state.$justUpdatedToVersion.sink { _ in refresh() }.store(in: &cancellables)
         env.updates.$phase.sink { _ in refresh() }.store(in: &cancellables)
@@ -273,7 +274,14 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if !env.settings.sizePresets.isEmpty {
             submenu.addItem(NSMenuItem.separator())
         }
-        submenu.addItem(actionItem(String(localized: "Custom Size…"), #selector(showExactSize(_:))))
+        let custom = actionItem(String(localized: "Custom Size…"), #selector(showExactSize(_:)))
+        // The user's shortcut for this, shown the way menus show one.
+        if let shortcut = env.settings.sizeShortcut,
+           let key = shortcut.menuKeyEquivalent(translator: { KeyboardLayout.character(forKeyCode: $0) }) {
+            custom.keyEquivalent = key
+            custom.keyEquivalentModifierMask = shortcut.modifiers.eventFlags
+        }
+        submenu.addItem(custom)
 
         let item = NSMenuItem(title: String(localized: "Resize Window To"), action: nil, keyEquivalent: "")
         item.submenu = submenu

@@ -253,6 +253,36 @@ final class WindowMover: WindowMoving {
         }
     }
 
+    /// Makes the window the keyboard shortcut is for the one a typed size
+    /// goes to: the window under `point` (Accessibility coordinates) when
+    /// Origami may act on it, or else the front window of the app with
+    /// `frontmostPID`. See `ExactSize.shortcutTarget`. With neither there is
+    /// no target, whatever was touched before. Calls back on the mover's
+    /// queue.
+    func retargetSizing(at point: CGPoint?,
+                        frontmostPID: pid_t?,
+                        excluding excludedBundleIDs: Set<String>,
+                        completion: @escaping () -> Void) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            let under = point
+                .flatMap { AXWindow.window(at: $0,
+                                           excluding: excludedBundleIDs,
+                                           screens: self.screens,
+                                           stage: StageManagerState.current()) }
+                .flatMap { $0.isUsableForSizing ? $0 : nil }
+            let front = under == nil
+                ? frontmostPID.flatMap { AXWindow.frontWindow(ofApplication: $0, excluding: excludedBundleIDs) }
+                : nil
+            switch ExactSize.shortcutTarget(pointerIsUsable: under != nil, frontmostIsUsable: front != nil) {
+            case .some(.underPointer): self.lastWindow = under
+            case .some(.frontmost): self.lastWindow = front
+            case .none: self.lastWindow = nil
+            }
+            completion()
+        }
+    }
+
     /// Gives that window `size`, keeping its top-left corner where it is and
     /// the whole window on its screen. Calls back, on the mover's queue,
     /// with the frame the window really has afterwards: an app may refuse a

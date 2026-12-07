@@ -66,6 +66,136 @@
         }
       }
     },
+    "%@ alone starts Origami's gestures. Add a key." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Shown when only the keys that arm Origami are held. %@ is the key glyphs, for example ⌥⌘.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ وحده يبدأ إيماءات Origami. أضف مفتاحًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ allein startet die Gesten von Origami. Füge eine Taste hinzu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ alone starts Origami's gestures. Add a key."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ por sí solo inicia los gestos de Origami. Añade una tecla."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ به‌تنهایی حرکت‌های Origami را شروع می‌کند. یک کلید اضافه کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ seul lance les gestes d’Origami. Ajoutez une touche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ da solo avvia i gesti di Origami. Aggiungi un tasto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@だけではOrigamiのジェスチャが始まります。キーを1つ追加してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tek başına Origami hareketlerini başlatır. Bir tuş ekleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单独按 %@ 会启动 Origami 的手势。请再加一个按键。"
+          }
+        }
+      }
+    },
+    "%@ already does something in macOS or in most apps. As this shortcut it would stop doing that." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Warning for a shortcut such as ⌘Q. %@ is the shortcut.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ له وظيفة بالفعل في macOS أو في معظم التطبيقات. إذا استُخدم لهذا الاختصار فسيتوقف عن أدائها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat in macOS oder in den meisten Apps schon eine Funktion. Als dieser Kurzbefehl würde er sie verlieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ already does something in macOS or in most apps. As this shortcut it would stop doing that."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ya hace algo en macOS o en la mayoría de las apps. Como este atajo dejaría de hacerlo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁦%@⁩ در macOS یا بیشتر برنامه‌ها کار دیگری انجام می‌دهد. اگر این میان‌بر شود، دیگر آن کار را نمی‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a déjà une fonction dans macOS ou dans la plupart des apps. Utilisé ici, il ne la remplirait plus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ha già una funzione in macOS o nella maggior parte delle app. Come questa abbreviazione smetterebbe di svolgerla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@はmacOSやほとんどのアプリですでに使われています。このショートカットにすると、その働きをしなくなります。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ macOS’te veya çoğu uygulamada zaten bir iş görüyor. Bu kestirme olarak kullanılırsa o işi artık yapmaz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 在 macOS 或大多数 App 中已有用途。设为此快捷键后，原有功能将失效。"
+          }
+        }
+      }
+    },
     "A crash report was saved on this Mac. Nothing is sent unless you report it yourself." : {
       "comment" : "Line under the title of the crash report banner.",
       "localizations" : {
@@ -2146,6 +2276,71 @@
         }
       }
     },
+    "Clear shortcut" : {
+      "comment" : "Settings › Gestures: button that removes the recorded keyboard shortcut. Tooltip and VoiceOver label.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح الاختصار"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear shortcut"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar atajo"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاک کردن میان‌بر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le raccourci"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi abbreviazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットを消去"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kestirmeyi sil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除快捷键"
+          }
+        }
+      }
+    },
     "Click the add button (+) and choose Origami. If it is not listed, drag it in from Finder." : {
       "comment" : "Manual step 2 on macOS 27.3 and later.",
       "localizations" : {
@@ -2337,6 +2532,266 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按按键来选择启动 Origami 的按键，至少需要两个。"
+          }
+        }
+      }
+    },
+    "Click the shortcut and press the keys you want, with at least one of Control, Option or Command." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر على الاختصار واضغط على المفاتيح التي تريدها، مع واحد على الأقل من Control أو Option أو Command."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf den Kurzbefehl und drücke die gewünschten Tasten, mit mindestens einer von Control, Wahltaste oder Befehlstaste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the shortcut and press the keys you want, with at least one of Control, Option or Command."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en el atajo y pulsa las teclas que quieras, con al menos una de Control, Opción o Comando."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "روی میان‌بر کلیک کنید و کلیدهای دلخواه را بزنید؛ دست‌کم یکی از Control،‏ Option یا Command لازم است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur le raccourci et appuyez sur les touches voulues, avec au moins Contrôle, Option ou Commande."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic sull’abbreviazione e premi i tasti che vuoi, con almeno uno tra Controllo, Opzione e Comando."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットをクリックして、使いたいキーを押します。コントロール、オプション、コマンドのいずれかが必要です。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kestirmeye tıklayın ve istediğiniz tuşlara basın; Kontrol, Option veya Komut tuşlarından en az biri gerekir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按快捷键，然后按下想用的按键，其中至少包含 Control、Option 或 Command 之一。"
+          }
+        }
+      }
+    },
+    "Click to type a size, or press %@ at any time." : {
+      "comment" : "Tooltip of the size shown after a resize, while it can be clicked. %@ is the keyboard shortcut, for example ⌃⌥⌘S.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر لكتابة حجم، أو اضغط على ⁦%@⁩ في أي وقت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicken, um eine Größe einzugeben, oder jederzeit %@ drücken."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click to type a size, or press %@ at any time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic para escribir un tamaño, o pulsa %@ en cualquier momento."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای وارد کردن اندازه کلیک کنید، یا هر وقت خواستید ⁦%@⁩ را بزنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez pour saisir une taille, ou appuyez sur %@ à tout moment."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic per digitare una dimensione, o premi %@ in qualsiasi momento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックしてサイズを入力します。いつでも%@を押して入力することもできます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyut yazmak için tıklayın veya istediğiniz zaman %@ tuşlarına basın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以输入大小，或随时按下 %@。"
+          }
+        }
+      }
+    },
+    "Click to type a size." : {
+      "comment" : "Tooltip of the size shown after a resize, while it can be clicked.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر لكتابة حجم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicken, um eine Größe einzugeben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click to type a size."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic para escribir un tamaño."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای وارد کردن اندازه کلیک کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez pour saisir une taille."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic per digitare una dimensione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックしてサイズを入力します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyut yazmak için tıklayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以输入大小。"
+          }
+        }
+      }
+    },
+    "Click, then press the keys for the shortcut." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Tooltip.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر ثم اضغط على مفاتيح الاختصار."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke und drücke dann die Tasten für den Kurzbefehl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click, then press the keys for the shortcut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic y pulsa las teclas del atajo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلیک کنید، سپس کلیدهای میان‌بر را بزنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez, puis appuyez sur les touches du raccourci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic, poi premi i tasti dell’abbreviazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックしてから、ショートカットのキーを押します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tıklayın, sonra kestirmenin tuşlarına basın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按，然后按下快捷键的按键。"
           }
         }
       }
@@ -2991,6 +3446,71 @@
         }
       }
     },
+    "Delete" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückschritt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suprimir"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suppr"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デリート"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
     "Delete All" : {
       "comment" : "Settings › General › Diagnostics: delete every kept crash report and the list of recent events.",
       "localizations" : {
@@ -3251,6 +3771,71 @@
         }
       }
     },
+    "Down Arrow" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سهم للأسفل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abwärtspfeil"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Down Arrow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flecha abajo"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیکان پایین"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flèche bas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freccia giù"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下矢印"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aşağı Ok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下箭头"
+          }
+        }
+      }
+    },
     "Downloaded. It will be installed when you quit Origami." : {
       "comment" : "Line under the title of the update banner when the update is already downloaded.",
       "localizations" : {
@@ -3446,6 +4031,71 @@
         }
       }
     },
+    "End" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エンド"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End"
+          }
+        }
+      }
+    },
     "Enter a width and a height as numbers." : {
       "comment" : "Shown under the size fields when one is empty or not a number.",
       "localizations" : {
@@ -3507,6 +4157,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请用数字输入宽度和高度。"
+          }
+        }
+      }
+    },
+    "Escape" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échap"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esc"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エスケープ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esc"
+          }
+        }
+      }
+    },
+    "Exact size shortcut" : {
+      "comment" : "Settings › Gestures: label of the keyboard shortcut that opens the panel for typing a window size. Also the title of its guide.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختصار الحجم الدقيق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl für genaue Größe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exact size shortcut"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atajo de tamaño exacto"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میان‌بر اندازهٔ دقیق"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourci de taille exacte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbreviazione per dimensione esatta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正確なサイズのショートカット"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam boyut kestirmesi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "精确大小快捷键"
           }
         }
       }
@@ -3767,6 +4547,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "清除列表中 Origami 的条目以及原版 Origami 留下的条目，让 macOS 重新询问并添加此副本。"
+          }
+        }
+      }
+    },
+    "Forward Delete" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف للأمام"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward Delete"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suprimir hacia delante"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف رو به جلو"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suppr avant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canc"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前方デリート"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İleri Sil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向前删除"
           }
         }
       }
@@ -4157,6 +5002,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "获取 Origami 状态"
+          }
+        }
+      }
+    },
+    "Gives a window a width and a height in points: the window Origami last moved or resized, or else the front window of the app in front." : {
+      "comment" : "Description of the Shortcuts action Set Window Size.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعطي نافذة عرضًا وارتفاعًا بالنقاط: آخر نافذة حرّكها Origami أو غيّر حجمها، وإلا فالنافذة الأمامية للتطبيق الأمامي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt einem Fenster eine Breite und Höhe in Punkt: dem Fenster, das Origami zuletzt bewegt oder in der Größe geändert hat, sonst dem vordersten Fenster der aktiven App."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gives a window a width and a height in points: the window Origami last moved or resized, or else the front window of the app in front."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da a una ventana una anchura y una altura en puntos: la última ventana que Origami movió o redimensionó o, si no, la ventana frontal de la app activa."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به یک پنجره پهنا و بلندایی بر حسب نقطه می‌دهد: آخرین پنجره‌ای که Origami جابه‌جا کرده یا اندازه‌اش را تغییر داده، وگرنه جلوترین پنجرهٔ برنامهٔ جلویی."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donne à une fenêtre une largeur et une hauteur en points : la dernière fenêtre déplacée ou redimensionnée par Origami, sinon la fenêtre au premier plan de l’app active."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assegna a una finestra larghezza e altezza in punti: l’ultima finestra spostata o ridimensionata da Origami, altrimenti la finestra in primo piano dell’app attiva."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウに幅と高さをポイント単位で設定します。対象は、Origamiが最後に移動またはサイズ変更したウインドウ、なければ最前面のアプリの最前面のウインドウです。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir pencereye nokta olarak genişlik ve yükseklik verir: Origami’nin en son taşıdığı veya boyutlandırdığı pencere, yoksa öndeki uygulamanın öndeki penceresi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以点为单位为窗口设定宽度和高度：对象是 Origami 上次移动或调整过的窗口，否则是最前面的 App 的最前面窗口。"
           }
         }
       }
@@ -5461,6 +6371,71 @@
         }
       }
     },
+    "Home" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pos1"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Début"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホーム"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        }
+      }
+    },
     "How %@ works" : {
       "comment" : "VoiceOver label and tooltip of the info button beside a setting. %@ is the setting's name.",
       "localizations" : {
@@ -5847,6 +6822,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在系统设置中打开“隐私与安全性”，然后打开“系统与 App 保护覆盖”。"
+          }
+        }
+      }
+    },
+    "In any app, point at a window and press the shortcut. The panel opens with that window's size." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في أي تطبيق، ضع المؤشر فوق نافذة واضغط على الاختصار. تُفتح اللوحة بحجم تلك النافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeige in einer beliebigen App auf ein Fenster und drücke den Kurzbefehl. Das Fenster zur Eingabe öffnet sich mit dessen Größe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In any app, point at a window and press the shortcut. The panel opens with that window's size."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En cualquier app, sitúa el puntero sobre una ventana y pulsa el atajo. El panel se abre con el tamaño de esa ventana."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در هر برنامه‌ای نشانگر را روی پنجره‌ای ببرید و میان‌بر را بزنید. پنل با اندازهٔ همان پنجره باز می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans n’importe quelle app, placez le pointeur sur une fenêtre et appuyez sur le raccourci. Le panneau s’ouvre avec la taille de cette fenêtre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In qualsiasi app, porta il puntatore su una finestra e premi l’abbreviazione. Il pannello si apre con la dimensione di quella finestra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのアプリでも、ポインタをウインドウに合わせてショートカットを押します。そのウインドウのサイズが入ったパネルが開きます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herhangi bir uygulamada imleci bir pencerenin üzerine getirip kestirmeye basın. Panel o pencerenin boyutuyla açılır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在任何 App 中，将指针移到窗口上并按下快捷键。面板会打开并显示该窗口的大小。"
+          }
+        }
+      }
+    },
+    "Include Control, Option or Command." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Shown when a key was pressed without one of these modifier keys.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف Control أو Option أو Command."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control, Wahltaste oder Befehlstaste muss dabei sein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include Control, Option or Command."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluye Control, Opción o Comando."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یکی از Control،‏ Option یا Command را هم نگه دارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez Contrôle, Option ou Commande."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Includi Controllo, Opzione o Comando."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コントロール、オプション、コマンドのいずれかを含めてください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrol, Option veya Komut tuşlarından birini ekleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请包含 Control、Option 或 Command。"
           }
         }
       }
@@ -6302,6 +7407,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "稍后"
+          }
+        }
+      }
+    },
+    "Left Arrow" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سهم لليسار"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkspfeil"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left Arrow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flecha izquierda"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیکان چپ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flèche gauche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freccia sinistra"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左矢印"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol Ok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左箭头"
           }
         }
       }
@@ -7342,6 +8512,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "以后"
+          }
+        }
+      }
+    },
+    "Not set" : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. VoiceOver value when there is no shortcut.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير معيّن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht festgelegt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin definir"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنظیم نشده"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non défini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non impostata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未設定"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlanmadı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未设定"
           }
         }
       }
@@ -8707,6 +9942,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "登录时打开"
+          }
+        }
+      }
+    },
+    "Opens the panel for typing a size, from any app. Not set yet." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Caption when there is no shortcut.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح لوحة كتابة الحجم من أي تطبيق. لم يُعيَّن بعد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet das Fenster zum Eingeben einer Größe, aus jeder App. Noch nicht festgelegt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the panel for typing a size, from any app. Not set yet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el panel para escribir un tamaño, desde cualquier app. Aún sin definir."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پنل وارد کردن اندازه را از هر برنامه‌ای باز می‌کند. هنوز تنظیم نشده است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le panneau de saisie d’une taille, depuis n’importe quelle app. Pas encore défini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre il pannello per digitare una dimensione, da qualsiasi app. Non ancora impostata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのアプリからでも、サイズを入力するパネルを開きます。まだ設定されていません。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyut yazma panelini herhangi bir uygulamadan açar. Henüz ayarlanmadı."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在任何 App 中打开输入大小的面板。尚未设定。"
           }
         }
       }
@@ -10401,6 +11701,136 @@
         }
       }
     },
+    "Page Down" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Down"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild ab"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Down"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página siguiente"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Down"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page suivante"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina giù"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ページダウン"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Down"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Down"
+          }
+        }
+      }
+    },
+    "Page Up" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Up"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild auf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página anterior"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Up"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page précédente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina su"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ページアップ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Up"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page Up"
+          }
+        }
+      }
+    },
     "Pause Origami" : {
       "comment" : "Menu item and Shortcuts action.",
       "localizations" : {
@@ -11051,6 +12481,201 @@
         }
       }
     },
+    "Press %@ in any app to type a size for the window under the pointer." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Caption when a shortcut is set. %@ is the shortcut, for example ⌃⌥⌘S.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على ⁦%@⁩ في أي تطبيق لكتابة حجم للنافذة التي تحت المؤشر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke %@ in einer beliebigen App, um eine Größe für das Fenster unter dem Zeiger einzugeben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press %@ in any app to type a size for the window under the pointer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa %@ en cualquier app para escribir un tamaño para la ventana bajo el puntero."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در هر برنامه‌ای ⁦%@⁩ را بزنید تا برای پنجرهٔ زیر نشانگر اندازه وارد کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur %@ dans n’importe quelle app pour saisir une taille pour la fenêtre sous le pointeur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi %@ in qualsiasi app per digitare una dimensione per la finestra sotto il puntatore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのアプリでも%@を押すと、ポインタの下のウインドウのサイズを入力できます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmlecin altındaki pencereye boyut yazmak için herhangi bir uygulamada %@ tuşlarına basın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在任何 App 中按下 %@，即可为指针下方的窗口输入大小。"
+          }
+        }
+      }
+    },
+    "Press shortcut…" : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Shown in it while it waits for keys.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط الاختصار…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl drücken …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press shortcut…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa el atajo…"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میان‌بر را بزنید…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez le raccourci…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi l’abbreviazione…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットを押す…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kestirmeye basın…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按下快捷键…"
+          }
+        }
+      }
+    },
+    "Press the keys for the shortcut. Esc cancels, Delete removes it." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Caption while it waits for keys.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على مفاتيح الاختصار. Esc يلغي و Delete يمسحه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke die Tasten für den Kurzbefehl. Esc bricht ab, die Rückschritttaste entfernt ihn."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the keys for the shortcut. Esc cancels, Delete removes it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa las teclas del atajo. Esc cancela, Suprimir lo borra."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلیدهای میان‌بر را بزنید. Esc لغو می‌کند و Delete آن را پاک می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur les touches du raccourci. Échap annule, Suppr le supprime."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi i tasti dell’abbreviazione. Esc annulla, Elimina la rimuove."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットのキーを押します。Escでキャンセル、Deleteで消去します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kestirmenin tuşlarına basın. Esc vazgeçer, Sil kestirmeyi kaldırır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按下快捷键的按键。Esc 取消，Delete 清除。"
+          }
+        }
+      }
+    },
     "Press the left mouse button on any window and drag: the window moves." : {
       "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
       "localizations" : {
@@ -11372,6 +12997,201 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手势开始时，将指针下方的窗口置于最前。"
+          }
+        }
+      }
+    },
+    "Record Shortcut" : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Shown in it when no shortcut is set.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل اختصار"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl aufzeichnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record Shortcut"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grabar atajo"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضبط میان‌بر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer un raccourci"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra abbreviazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットを記録"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kestirme Kaydet"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录制快捷键"
+          }
+        }
+      }
+    },
+    "Recording" : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. VoiceOver value while it waits for keys.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التسجيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufzeichnung läuft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grabando"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در حال ضبط"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrement en cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrazione in corso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録中"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydediliyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在录制"
+          }
+        }
+      }
+    },
+    "Records a new shortcut." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. VoiceOver hint.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسجّل اختصارًا جديدًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeichnet einen neuen Kurzbefehl auf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records a new shortcut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graba un atajo nuevo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میان‌بر تازه‌ای ضبط می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre un nouveau raccourci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra una nuova abbreviazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいショートカットを記録します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bir kestirme kaydeder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录制新的快捷键。"
           }
         }
       }
@@ -12481,6 +14301,71 @@
         }
       }
     },
+    "Return" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeilenschalter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retorno"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リターン"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return"
+          }
+        }
+      }
+    },
     "Reveal Origami in Finder" : {
       "comment" : "Button and menu item. Shows the app in a Finder window.",
       "localizations" : {
@@ -12542,6 +14427,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在访达中显示 Origami"
+          }
+        }
+      }
+    },
+    "Right Arrow" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سهم لليمين"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtspfeil"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right Arrow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flecha derecha"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیکان راست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flèche droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freccia destra"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右矢印"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağ Ok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右箭头"
           }
         }
       }
@@ -12672,6 +14622,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设定精确大小"
+          }
+        }
+      }
+    },
+    "Set Window Size" : {
+      "comment" : "Shortcuts action.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعيين حجم النافذة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenstergröße festlegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Window Size"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir tamaño de ventana"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعیین اندازهٔ پنجره"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définir la taille de la fenêtre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta dimensione finestra"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウサイズを設定"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencere Boyutunu Ayarla"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设定窗口大小"
           }
         }
       }
@@ -13326,6 +15341,71 @@
         }
       }
     },
+    "Space" : {
+      "comment" : "Name of the space bar in a keyboard shortcut, shown after the modifier glyphs, for example ⌃⌥ Space.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leertaste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スペース"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boşluk"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空格"
+          }
+        }
+      }
+    },
     "Speed" : {
       "comment" : "Section title.",
       "localizations" : {
@@ -13777,6 +15857,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只有按住按键时轻扫才有效，因此系统的三指手势照常工作。"
+          }
+        }
+      }
+    },
+    "Tab" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabulator"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabulador"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabulation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabulatore"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タブ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tab"
           }
         }
       }
@@ -15081,6 +17226,71 @@
         }
       }
     },
+    "Type a width and a height and press Return. Esc, or the shortcut again, closes the panel." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب العرض والارتفاع ثم اضغط Return. يغلق Esc أو الضغط على الاختصار مرة أخرى اللوحة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib Breite und Höhe ein und drücke den Zeilenschalter. Esc oder erneut der Kurzbefehl schließt das Fenster."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type a width and a height and press Return. Esc, or the shortcut again, closes the panel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe una anchura y una altura y pulsa Retorno. Esc, o el atajo otra vez, cierra el panel."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پهنا و بلندا را وارد کنید و Return را بزنید. Esc یا زدن دوبارهٔ میان‌بر پنل را می‌بندد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez une largeur et une hauteur, puis appuyez sur Retour. Échap, ou de nouveau le raccourci, ferme le panneau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digita larghezza e altezza e premi Invio. Esc, o di nuovo l’abbreviazione, chiude il pannello."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "幅と高さを入力してReturnキーを押します。Esc、またはもう一度ショートカットを押すとパネルが閉じます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genişliği ve yüksekliği yazıp Return’e basın. Esc veya kestirmeye yeniden basmak paneli kapatır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入宽度和高度，然后按下 Return 键。按 Esc 或再按一次快捷键可关闭面板。"
+          }
+        }
+      }
+    },
     "Type a width and a height in points, or click one of these sizes, and press Return." : {
       "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
       "localizations" : {
@@ -15142,6 +17352,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "以点为单位输入宽度和高度，或点按这些大小之一，然后按下 Return 键。"
+          }
+        }
+      }
+    },
+    "Up Arrow" : {
+      "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سهم للأعلى"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufwärtspfeil"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up Arrow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flecha arriba"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیکان بالا"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flèche haut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freccia su"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上矢印"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yukarı Ok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上箭头"
           }
         }
       }
@@ -15402,6 +17677,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新"
+          }
+        }
+      }
+    },
+    "Use %@" : {
+      "comment" : "Settings › Gestures: link that sets the suggested keyboard shortcut. %@ is the shortcut, for example ⌃⌥⌘S.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام ⁦%@⁩"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استفاده از ⁦%@⁩"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を使う"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kullan"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 %@"
           }
         }
       }
@@ -16251,6 +18591,71 @@
         }
       }
     },
+    "With no window under the pointer, the size goes to the front window of the app you are in. The clear button (✕) removes the shortcut." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا لم تكن هناك نافذة تحت المؤشر، يُطبَّق الحجم على النافذة الأمامية للتطبيق الذي تستخدمه. يزيل زر المسح (✕) الاختصار."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist kein Fenster unter dem Zeiger, gilt die Größe für das vorderste Fenster der App, in der du bist. Die Taste zum Entfernen (✕) löscht den Kurzbefehl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With no window under the pointer, the size goes to the front window of the app you are in. The clear button (✕) removes the shortcut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si no hay ninguna ventana bajo el puntero, el tamaño se aplica a la ventana frontal de la app en la que estás. El botón de borrar (✕) elimina el atajo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر پنجره‌ای زیر نشانگر نباشد، اندازه به جلوترین پنجرهٔ برنامه‌ای که در آن هستید داده می‌شود. دکمهٔ پاک کردن (✕) میان‌بر را برمی‌دارد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans fenêtre sous le pointeur, la taille s’applique à la fenêtre au premier plan de l’app où vous êtes. Le bouton d’effacement (✕) supprime le raccourci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza una finestra sotto il puntatore, la dimensione va alla finestra in primo piano dell’app in cui ti trovi. Il pulsante di rimozione (✕) elimina l’abbreviazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ポインタの下にウインドウがないときは、使用中のアプリの最前面のウインドウにサイズが適用されます。消去ボタン（✕）でショートカットを取り消せます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmlecin altında pencere yoksa boyut, bulunduğunuz uygulamanın öndeki penceresine uygulanır. Silme düğmesi (✕) kestirmeyi kaldırır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指针下方没有窗口时，大小会应用于当前 App 最前面的窗口。清除按钮（✕）可移除快捷键。"
+          }
+        }
+      }
+    },
     "Wrote the original Origami, which this app continues." : {
       "comment" : "Credit for Kenty Wang.",
       "localizations" : {
@@ -16442,6 +18847,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任何 App 要移动或调整其他 App 的窗口，macOS 都会要求辅助功能权限。Origami 仅将其用于此目的。"
+          }
+        }
+      }
+    },
+    "macOS did not accept %@, usually because another app uses it. Choose another shortcut." : {
+      "comment" : "Settings › Gestures: the control that records the keyboard shortcut for Set exact size. Warning when the shortcut could not be registered. %@ is the shortcut, for example ⌃⌥⌘S.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يقبل macOS الاختصار ⁦%@⁩، غالبًا لأن تطبيقًا آخر يستخدمه. اختر اختصارًا آخر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS hat %@ nicht angenommen, meist weil eine andere App ihn verwendet. Wähle einen anderen Kurzbefehl."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS did not accept %@, usually because another app uses it. Choose another shortcut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS no ha aceptado %@, normalmente porque otra app lo usa. Elige otro atajo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS میان‌بر ⁦%@⁩ را نپذیرفت؛ معمولاً چون برنامهٔ دیگری از آن استفاده می‌کند. میان‌بر دیگری انتخاب کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS n’a pas accepté %@, en général parce qu’une autre app l’utilise. Choisissez un autre raccourci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS non ha accettato %@, di solito perché lo usa un’altra app. Scegli un’altra abbreviazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSが%@を受け付けませんでした。多くの場合、ほかのアプリが使っています。別のショートカットを選んでください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS %@ kestirmesini kabul etmedi; genellikle başka bir uygulama kullanıyordur. Başka bir kestirme seçin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 未接受 %@，通常是因为其他 App 正在使用。请选择其他快捷键。"
           }
         }
       }

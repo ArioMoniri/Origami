@@ -74,6 +74,7 @@ final class AppSettings: ObservableObject {
         static let mouseFallback = "mouseFallback"
         static let excludedBundleIDs = "excludedBundleIDs"
         static let sizePresets = "sizePresets"
+        static let sizeShortcut = "sizeShortcut"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let isPaused = "isPaused"
         static let lastSeenVersion = "lastSeenVersion"
@@ -130,6 +131,17 @@ final class AppSettings: ObservableObject {
     @Published var sizePresets: [SizePreset] {
         didSet { defaults.set(SizePreset.encode(sizePresets), forKey: Key.sizePresets) }
     }
+    /// The keyboard shortcut that opens "Set exact size", if the user has
+    /// recorded one. There is none by default, and then nothing is stored.
+    @Published var sizeShortcut: KeyShortcut? {
+        didSet {
+            if let data = sizeShortcut?.stored() {
+                defaults.set(data, forKey: Key.sizeShortcut)
+            } else {
+                defaults.removeObject(forKey: Key.sizeShortcut)
+            }
+        }
+    }
     @Published var hasCompletedOnboarding: Bool { didSet { defaults.set(hasCompletedOnboarding, forKey: Key.hasCompletedOnboarding) } }
     @Published var isPaused: Bool { didSet { defaults.set(isPaused, forKey: Key.isPaused) } }
     /// The version whose "what's new" note the user has already seen.
@@ -162,6 +174,7 @@ final class AppSettings: ObservableObject {
         mouseFallback = defaults.bool(forKey: Key.mouseFallback)
         excludedBundleIDs = defaults.stringArray(forKey: Key.excludedBundleIDs) ?? []
         sizePresets = SizePreset.decode(defaults.object(forKey: Key.sizePresets)) ?? SizePreset.defaults
+        sizeShortcut = KeyShortcut.decode(defaults.object(forKey: Key.sizeShortcut))
         hasCompletedOnboarding = defaults.bool(forKey: Key.hasCompletedOnboarding)
         isPaused = defaults.bool(forKey: Key.isPaused)
         lastSeenVersion = defaults.string(forKey: Key.lastSeenVersion) ?? ""

@@ -12,7 +12,7 @@ struct SettingHelp: Equatable {
     /// The settings that have a guide.
     enum Topic: String, CaseIterable {
         case keys, speed, snapToEdges, singleAxis, swipes, mouse, ignoredApps
-        case indicator, bringToFront, haptics, exactSize, updates, diagnostics
+        case indicator, bringToFront, haptics, exactSize, updates, diagnostics, sizeShortcut
     }
 
     /// What the drawing shows: how the gesture is made, and what it does.
@@ -144,6 +144,17 @@ struct SettingHelp: Equatable {
                     String(localized: "Or choose a size from Resize Window To in the Origami menu."),
                 ],
                 note: String(localized: "If the app does not allow that size, Origami shows the size it accepted."))
+        case .sizeShortcut:
+            return SettingHelp(
+                topic: topic,
+                title: String(localized: "Exact size shortcut"),
+                picture: .symbol("keyboard"),
+                steps: [
+                    String(localized: "Click the shortcut and press the keys you want, with at least one of Control, Option or Command."),
+                    String(localized: "In any app, point at a window and press the shortcut. The panel opens with that window's size."),
+                    String(localized: "Type a width and a height and press Return. Esc, or the shortcut again, closes the panel."),
+                ],
+                note: String(localized: "With no window under the pointer, the size goes to the front window of the app you are in. The clear button (✕) removes the shortcut."))
         case .updates:
             return SettingHelp(
                 topic: topic,
