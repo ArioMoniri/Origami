@@ -244,8 +244,10 @@ final class UpdateBannerController {
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
-        panel.level = .statusBar
+        // Above ordinary windows, like the gesture indicator. The level is
+        // set last: making a panel floating resets it.
         panel.isFloatingPanel = true
+        panel.level = .statusBar
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
         panel.animationBehavior = .none
