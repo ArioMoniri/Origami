@@ -19,7 +19,7 @@ Hold <kbd>⌥</kbd> <kbd>⌘</kbd> and pinch on the trackpad to resize the windo
 
 Free and open source. Signed and notarized by Apple. Updates itself.
 
-<img src="docs/media/demo.gif" width="720" alt="A TextEdit window being moved, then resized, with Option and Command held">
+<img src="docs/media/demo.gif" width="720" alt="A TextEdit window being moved, then resized, with Option and Command held, then set to 800 × 500 by typing the size">
 
 </div>
 
@@ -41,6 +41,8 @@ changing size.
 
 Origami lives in the menu bar and has no Dock icon. Each feature is described
 step by step in the [user guide](docs/GUIDE.md).
+
+<p align="center"><img src="docs/media/exact-size.png" width="270" alt="The Set Exact Size panel: width and height fields, a lock for the proportions and size presets"></p>
 
 ## Install
 
