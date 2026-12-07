@@ -8,8 +8,8 @@
 # summary of the Release workflow run).
 
 cask "origami" do
-  version "2.1.1"
-  sha256 "48eb000930ef2f046cd953de15a77e4b281f729bcd9cd5ad1d89e3e260ec1dfa"
+  version "2.1.2"
+  sha256 "d1e6926dfbba04d9e2d9c65024cc9445edca62c64b37b8e57ec165fbd45716c7"
 
   url "https://github.com/ArioMoniri/Origami/releases/download/v#{version}/Origami-#{version}.dmg"
   name "Origami"
