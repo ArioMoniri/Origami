@@ -122,7 +122,7 @@ enum KeyboardLayout {
               let property = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return nil }
         let data = Unmanaged<CFData>.fromOpaque(property).takeUnretainedValue() as Data
         var deadKeys: UInt32 = 0
-        var length: UniCharCount = 0
+        var length = 0
         var characters = [UniChar](repeating: 0, count: 4)
         let status: OSStatus = data.withUnsafeBytes { bytes in
             guard let layout = bytes.bindMemory(to: UCKeyboardLayout.self).baseAddress else {
@@ -135,11 +135,11 @@ enum KeyboardLayout {
                                   UInt32(LMGetKbdType()),
                                   OptionBits(1 << kUCKeyTranslateNoDeadKeysBit),
                                   &deadKeys,
-                                  UniCharCount(characters.count),
+                                  characters.count,
                                   &length,
                                   &characters)
         }
         guard status == noErr, length > 0 else { return nil }
-        return String(utf16CodeUnits: characters, count: Int(length))
+        return String(utf16CodeUnits: characters, count: length)
     }
 }
