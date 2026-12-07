@@ -285,7 +285,7 @@ final class DiagnosticsTests: XCTestCase {
     func testKeysAreNamedInWords() {
         XCTAssertEqual(ModifierCombo.default.diagnosticName, "option+command")
         XCTAssertEqual(ModifierCombo([.function, .control]).diagnosticName, "fn+control")
-        XCTAssertEqual(ModifierCombo([]).diagnosticName, "none")
+        XCTAssertEqual(ModifierCombo(rawValue: 0).diagnosticName, "none")
     }
 
     // MARK: The link to a new issue
