@@ -10,6 +10,7 @@ struct UIEnvironment {
     let permissions: PermissionManager
     let loginItem: LoginItemControlling
     let updates: UpdateCenter
+    let crashReports: CrashReportCenter
     unowned let actions: AppActions
 
     init(settings: AppSettings,
@@ -17,12 +18,14 @@ struct UIEnvironment {
          permissions: PermissionManager,
          loginItem: LoginItemControlling,
          updates: UpdateCenter,
+         crashReports: CrashReportCenter,
          actions: AppActions) {
         self.settings = settings
         self.state = state
         self.permissions = permissions
         self.loginItem = loginItem
         self.updates = updates
+        self.crashReports = crashReports
         self.actions = actions
     }
 }

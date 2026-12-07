@@ -213,6 +213,7 @@ final class LocalizationTests: XCTestCase {
             "Origami \(text) is available",
             "Updated to \(text)",
             "Downloading Origami \(text)…",
+            "Crash reports: \(count)",
         ]
         for resource in resources {
             XCTAssertTrue(keys.contains(resource.key), "No catalog entry for the key “\(resource.key)”")

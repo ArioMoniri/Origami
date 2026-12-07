@@ -3,7 +3,8 @@
 // The update banner: a small card under the menu bar icon that says a new
 // version is available, or that Origami has just been updated, with a few
 // lines of what changed. It never takes the keyboard or brings Origami to
-// the front, and it goes away by itself; the row in the menu stays.
+// the front, and it goes away by itself; the row in the menu stays. The
+// card and the panel are shared with the crash report banner.
 
 import AppKit
 import Combine
@@ -80,6 +81,33 @@ struct UpdateBannerView: View {
     let content: UpdateBannerContent
     let perform: (UpdateBannerContent.Action) -> Void
 
+    static let width = BannerCard.width
+
+    var body: some View {
+        BannerCard(title: content.title,
+                   detail: content.detail,
+                   summary: content.summary,
+                   buttons: content.actions.map { action in
+                       BannerCard.Choice(title: UpdateBannerContent.label(action)) { perform(action) }
+                   })
+    }
+}
+
+/// The card both banners are drawn as (a new version, and a crash report):
+/// the app icon, a title, an optional line under it, an optional short
+/// list, and a row of buttons of which the last is the main one.
+struct BannerCard: View {
+    struct Choice {
+        let title: String
+        let action: () -> Void
+    }
+
+    let title: String
+    let detail: String?
+    var summary: [String] = []
+    /// In reading order; the last is the default button.
+    let buttons: [Choice]
+
     @Environment(\.colorSchemeContrast) private var contrast
 
     static let width: CGFloat = 348
@@ -93,11 +121,11 @@ struct UpdateBannerView: View {
                     .frame(width: 32, height: 32)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(content.title)
+                    Text(title)
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
-                    if let detail = content.detail {
+                    if let detail {
                         Text(detail)
                             .font(.footnote)
                             .foregroundColor(.secondary)
@@ -107,9 +135,9 @@ struct UpdateBannerView: View {
                 Spacer(minLength: 0)
             }
 
-            if !content.summary.isEmpty {
+            if !summary.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    ForEach(Array(content.summary.enumerated()), id: \.offset) { item in
+                    ForEach(Array(summary.enumerated()), id: \.offset) { item in
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             Text(verbatim: "•")
                                 .foregroundColor(.secondary)
@@ -126,16 +154,16 @@ struct UpdateBannerView: View {
 
             HStack(spacing: 8) {
                 Spacer(minLength: 0)
-                ForEach(Array(content.actions.enumerated()), id: \.offset) { item in
-                    let isDefault = item.offset == content.actions.count - 1
+                ForEach(Array(buttons.enumerated()), id: \.offset) { item in
+                    let isDefault = item.offset == buttons.count - 1
                     if isDefault {
-                        Button(action: { perform(item.element) }) {
-                            Text(UpdateBannerContent.label(item.element))
+                        Button(action: item.element.action) {
+                            Text(item.element.title)
                         }
                         .buttonStyle(BannerPrimaryButtonStyle())
                     } else {
-                        Button(action: { perform(item.element) }) {
-                            Text(UpdateBannerContent.label(item.element))
+                        Button(action: item.element.action) {
+                            Text(item.element.title)
                         }
                     }
                 }
@@ -145,7 +173,7 @@ struct UpdateBannerView: View {
             .minimumScaleFactor(0.85)
         }
         .padding(14)
-        .frame(width: UpdateBannerView.width, alignment: .leading)
+        .frame(width: BannerCard.width, alignment: .leading)
         .background(shape.fill(Color(nsColor: .windowBackgroundColor)))
         .overlay(shape.strokeBorder(origamiSeparator(contrast), lineWidth: 1))
         .clipShape(shape)
@@ -181,33 +209,23 @@ final class UpdateBannerPanel: NSPanel {
     override var canBecomeMain: Bool { false }
 }
 
-final class UpdateBannerController {
+/// Puts a banner card on screen under the menu bar icon and takes it away
+/// again: by itself after `lifetime`, or when asked. Shared by the update
+/// banner and the crash report banner.
+final class BannerPresenter {
     /// How long an ignored banner stays.
     static let lifetime: TimeInterval = 20
 
-    private let env: UIEnvironment
-    /// The frame of the menu bar icon, in screen coordinates, to sit under.
+    /// The frame of what the banner sits under, in screen coordinates:
+    /// normally the menu bar icon.
     var anchor: () -> NSRect? = { nil }
 
     private var panel: UpdateBannerPanel?
     private var hideTimer: Timer?
-    private var cancellables = Set<AnyCancellable>()
 
-    init(env: UIEnvironment) {
-        self.env = env
-        env.updates.$bannerRequests
-            .dropFirst()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.show() }
-            .store(in: &cancellables)
-        env.updates.$phase
-            .dropFirst()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] phase in
-                // The news is gone, or a download took its place.
-                if !phase.hasBanner { self?.hide() }
-            }
-            .store(in: &cancellables)
+    /// The banner's frame on screen while it is showing.
+    var frame: NSRect? {
+        panel?.frame
     }
 
     /// Where the banner goes: under the menu bar icon, right-aligned with
@@ -225,13 +243,9 @@ final class UpdateBannerController {
         return origin
     }
 
-    private func show() {
-        guard let content = UpdateBannerContent(phase: env.updates.phase) else { return }
+    func show<Content: View>(_ view: Content, title: String) {
         hide(animated: false)
 
-        let view = UpdateBannerView(content: content) { [weak self] action in
-            self?.perform(action)
-        }
         let hosting = NSHostingView(rootView: view)
         let size = hosting.fittingSize
         let panel = UpdateBannerPanel(
@@ -252,14 +266,14 @@ final class UpdateBannerController {
         panel.isReleasedWhenClosed = false
         panel.animationBehavior = .none
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        panel.setAccessibilityLabel(content.title)
+        panel.setAccessibilityLabel(title)
 
         let anchorFrame = anchor()
         let screen = NSScreen.screens.first { screen in
             anchorFrame.map { screen.frame.intersects($0) } ?? false
         } ?? NSScreen.main
         let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1280, height: 800)
-        panel.setFrameOrigin(UpdateBannerController.origin(size: size, anchor: anchorFrame, visible: visible))
+        panel.setFrameOrigin(BannerPresenter.origin(size: size, anchor: anchorFrame, visible: visible))
 
         self.panel = panel
         if OrigamiMotion.systemReduceMotion {
@@ -272,8 +286,8 @@ final class UpdateBannerController {
                 panel.animator().alphaValue = 1
             }
         }
-        Announcer.say(content.title)
-        scheduleHide(after: UpdateBannerController.lifetime)
+        Announcer.say(title)
+        scheduleHide(after: BannerPresenter.lifetime)
     }
 
     private func scheduleHide(after delay: TimeInterval) {
@@ -291,7 +305,7 @@ final class UpdateBannerController {
         hideTimer = timer
     }
 
-    private func hide(animated: Bool = true) {
+    func hide(animated: Bool = true) {
         hideTimer?.invalidate()
         hideTimer = nil
         guard let panel else { return }
@@ -306,6 +320,60 @@ final class UpdateBannerController {
         } else {
             panel.orderOut(nil)
         }
+    }
+}
+
+final class UpdateBannerController {
+    /// How long an ignored banner stays.
+    static let lifetime = BannerPresenter.lifetime
+
+    private let env: UIEnvironment
+    private let presenter = BannerPresenter()
+    /// The frame of the menu bar icon, in screen coordinates, to sit under.
+    var anchor: () -> NSRect? {
+        get { presenter.anchor }
+        set { presenter.anchor = newValue }
+    }
+
+    /// The banner's frame on screen while it is showing, for a second
+    /// banner that has to go under it.
+    var frame: NSRect? {
+        presenter.frame
+    }
+
+    private var cancellables = Set<AnyCancellable>()
+
+    init(env: UIEnvironment) {
+        self.env = env
+        env.updates.$bannerRequests
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.show() }
+            .store(in: &cancellables)
+        env.updates.$phase
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] phase in
+                // The news is gone, or a download took its place.
+                if !phase.hasBanner { self?.hide() }
+            }
+            .store(in: &cancellables)
+    }
+
+    static func origin(size: CGSize, anchor: NSRect?, visible: NSRect) -> NSPoint {
+        BannerPresenter.origin(size: size, anchor: anchor, visible: visible)
+    }
+
+    private func show() {
+        guard let content = UpdateBannerContent(phase: env.updates.phase) else { return }
+        let view = UpdateBannerView(content: content) { [weak self] action in
+            self?.perform(action)
+        }
+        presenter.show(view, title: content.title)
+    }
+
+    private func hide() {
+        presenter.hide()
     }
 
     private func perform(_ action: UpdateBannerContent.Action) {

@@ -12,7 +12,7 @@ struct SettingHelp: Equatable {
     /// The settings that have a guide.
     enum Topic: String, CaseIterable {
         case keys, speed, snapToEdges, singleAxis, swipes, mouse, ignoredApps
-        case indicator, bringToFront, haptics, exactSize, updates
+        case indicator, bringToFront, haptics, exactSize, updates, diagnostics
     }
 
     /// What the drawing shows: how the gesture is made, and what it does.
@@ -155,6 +155,17 @@ struct SettingHelp: Equatable {
                     String(localized: "Check Now looks for a new version straight away."),
                 ],
                 note: String(localized: "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed."))
+        case .diagnostics:
+            return SettingHelp(
+                topic: topic,
+                title: String(localized: "Diagnostics"),
+                picture: .symbol("doc.text.magnifyingglass"),
+                steps: [
+                    String(localized: "Origami keeps a short list of its own recent events, and any crash reports macOS wrote for it. They stay on this Mac."),
+                    String(localized: "Copy Diagnostics puts your Origami and macOS versions, your Mac model, your settings and that list on the clipboard, ready to paste into a bug report."),
+                    String(localized: "Report a Problem opens a new issue on GitHub with a short summary filled in. Nothing is sent until you submit it there."),
+                ],
+                note: String(localized: "Origami never records window titles, app names, what you type or where your fingers are. It keeps at most 10 reports, for 30 days."))
         case .haptics:
             return SettingHelp(
                 topic: topic,

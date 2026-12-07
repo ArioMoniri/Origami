@@ -33,6 +33,7 @@ final class UpdateCenter: ObservableObject {
     func handle(_ event: UpdateEvent) {
         let result = UpdateFlow.reduce(phase, event)
         if result.phase != phase { phase = result.phase }
+        Diagnostics.log(UpdateCenter.diagnostic(for: event))
         switch event {
         case .found(let info, _), .offered(let info), .readyToInstall(let info):
             // Kept so "Updated to …" can say what changed after the relaunch.
@@ -50,6 +51,19 @@ final class UpdateCenter: ObservableObject {
     func requestBanner() {
         guard phase.hasBanner else { return }
         bannerRequests += 1
+    }
+
+    /// What is logged for an update event: the stage and the version.
+    static func diagnostic(for event: UpdateEvent) -> DiagnosticEvent {
+        switch event {
+        case .found(let info, _): return .update(.found, version: DiagnosticVersion(info.version))
+        case .offered(let info): return .update(.offered, version: DiagnosticVersion(info.version))
+        case .readyToInstall(let info): return .update(.ready, version: DiagnosticVersion(info.version))
+        case .launchedUpdated(let info): return .update(.launchedUpdated, version: DiagnosticVersion(info.version))
+        case .cycleFinished: return .update(.cycleFinished, version: nil)
+        case .sessionEnded: return .update(.sessionEnded, version: nil)
+        case .acknowledged: return .update(.acknowledged, version: nil)
+        }
     }
 }
 

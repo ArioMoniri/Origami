@@ -88,10 +88,22 @@ body:
       label: Settings that differ from the defaults
       description: For example the keys to hold, the speeds, snap to edges, ignored apps.
   - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics and crash report
+      description: >-
+        In Origami, open Settings › General › Diagnostics, press Copy Diagnostics and paste here.
+        If Origami crashed, press Show in Finder there and drag the newest crash report into this box.
+        Read both first: share them only if you are happy to. This issue is public.
+      placeholder: |
+        Origami 2.1.2 (412)
+        macOS 15.2 (24C101)
+        …
+  - type: textarea
     id: extra
     attributes:
       label: Anything else
-      description: Screenshots, a screen recording, or a crash report from Console can help a lot.
+      description: Screenshots or a screen recording can help a lot.
   - type: checkboxes
     id: checks
     attributes:
