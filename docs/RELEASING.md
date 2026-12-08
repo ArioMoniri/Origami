@@ -191,7 +191,7 @@ rm ~/Desktop/DeveloperID.p12 ~/Desktop/sparkle_private_key.txt ~/Downloads/AuthK
 
    Without a local checkout, push a branch named `release/v2.0.0` at the commit to
    release instead (GitHub's branch menu can create it). The workflow then creates
-   the tag itself. Delete the branch afterwards.
+   the tag itself, and deletes the branch once the release is published.
 
 
 3. Watch the **Release** workflow under the repository's **Actions** tab. It
