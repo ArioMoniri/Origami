@@ -200,9 +200,6 @@ enum ExceptionReport {
                      date: Date) -> String {
         let formatter = ISO8601DateFormatter()
         formatter.timeZone = TimeZone(secondsFromGMT: 0)
-        // The mode only when it is not the default, so older reports read the same.
-        let usesKeys = settings.mouseMode == MouseMode.modifierKeys.rawValue
-        let mouseMode = settings.mouse && !usesKeys ? " (" + settings.mouseMode + ")" : ""
         var lines = [
             "Origami \(version) (\(build)), macOS \(system)",
             "Date: \(formatter.string(from: date))",
