@@ -14,7 +14,8 @@ name: Release
 
 # The same run starts from a branch named release/v2.0.0: the workflow then
 # creates the tag itself when it publishes. Use that where pushing tags is
-# not possible; the branch can be deleted afterwards.
+# not possible. Once the release is published the workflow deletes that
+# branch, since the tag now marks the same commit.
 
 on:
   push:
@@ -351,6 +352,13 @@ jobs:
             echo "- Release: https://github.com/$REPO/releases/tag/$TAG"
             echo "- DMG SHA-256 (for the Homebrew cask): \`$SHA256\`"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # The release/v* branch has done its job: the tag marks the same commit.
+      - name: Delete the release branch
+        if: github.ref_type == 'branch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$REPO/git/refs/heads/$GITHUB_REF_NAME" || echo "::warning::Could not delete $GITHUB_REF_NAME; delete it by hand."
 
       - name: Remove signing material
         if: always()
