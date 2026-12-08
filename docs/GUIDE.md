@@ -96,14 +96,43 @@ macOS keep working.
 
 *Settings › Gestures › Use with a mouse*
 
+This setting is for a Mac without a trackpad, or for when your hand is
+already on the mouse. **Drag with** chooses one of three ways.
+
+**Modifier keys** (the default)
+
 1. Hold ⌥ ⌘.
 2. Press the **left** mouse button on any window and drag: the window moves.
 3. Press the **right** button and drag: the corner nearest the pointer follows,
    and the opposite corner stays where it is.
 
 The mouse does this only while the keys are held, so ordinary clicks and
-right-clicks are unaffected. This setting is for a Mac without a trackpad, or
-for when your hand is already on the mouse.
+right-clicks are unaffected.
+
+**Middle button** (no keys)
+
+1. Press the **middle** button (often the wheel) on a window and drag: the
+   window moves.
+2. Start the drag near a corner or an edge (the outer quarter of the window):
+   that corner or edge follows the pointer, and the opposite one stays put.
+3. A middle click without dragging still works as usual, for example to open
+   a link in a new tab.
+
+**Hold right button** (no keys, works with any mouse, including Magic Mouse)
+
+1. Press the **right** button on a window and hold it still for a moment
+   (about a third of a second).
+2. Then drag: the window moves. Start near a corner or an edge to resize from
+   there. The gesture indicator shows as soon as the hold is long enough.
+3. A quick right-click still opens the menu as usual. So does a right-click
+   that moves straight away, and right-drags in apps keep working.
+
+In every mode, scrolling is never affected: a scroll while a button is down
+cancels the hold and never moves a window. Full-screen windows, the Dock, the
+menu bar, the desktop and ignored apps are left alone, and Pause turns it off.
+Trackpad gestures always need the keys, so scrolling, zooming and the system
+gestures keep working on the trackpad. Apps that use a middle-drag or a
+right-drag themselves can be added to the ignored apps.
 
 ## Set exact size
 

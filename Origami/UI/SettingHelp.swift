@@ -20,6 +20,10 @@ struct SettingHelp: Equatable {
         case keyCaps
         case trackpad(fingers: Int, effect: String)
         case mouse(effect: String)
+        /// A mouse with its middle button (the wheel) picked out.
+        case middleMouse(effect: String)
+        /// A mouse with only its right button picked out.
+        case rightMouse(effect: String)
         case symbol(String)
     }
 
@@ -34,7 +38,11 @@ struct SettingHelp: Equatable {
 
     /// The guide for a setting. `keys` is the glyphs of the user's current
     /// combination, so the steps name the keys they really have to hold.
-    static func content(for topic: Topic, keys: String, hasNotch: Bool = false) -> SettingHelp {
+    /// `mouseMode` is how "Use with a mouse" is set up.
+    static func content(for topic: Topic,
+                        keys: String,
+                        hasNotch: Bool = false,
+                        mouseMode: MouseMode = .modifierKeys) -> SettingHelp {
         switch topic {
         case .keys:
             return SettingHelp(
@@ -89,6 +97,28 @@ struct SettingHelp: Equatable {
                     String(localized: "Swipe up to fill the screen, or down to put the window back."),
                 ],
                 note: String(localized: "Swipes count only while the keys are held, so the system's three-finger gestures keep working."))
+        case .mouse where mouseMode == .middleButton:
+            return SettingHelp(
+                topic: topic,
+                title: String(localized: "Use with a mouse"),
+                picture: .middleMouse(effect: "arrow.up.left.and.arrow.down.right"),
+                steps: [
+                    String(localized: "Press the middle mouse button (often the wheel) on a window and drag: the window moves."),
+                    String(localized: "Start the drag near a corner or an edge: that corner or edge follows the pointer."),
+                    String(localized: "A middle click without dragging still works as usual."),
+                ],
+                note: String(localized: "Trackpad gestures still need the keys, so scrolling and zooming work as usual. No middle button? Choose Hold right button."))
+        case .mouse where mouseMode == .rightHold:
+            return SettingHelp(
+                topic: topic,
+                title: String(localized: "Use with a mouse"),
+                picture: .rightMouse(effect: "arrow.up.left.and.arrow.down.right"),
+                steps: [
+                    String(localized: "Press the right button on a window and hold it still for a moment."),
+                    String(localized: "Then drag: the window moves. Start near a corner or an edge to resize from there."),
+                    String(localized: "A quick right-click still opens the menu as usual."),
+                ],
+                note: String(localized: "Works with any mouse, including Magic Mouse. Scrolling is never affected, and trackpad gestures still need the keys."))
         case .mouse:
             return SettingHelp(
                 topic: topic,
@@ -312,6 +342,14 @@ struct SettingHelpPicture: View {
                 MouseGlyph()
                 arrow
                 WindowGlyph(symbol: effect)
+            case .middleMouse(let effect):
+                MouseGlyph(highlight: .middle)
+                arrow
+                WindowGlyph(symbol: effect)
+            case .rightMouse(let effect):
+                MouseGlyph(highlight: .right)
+                arrow
+                WindowGlyph(symbol: effect)
             case .symbol(let name):
                 WindowGlyph(symbol: name)
             }
@@ -344,18 +382,28 @@ struct WindowGlyph: View {
     }
 }
 
-/// A mouse seen from above, with both buttons picked out.
+/// A mouse seen from above, with both buttons picked out, or only the
+/// middle one (the wheel) or the right one.
 struct MouseGlyph: View {
+    enum Highlight { case both, middle, right }
+
+    var highlight = Highlight.both
     @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 13, style: .continuous)
         VStack(spacing: 0) {
             HStack(spacing: 1) {
-                Rectangle().fill(Color.accentColor.opacity(0.55))
-                Rectangle().fill(Color.accentColor.opacity(0.25))
+                Rectangle().fill(Color.accentColor.opacity(highlight == .both ? 0.55 : 0.12))
+                Rectangle().fill(Color.accentColor.opacity(highlight == .middle ? 0.12 : highlight == .right ? 0.55 : 0.25))
             }
             .frame(height: 15)
+            .overlay(
+                Capsule()
+                    .fill(Color.accentColor)
+                    .frame(width: 5, height: 10)
+                    .opacity(highlight == .middle ? 1 : 0)
+            )
             Rectangle()
                 .fill(origamiSeparator(contrast))
                 .frame(height: 1)

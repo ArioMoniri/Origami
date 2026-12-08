@@ -391,6 +391,136 @@
         }
       }
     },
+    "A middle click without dragging still works as usual." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النقر الأوسط دون سحب يعمل كالمعتاد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Mittelklick ohne Ziehen funktioniert weiterhin wie gewohnt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A middle click without dragging still works as usual."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un clic central sin arrastrar sigue funcionando como siempre."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلیک وسط بدون کشیدن همچنان مثل همیشه کار می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un clic du milieu sans glissement fonctionne toujours comme d’habitude."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un clic centrale senza trascinare funziona come sempre."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ドラッグしない中クリックは、これまでどおり使えます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüklemeden yapılan orta tıklama her zamanki gibi çalışır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不拖移的中键点按仍照常使用。"
+          }
+        }
+      }
+    },
+    "A quick right-click still opens the menu as usual." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النقر الأيمن السريع ما زال يفتح القائمة كالمعتاد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein kurzer Rechtsklick öffnet weiterhin wie gewohnt das Menü."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A quick right-click still opens the menu as usual."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un clic derecho rápido sigue abriendo el menú como siempre."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلیک راست سریع همچنان مثل همیشه منو را باز می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un clic droit rapide ouvre toujours le menu comme d’habitude."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un clic destro rapido apre ancora il menu come sempre."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すばやい右クリックでは、これまでどおりメニューが開きます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hızlı bir sağ tıklama menüyü her zamanki gibi açar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速右键点按仍会照常打开菜单。"
+          }
+        }
+      }
+    },
     "A small label shows the window's size until you let go." : {
       "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
       "localizations" : {
@@ -4096,6 +4226,136 @@
         }
       }
     },
+    "Drag with" : {
+      "comment" : "Label of the picker under “Use with a mouse”: what the mouse uses to move and resize windows.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السحب باستخدام"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehen mit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag with"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastrar con"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کشیدن با"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glisser avec"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina con"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ドラッグ方法"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürükleme"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖移方式"
+          }
+        }
+      }
+    },
+    "Drag with the middle button to move a window. Start near a corner or edge to resize it." : {
+      "comment" : "Caption under the “Use with a mouse” switch when the mouse mode is the middle button, with no keys.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسحب بالزر الأوسط لتحريك نافذة. ابدأ قرب زاوية أو حافة لتغيير حجمها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit der mittleren Maustaste ziehen, um ein Fenster zu bewegen. Nahe einer Ecke oder Kante beginnen, um seine Größe zu ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag with the middle button to move a window. Start near a corner or edge to resize it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra con el botón central para mover una ventana. Empieza cerca de una esquina o un borde para cambiar su tamaño."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای جابه‌جایی پنجره با دکمهٔ وسط بکشید. برای تغییر اندازه، کشیدن را نزدیک یک گوشه یا لبه شروع کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites glisser avec le bouton du milieu pour déplacer une fenêtre. Commencez près d’un coin ou d’un bord pour la redimensionner."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina con il tasto centrale per spostare una finestra. Inizia vicino a un angolo o a un bordo per ridimensionarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中ボタンでドラッグするとウインドウを移動します。角や端の近くから始めるとサイズを変更します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir pencereyi taşımak için orta tuşla sürükleyin. Yeniden boyutlandırmak için bir köşe ya da kenar yakınından başlayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用中键拖移可移动窗口。从角落或边缘附近开始拖移可调整窗口大小。"
+          }
+        }
+      }
+    },
     "End" : {
       "comment" : "Name of a key in a keyboard shortcut, spoken by VoiceOver.",
       "localizations" : {
@@ -6371,6 +6631,136 @@
         }
       }
     },
+    "Hold right button" : {
+      "comment" : "Choice in the “Drag with” picker: hold the right mouse button still for a moment, then drag; no keys held.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الضغط المطوّل على الزر الأيمن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechte Taste halten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold right button"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantener el botón derecho"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نگه‌داشتن دکمهٔ راست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenir le bouton droit"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto il tasto destro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右ボタンを長押し"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağ tuşu basılı tut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住右键"
+          }
+        }
+      }
+    },
+    "Hold the right button still for a moment, then drag to move a window, or start near a corner or edge to resize it. Works with any mouse, including Magic Mouse." : {
+      "comment" : "Caption under the “Use with a mouse” switch when “Drag with” is “Hold right button”.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط الزر الأيمن مع إبقائه ثابتًا لحظة، ثم اسحب لتحريك نافذة، أو ابدأ قرب زاوية أو حافة لتغيير حجمها. يعمل مع أي ماوس، بما في ذلك Magic Mouse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die rechte Taste kurz ruhig gedrückt halten, dann ziehen, um ein Fenster zu bewegen, oder nahe einer Ecke oder Kante beginnen, um seine Größe zu ändern. Funktioniert mit jeder Maus, auch der Magic Mouse."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the right button still for a moment, then drag to move a window, or start near a corner or edge to resize it. Works with any mouse, including Magic Mouse."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado el botón derecho sin moverlo un momento y luego arrastra para mover una ventana, o empieza cerca de una esquina o un borde para cambiar su tamaño. Funciona con cualquier ratón, incluido el Magic Mouse."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دکمهٔ راست را لحظه‌ای بی‌حرکت نگه دارید، سپس برای جابه‌جایی پنجره بکشید، یا برای تغییر اندازه نزدیک یک گوشه یا لبه شروع کنید. با هر ماوسی کار می‌کند، از جمله Magic Mouse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez le bouton droit immobile un instant, puis faites glisser pour déplacer une fenêtre, ou commencez près d’un coin ou d’un bord pour la redimensionner. Fonctionne avec toutes les souris, y compris la Magic Mouse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto il tasto destro fermo per un attimo, poi trascina per spostare una finestra, oppure inizia vicino a un angolo o a un bordo per ridimensionarla. Funziona con qualsiasi mouse, anche con Magic Mouse."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右ボタンを少しの間動かさずに押し続けてからドラッグするとウインドウを移動します。角や端の近くから始めるとサイズを変更します。Magic Mouseを含む、どのマウスでも使えます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağ tuşu bir an hareketsiz basılı tutun, sonra bir pencereyi taşımak için sürükleyin ya da yeniden boyutlandırmak için bir köşe veya kenar yakınından başlayın. Magic Mouse dahil her fareyle çalışır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住右键片刻保持不动，然后拖移以移动窗口；从角落或边缘附近开始则可调整大小。适用于任何鼠标，包括妙控鼠标。"
+          }
+        }
+      }
+    },
     "Hold them with the pointer over a window, then touch the trackpad." : {
       "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
       "localizations" : {
@@ -7931,6 +8321,71 @@
         }
       }
     },
+    "Middle button" : {
+      "comment" : "Choice in the “Drag with” picker: drag with the middle mouse button, no keys held.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الأوسط"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittlere Taste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middle button"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botón central"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دکمهٔ وسط"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouton du milieu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasto centrale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中ボタン"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orta tuş"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中键"
+          }
+        }
+      }
+    },
     "ModMove, the basis for moving and resizing windows with modifier keys. MIT licence." : {
       "comment" : "Credit for Keith Smiley.",
       "localizations" : {
@@ -7992,6 +8447,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ModMove，使用修饰键移动和调整窗口大小的基础。MIT 许可证。"
+          }
+        }
+      }
+    },
+    "Modifier keys" : {
+      "comment" : "Choice in the “Drag with” picker: hold the modifier keys and drag with the left or right button.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفاتيح التعديل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sondertasten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier keys"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teclas modificadoras"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کلیدهای تغییردهنده"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touches de modification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasti modificatori"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修飾キー"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirici tuşlar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修饰键"
           }
         }
       }
@@ -12936,6 +13456,71 @@
         }
       }
     },
+    "Press the middle mouse button (often the wheel) on a window and drag: the window moves." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط زر الماوس الأوسط (غالبًا العجلة) على نافذة واسحب: تتحرك النافذة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die mittlere Maustaste (oft das Rad) auf einem Fenster drücken und ziehen: Das Fenster bewegt sich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the middle mouse button (often the wheel) on a window and drag: the window moves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa el botón central del ratón (a menudo la rueda) sobre una ventana y arrastra: la ventana se mueve."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دکمهٔ وسط ماوس (معمولاً چرخ) را روی یک پنجره فشار دهید و بکشید: پنجره جابه‌جا می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur le bouton du milieu de la souris (souvent la molette) sur une fenêtre et faites glisser : la fenêtre se déplace."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi il tasto centrale del mouse (spesso la rotella) su una finestra e trascina: la finestra si sposta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウ上でマウスの中ボタン（多くはホイール）を押してドラッグすると、ウインドウが移動します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir pencerenin üzerinde farenin orta tuşuna (genellikle tekerlek) basıp sürükleyin: pencere taşınır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在窗口上按住鼠标中键（通常是滚轮）并拖移：窗口随之移动。"
+          }
+        }
+      }
+    },
     "Press the right button and drag: the corner nearest the pointer follows." : {
       "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
       "localizations" : {
@@ -12997,6 +13582,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按下右键并拖移：离指针最近的角随之移动。"
+          }
+        }
+      }
+    },
+    "Press the right button on a window and hold it still for a moment." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط الزر الأيمن على نافذة وأبقه ثابتًا لحظة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die rechte Taste auf einem Fenster drücken und kurz ruhig halten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the right button on a window and hold it still for a moment."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa el botón derecho sobre una ventana y mantenlo quieto un momento."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دکمهٔ راست را روی یک پنجره فشار دهید و لحظه‌ای بی‌حرکت نگه دارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyez sur le bouton droit sur une fenêtre et maintenez-le immobile un instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi il tasto destro su una finestra e tienilo fermo per un attimo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウ上で右ボタンを押し、少しの間動かさずに押し続けます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir pencerenin üzerinde sağ tuşa basın ve bir an hareketsiz tutun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在窗口上按住右键，保持不动片刻。"
           }
         }
       }
@@ -15796,6 +16446,71 @@
         }
       }
     },
+    "Start the drag near a corner or an edge: that corner or edge follows the pointer." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ السحب قرب زاوية أو حافة: تتبع تلك الزاوية أو الحافة المؤشر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Ziehen nahe einer Ecke oder Kante beginnen: Diese Ecke oder Kante folgt dem Zeiger."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start the drag near a corner or an edge: that corner or edge follows the pointer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza a arrastrar cerca de una esquina o un borde: esa esquina o ese borde sigue al puntero."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کشیدن را نزدیک یک گوشه یا لبه شروع کنید: همان گوشه یا لبه به دنبال نشانگر می‌آید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencez le glissement près d’un coin ou d’un bord : ce coin ou ce bord suit le pointeur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia il trascinamento vicino a un angolo o a un bordo: quell’angolo o quel bordo segue il puntatore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角や端の近くからドラッグを始めると、その角や端がポインタに合わせて動きます。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüklemeye bir köşe ya da kenar yakınından başlayın: o köşe ya da kenar imleci izler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从角落或边缘附近开始拖移：该角落或边缘会跟随指针。"
+          }
+        }
+      }
+    },
     "Step %lld of %lld" : {
       "comment" : "VoiceOver label of the onboarding page dots.",
       "localizations" : {
@@ -16706,6 +17421,71 @@
         }
       }
     },
+    "Then drag: the window moves. Start near a corner or an edge to resize from there." : {
+      "comment" : "A numbered step in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثم اسحب: تتحرك النافذة. ابدأ قرب زاوية أو حافة لتغيير الحجم من هناك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dann ziehen: Das Fenster bewegt sich. Nahe einer Ecke oder Kante beginnen, um von dort die Größe zu ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then drag: the window moves. Start near a corner or an edge to resize from there."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luego arrastra: la ventana se mueve. Empieza cerca de una esquina o un borde para cambiar el tamaño desde ahí."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سپس بکشید: پنجره جابه‌جا می‌شود. برای تغییر اندازه از همان‌جا، نزدیک یک گوشه یا لبه شروع کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puis faites glisser : la fenêtre se déplace. Commencez près d’un coin ou d’un bord pour redimensionner depuis là."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poi trascina: la finestra si sposta. Inizia vicino a un angolo o a un bordo per ridimensionarla da lì."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのままドラッグするとウインドウが移動します。角や端の近くから始めると、そこからサイズを変更します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonra sürükleyin: pencere taşınır. Oradan yeniden boyutlandırmak için bir köşe ya da kenar yakınından başlayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "然后拖移：窗口随之移动。从角落或边缘附近开始，则从该处调整大小。"
+          }
+        }
+      }
+    },
     "There is no window to resize." : {
       "comment" : "Shown in the size panel when no window can be resized.",
       "localizations" : {
@@ -17222,6 +18002,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "右上角"
+          }
+        }
+      }
+    },
+    "Trackpad gestures still need the keys, so scrolling and zooming work as usual. No middle button? Choose Hold right button." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيماءات لوحة التعقب ما زالت تحتاج إلى المفاتيح، لذا يعمل التمرير والتكبير كالمعتاد. لا يوجد زر أوسط؟ اختر «الضغط المطوّل على الزر الأيمن»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad-Gesten brauchen weiterhin die Tasten, damit Scrollen und Zoomen normal funktionieren. Keine mittlere Taste? „Rechte Taste halten“ wählen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad gestures still need the keys, so scrolling and zooming work as usual. No middle button? Choose Hold right button."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los gestos del trackpad siguen necesitando las teclas, así que el desplazamiento y el zoom funcionan como siempre. ¿Sin botón central? Elige «Mantener el botón derecho»."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشاره‌های ترک‌پد همچنان به کلیدها نیاز دارند، پس پیمایش و بزرگ‌نمایی مثل همیشه کار می‌کنند. دکمهٔ وسط ندارید؟ «نگه‌داشتن دکمهٔ راست» را انتخاب کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les gestes du trackpad demandent toujours les touches, pour que le défilement et le zoom fonctionnent normalement. Pas de bouton du milieu ? Choisissez « Maintenir le bouton droit »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I gesti del trackpad richiedono ancora i tasti, così scorrimento e zoom funzionano come sempre. Nessun tasto centrale? Scegli «Tieni premuto il tasto destro»."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "トラックパッドのジェスチャには引き続きキーが必要なので、スクロールやズームは通常どおり使えます。中ボタンがない場合は「右ボタンを長押し」を選んでください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzleme dörtgeni hareketleri yine tuşları gerektirir, böylece kaydırma ve yakınlaştırma her zamanki gibi çalışır. Orta tuş yok mu? “Sağ tuşu basılı tut”u seçin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "触控板手势仍需按键，因此滚动和缩放照常可用。没有中键？请选择“按住右键”。"
           }
         }
       }
@@ -19107,6 +19952,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "指针下方没有窗口时，大小会应用于当前 App 最前面的窗口。清除按钮（✕）可移除快捷键。"
+          }
+        }
+      }
+    },
+    "Works with any mouse, including Magic Mouse. Scrolling is never affected, and trackpad gestures still need the keys." : {
+      "comment" : "The closing remark in a setting's guide (the popover behind its info button).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعمل مع أي ماوس، بما في ذلك Magic Mouse. لا يتأثر التمرير أبدًا، وما زالت إيماءات لوحة التعقب تحتاج إلى المفاتيح."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktioniert mit jeder Maus, auch der Magic Mouse. Das Scrollen bleibt unberührt, und Trackpad-Gesten brauchen weiterhin die Tasten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works with any mouse, including Magic Mouse. Scrolling is never affected, and trackpad gestures still need the keys."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona con cualquier ratón, incluido el Magic Mouse. El desplazamiento nunca se ve afectado y los gestos del trackpad siguen necesitando las teclas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با هر ماوسی کار می‌کند، از جمله Magic Mouse. پیمایش هرگز تحت تأثیر قرار نمی‌گیرد و اشاره‌های ترک‌پد همچنان به کلیدها نیاز دارند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionne avec toutes les souris, y compris la Magic Mouse. Le défilement n’est jamais touché, et les gestes du trackpad demandent toujours les touches."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funziona con qualsiasi mouse, anche con Magic Mouse. Lo scorrimento non viene mai toccato e i gesti del trackpad richiedono ancora i tasti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Mouseを含む、どのマウスでも使えます。スクロールには影響せず、トラックパッドのジェスチャには引き続きキーが必要です。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Mouse dahil her fareyle çalışır. Kaydırma hiç etkilenmez ve izleme dörtgeni hareketleri yine tuşları gerektirir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于任何鼠标，包括妙控鼠标。滚动不受影响，触控板手势仍需按键。"
           }
         }
       }

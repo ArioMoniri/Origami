@@ -72,6 +72,7 @@ final class AppSettings: ObservableObject {
         static let singleAxisResize = "singleAxisResize"
         static let threeFingerSwipes = "threeFingerSwipes"
         static let mouseFallback = "mouseFallback"
+        static let mouseMode = "mouseMode"
         static let excludedBundleIDs = "excludedBundleIDs"
         static let sizePresets = "sizePresets"
         static let sizeShortcut = "sizeShortcut"
@@ -123,6 +124,9 @@ final class AppSettings: ObservableObject {
     /// Holding the modifier keys and dragging with a mouse button moves
     /// (left button) or resizes (right button) the window under the pointer.
     @Published var mouseFallback: Bool { didSet { defaults.set(mouseFallback, forKey: Key.mouseFallback) } }
+    /// How the mouse does it: with the modifier keys (the default), or with
+    /// the middle button and no keys.
+    @Published var mouseMode: MouseMode { didSet { defaults.set(mouseMode.rawValue, forKey: Key.mouseMode) } }
     /// Apps Origami never touches, by bundle identifier.
     @Published var excludedBundleIDs: [String] { didSet { defaults.set(excludedBundleIDs, forKey: Key.excludedBundleIDs) } }
     /// Sizes offered by name in "Set exact size" and in the menu. Stored as
@@ -172,6 +176,7 @@ final class AppSettings: ObservableObject {
         singleAxisResize = defaults.bool(forKey: Key.singleAxisResize)
         threeFingerSwipes = defaults.bool(forKey: Key.threeFingerSwipes)
         mouseFallback = defaults.bool(forKey: Key.mouseFallback)
+        mouseMode = defaults.string(forKey: Key.mouseMode).flatMap(MouseMode.init(rawValue:)) ?? .modifierKeys
         excludedBundleIDs = defaults.stringArray(forKey: Key.excludedBundleIDs) ?? []
         sizePresets = SizePreset.decode(defaults.object(forKey: Key.sizePresets)) ?? SizePreset.defaults
         sizeShortcut = KeyShortcut.decode(defaults.object(forKey: Key.sizeShortcut))

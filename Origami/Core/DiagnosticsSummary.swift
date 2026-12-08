@@ -21,6 +21,8 @@ struct DiagnosticsSummary: Equatable {
         var singleAxisResize: Bool
         var swipes: Bool
         var mouse: Bool
+        /// The raw value of `MouseMode`.
+        var mouseMode = MouseMode.modifierKeys.rawValue
         var paused: Bool
         var openAtLogin: Bool
         /// `nil` in a build with no update feed.
@@ -51,6 +53,9 @@ struct DiagnosticsSummary: Equatable {
         func speed(_ value: Double) -> String {
             String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), value)
         }
+        // The mode only when it is not the default, so older reports read the same.
+        let usesKeys = settings.mouseMode == MouseMode.modifierKeys.rawValue
+        let mouseMode = settings.mouse && !usesKeys ? " (" + settings.mouseMode + ")" : ""
         var lines = [
             "Origami \(version) (\(build))",
             "macOS \(system)",
@@ -61,7 +66,7 @@ struct DiagnosticsSummary: Equatable {
             "Keys: \(settings.keys)",
             "Speed: move \(speed(settings.moveSpeed)), resize \(speed(settings.resizeSpeed))",
             "Bring to front: \(flag(settings.bringToFront)), indicator: \(settings.indicator), haptics: \(flag(settings.haptics))",
-            "Snap to edges: \(flag(settings.snapToEdges)), one direction: \(flag(settings.singleAxisResize)), swipes: \(flag(settings.swipes)), mouse: \(flag(settings.mouse))",
+            "Snap to edges: \(flag(settings.snapToEdges)), one direction: \(flag(settings.singleAxisResize)), swipes: \(flag(settings.swipes)), mouse: \(flag(settings.mouse))\(mouseMode)",
             "Paused: \(flag(settings.paused)), open at login: \(flag(settings.openAtLogin))",
         ]
         if let automatic = settings.updatesAutomatically {
@@ -108,6 +113,7 @@ extension DiagnosticsSummary.Settings {
                   singleAxisResize: settings.singleAxisResize,
                   swipes: settings.threeFingerSwipes,
                   mouse: settings.mouseFallback,
+                  mouseMode: settings.mouseMode.rawValue,
                   paused: settings.isPaused,
                   openAtLogin: openAtLogin,
                   updatesAutomatically: updatesAutomatically,

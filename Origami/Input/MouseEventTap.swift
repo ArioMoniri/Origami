@@ -6,11 +6,12 @@ import Foundation
 /// An event tap on the mouse buttons and the modifier keys, for the mouse
 /// fallback.
 ///
-/// The tap is an active one: its handler decides, event by event, whether
-/// the event goes on to the app under the pointer. Every mouse press in the
-/// session waits for that answer, so the tap runs on a thread of its own
-/// where nothing else can hold it up, and it only exists while the mouse
-/// fallback is switched on.
+/// The tap is normally an active one: its handler decides, event by event,
+/// whether the event goes on to the app under the pointer. Every mouse press
+/// in the session waits for that answer, so the tap runs on a thread of its
+/// own where nothing else can hold it up, and it only exists while the mouse
+/// fallback is switched on. A listen-only tap (used for scrolling) only
+/// watches: nothing waits for it.
 ///
 /// macOS switches a tap off if its handler is ever too slow, and whenever
 /// secure input starts. The tap switches itself back on and reports the
@@ -96,21 +97,25 @@ final class MouseEventTap {
         }
     }
 
-    private static let eventTypes: [CGEventType] = [
-        .leftMouseDown, .leftMouseDragged, .leftMouseUp,
-        .rightMouseDown, .rightMouseDragged, .rightMouseUp,
-        .flagsChanged,
-    ]
-
+    private let eventTypes: [CGEventType]
+    private let listenOnly: Bool
     private let handler: Handler
     private let interruption: () -> Void
     private var context: Context?
 
     /// - Parameters:
+    ///   - events: the event types to see.
+    ///   - listenOnly: only watch. The events are not held up for the
+    ///     handler, and its answer is ignored.
     ///   - handler: called on the tap's thread.
     ///   - onInterruption: called on the tap's thread after the tap was
     ///     switched off by macOS and has been switched back on.
-    init(handler: @escaping Handler, onInterruption: @escaping () -> Void) {
+    init(events: [CGEventType],
+         listenOnly: Bool = false,
+         handler: @escaping Handler,
+         onInterruption: @escaping () -> Void) {
+        eventTypes = events
+        self.listenOnly = listenOnly
         self.handler = handler
         interruption = onInterruption
     }
@@ -128,12 +133,12 @@ final class MouseEventTap {
         guard context == nil else { return true }
         let context = Context(handler: handler, interruption: interruption)
         var mask: CGEventMask = 0
-        for type in MouseEventTap.eventTypes {
+        for type in eventTypes {
             mask |= CGEventMask(1) << CGEventMask(type.rawValue)
         }
         guard let port = CGEvent.tapCreate(tap: .cgSessionEventTap,
                                            place: .headInsertEventTap,
-                                           options: .defaultTap,
+                                           options: listenOnly ? .listenOnly : .defaultTap,
                                            eventsOfInterest: mask,
                                            callback: mouseEventTapCallback,
                                            userInfo: Unmanaged.passUnretained(context).toOpaque()) else {
