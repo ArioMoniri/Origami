@@ -287,6 +287,8 @@ final class MouseFallbackControllerTests: XCTestCase {
     private var controller: MouseFallbackController!
     private var probed: [(point: CGPoint, excluded: Set<String>)] = []
     private var window: CGRect? = CGRect(x: 100, y: 100, width: 800, height: 600)
+    private var fullScreen = false
+    private var scheduled: [(delay: TimeInterval, work: () -> Void)] = []
 
     private let combo: ModifierCombo = [.option, .command]
     private let start = CGPoint(x: 500, y: 400)
@@ -297,6 +299,8 @@ final class MouseFallbackControllerTests: XCTestCase {
         defaults = UserDefaults(suiteName: suiteName)
         sink = FakeSink()
         probed = []
+        scheduled = []
+        fullScreen = false
         window = CGRect(x: 100, y: 100, width: 800, height: 600)
         controller = MouseFallbackController(settings: AppSettings(defaults: defaults),
                                              state: AppState(),
@@ -305,6 +309,10 @@ final class MouseFallbackControllerTests: XCTestCase {
                                              probe: { [unowned self] point, excluded in
                                                  self.probed.append((point, excluded))
                                                  return self.window
+                                             },
+                                             isFullScreen: { [unowned self] _ in self.fullScreen },
+                                             scheduleHold: { [unowned self] delay, work in
+                                                 self.scheduled.append((delay, work))
                                              })
     }
 
@@ -451,5 +459,356 @@ final class MouseFallbackControllerTests: XCTestCase {
         controller.apply(enabled { $0.combo = [.control, .option] })
         XCTAssertEqual(pressAndDrag(held: combo), [false, false])
         XCTAssertEqual(pressAndDrag(held: [.control, .option]), [true, true])
+    }
+
+    // MARK: No-keys modes
+
+    func testMiddleButtonModeLeavesTheOtherButtonsAlone() {
+        controller.apply(enabled { $0.mode = .middleButton })
+        XCTAssertEqual(pressAndDrag(.left, held: combo), [false, false])
+        XCTAssertFalse(controller.process(.up(.left), held: combo).consume)
+        XCTAssertEqual(pressAndDrag(.right, held: combo), [false, false])
+        XCTAssertFalse(controller.process(.up(.right), held: combo).consume)
+        XCTAssertEqual(sink.calls, [])
+    }
+
+    func testMiddleDragMovesWithoutKeys() {
+        controller.apply(enabled { $0.mode = .middleButton })
+        XCTAssertEqual(pressAndDrag(.middle, held: []), [true, true])
+        XCTAssertTrue(controller.process(.up(.middle), held: []).consume)
+        XCTAssertEqual(sink.calls, [
+            .began(.move, start),
+            .changed(GestureUpdate(kind: .move, delta: WindowDelta(dx: 10))),
+            .ended,
+        ])
+    }
+
+    func testAMiddleClickIsHandedBack() {
+        controller.apply(enabled { $0.mode = .middleButton })
+        XCTAssertTrue(controller.process(.down(.middle, at: start), held: []).consume)
+        XCTAssertEqual(controller.process(.up(.middle), held: []).clicks, [.click(.middle, at: start)])
+        XCTAssertEqual(sink.calls, [])
+    }
+
+    func testTheMiddleButtonDoesNothingInTheModifierKeysMode() {
+        controller.apply(enabled())
+        XCTAssertEqual(pressAndDrag(.middle, held: combo), [false, false])
+        XCTAssertFalse(controller.process(.up(.middle), held: combo).consume)
+        XCTAssertEqual(sink.calls, [])
+    }
+
+    func testNoKeysModesLeaveFullScreenWindowsAlone() {
+        fullScreen = true
+        controller.apply(enabled { $0.mode = .middleButton })
+        XCTAssertEqual(pressAndDrag(.middle, held: []), [false, false])
+        _ = controller.process(.up(.middle), held: [])
+        controller.apply(enabled { $0.mode = .rightHold })
+        XCTAssertFalse(controller.process(.down(.right, at: start), held: []).consume)
+        XCTAssertTrue(scheduled.isEmpty)
+        _ = controller.process(.up(.right), held: [])
+        // The modifier keys mode works as it always has.
+        controller.apply(enabled())
+        XCTAssertEqual(pressAndDrag(held: combo), [true, true])
+    }
+
+    func testARightHoldIsTimedAndThenMovesTheWindow() {
+        controller.apply(enabled { $0.mode = .rightHold })
+        XCTAssertTrue(controller.process(.down(.right, at: start), held: []).consume)
+        XCTAssertEqual(scheduled.map { $0.delay }, [MouseFallback.holdDelay])
+        XCTAssertEqual(sink.calls, [], "Nothing happens before the hold is up")
+        scheduled[0].work()
+        XCTAssertEqual(sink.calls, [.began(.move, start)], "The indicator shows as soon as the hold is up")
+        XCTAssertTrue(controller.process(.dragged(.right, to: CGPoint(x: 520, y: 400)), held: []).consume)
+        let release = controller.process(.up(.right), held: [])
+        XCTAssertTrue(release.consume)
+        XCTAssertTrue(release.clicks.isEmpty, "No context menu after a hold")
+        XCTAssertEqual(sink.calls, [
+            .began(.move, start),
+            .changed(GestureUpdate(kind: .move, delta: WindowDelta(dx: 20))),
+            .ended,
+        ])
+    }
+
+    func testAQuickRightClickIsHandedBackAndALateTimerDoesNothing() {
+        controller.apply(enabled { $0.mode = .rightHold })
+        XCTAssertTrue(controller.process(.down(.right, at: start), held: []).consume)
+        XCTAssertEqual(controller.process(.up(.right), held: []).clicks, [.click(.right, at: start)])
+        scheduled[0].work()
+        XCTAssertEqual(sink.calls, [])
+    }
+
+    func testAScrollWhileHoldingHandsThePressBack() {
+        controller.apply(enabled { $0.mode = .rightHold })
+        _ = controller.process(.down(.right, at: start), held: [])
+        let scroll = controller.process(.scrolled, held: [])
+        XCTAssertFalse(scroll.consume)
+        XCTAssertEqual(scroll.clicks, [.press(.right, at: start)])
+        scheduled[0].work()
+        XCTAssertFalse(controller.process(.up(.right), held: []).consume, "The release goes to the app")
+        XCTAssertEqual(sink.calls, [])
+    }
+
+    func testTheLeftButtonAndStrayScrollsAreLeftAloneInTheRightHoldMode() {
+        controller.apply(enabled { $0.mode = .rightHold })
+        XCTAssertEqual(pressAndDrag(.left, held: combo), [false, false])
+        XCTAssertFalse(controller.process(.up(.left), held: combo).consume)
+        XCTAssertEqual(controller.process(.scrolled, held: []).clicks, [])
+        XCTAssertEqual(sink.calls, [])
+        XCTAssertTrue(scheduled.isEmpty)
+    }
+
+    func testScrollsAreIgnoredInTheModifierKeysMode() {
+        controller.apply(enabled())
+        _ = pressAndDrag(held: combo)
+        XCTAssertEqual(controller.process(.scrolled, held: []).clicks, [])
+        XCTAssertEqual(sink.calls.count, 2, "The drag carries on: a scroll is not a key release")
+    }
+
+    func testEachModeListensOnlyToItsOwnButtonsAndNeverToScrolling() {
+        XCTAssertEqual(MouseFallbackController.events(for: .modifierKeys),
+                       [.leftMouseDown, .leftMouseDragged, .leftMouseUp,
+                        .rightMouseDown, .rightMouseDragged, .rightMouseUp,
+                        .flagsChanged])
+        XCTAssertEqual(MouseFallbackController.events(for: .middleButton),
+                       [.otherMouseDown, .otherMouseDragged, .otherMouseUp])
+        XCTAssertEqual(MouseFallbackController.events(for: .rightHold),
+                       [.rightMouseDown, .rightMouseDragged, .rightMouseUp])
+        for mode in MouseMode.allCases {
+            XCTAssertFalse(MouseFallbackController.events(for: mode).contains(.scrollWheel), mode.rawValue)
+        }
+    }
+
+    func testTheMouseModeIsSavedAndDefaultsToTheModifierKeys() {
+        let settings = AppSettings(defaults: defaults)
+        XCTAssertEqual(settings.mouseMode, .modifierKeys)
+        settings.mouseMode = .rightHold
+        XCTAssertEqual(AppSettings(defaults: defaults).mouseMode, .rightHold)
+        defaults.set("somethingElse", forKey: AppSettings.Key.mouseMode)
+        XCTAssertEqual(AppSettings(defaults: defaults).mouseMode, .modifierKeys)
+    }
+}
+
+final class WindowGripTests: XCTestCase {
+    private let frame = CGRect(x: 100, y: 200, width: 800, height: 400)
+
+    func testTheMiddleMovesAndTheOuterQuarterResizes() {
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 500, y: 400), in: frame), .move)
+        // Just inside the middle half on both axes.
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 300, y: 300), in: frame), .move)
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 700, y: 500), in: frame), .move)
+    }
+
+    func testCornersDragBothEdges() {
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 110, y: 210), in: frame), .resize(ResizeHandle(.topLeft)))
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 890, y: 210), in: frame), .resize(ResizeHandle(.topRight)))
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 110, y: 590), in: frame), .resize(ResizeHandle(.bottomLeft)))
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 890, y: 590), in: frame), .resize(ResizeHandle(.bottomRight)))
+    }
+
+    func testEdgesDragOneEdge() {
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 500, y: 210), in: frame), .resize(.top))
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 500, y: 590), in: frame), .resize(.bottom))
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 110, y: 400), in: frame), .resize(.left))
+        XCTAssertEqual(WindowGrip.pick(at: CGPoint(x: 890, y: 400), in: frame), .resize(.right))
+    }
+
+    func testAnEmptyFrameMoves() {
+        XCTAssertEqual(WindowGrip.pick(at: .zero, in: .zero), .move)
+    }
+
+    func testDraggingAnEdgeKeepsTheOppositeEdgeAndTheOtherAxisStill() {
+        XCTAssertEqual(ResizeHandle.right.delta(dx: 30, dy: 50).applied(to: frame),
+                       CGRect(x: 100, y: 200, width: 830, height: 400))
+        XCTAssertEqual(ResizeHandle.top.delta(dx: 30, dy: -50).applied(to: frame),
+                       CGRect(x: 100, y: 150, width: 800, height: 450))
+        XCTAssertEqual(ResizeHandle.left.delta(dx: 30, dy: 50).applied(to: frame),
+                       CGRect(x: 130, y: 200, width: 770, height: 400))
+        XCTAssertEqual(ResizeHandle.bottom.delta(dx: 30, dy: 50).applied(to: frame),
+                       CGRect(x: 100, y: 200, width: 800, height: 450))
+    }
+
+    func testCornerHandlesMatchTheCornerMaths() {
+        for corner in ResizeCorner.allCases {
+            XCTAssertEqual(ResizeHandle(corner).delta(dx: 12, dy: -7).applied(to: frame),
+                           corner.delta(dx: 12, dy: -7).applied(to: frame), corner.rawValue)
+        }
+    }
+
+    func testAWindowCoveringAWholeDisplayCountsAsFullScreen() {
+        let display = CGRect(x: 0, y: 0, width: 1440, height: 900)
+        XCTAssertTrue(WindowProbe.coversWholeDisplay(display, displays: [display]))
+        XCTAssertFalse(WindowProbe.coversWholeDisplay(CGRect(x: 0, y: 25, width: 1440, height: 875), displays: [display]),
+                       "A zoomed window below the menu bar is not full screen")
+        XCTAssertTrue(WindowProbe.coversWholeDisplay(CGRect(x: 1440, y: 0, width: 1920, height: 1080),
+                                                     displays: [display, CGRect(x: 1440, y: 0, width: 1920, height: 1080)]))
+    }
+}
+
+/// Pressing without keys: the middle button at once, the right button after
+/// a hold.
+final class MouseFallbackNoKeysTests: XCTestCase {
+    private typealias Result = MouseFallback.Result
+
+    private let window = CGRect(x: 100, y: 100, width: 800, height: 600)
+    private let middle = CGPoint(x: 500, y: 400)
+    private let bottomRight = CGPoint(x: 880, y: 680)
+
+    private func target(_ point: CGPoint) -> CGRect? {
+        window.contains(point) ? window : nil
+    }
+
+    private func hold(_ m: inout MouseFallback, at point: CGPoint) -> Result {
+        m.handle(.down(.right, at: point), armed: true, holdFirst: true, target: target)
+    }
+
+    private func elapse(_ m: inout MouseFallback) -> Result {
+        m.handle(.holdElapsed(press: m.pressNumber), armed: true, target: target)
+    }
+
+    func testAQuickRightClickIsHandedBack() {
+        var m = MouseFallback()
+        XCTAssertEqual(hold(&m, at: middle), Result(consume: true))
+        XCTAssertTrue(m.isHolding)
+        XCTAssertEqual(m.handle(.dragged(.right, to: CGPoint(x: 501, y: 401)), armed: true, target: target),
+                       Result(consume: true), "A little tremor is still a click")
+        XCTAssertEqual(m.handle(.up(.right), armed: true, target: target),
+                       Result(consume: true, effects: [.click(.right, at: middle)]))
+        XCTAssertFalse(m.ownsButton)
+    }
+
+    func testHoldThenDragMovesTheWindow() {
+        var m = MouseFallback()
+        _ = hold(&m, at: middle)
+        XCTAssertEqual(elapse(&m), Result(effects: [.began(.move, at: middle)]))
+        XCTAssertTrue(m.isDragging)
+        XCTAssertEqual(m.handle(.dragged(.right, to: CGPoint(x: 540, y: 380)), armed: true, target: target),
+                       Result(consume: true, effects: [
+                           .changed(GestureUpdate(kind: .move, delta: WindowDelta(dx: 40, dy: -20))),
+                       ]))
+        XCTAssertEqual(m.handle(.up(.right), armed: true, target: target), Result(consume: true, effects: [.ended]))
+    }
+
+    func testAHoldNearACornerResizesFromThere() {
+        var m = MouseFallback()
+        _ = hold(&m, at: bottomRight)
+        XCTAssertEqual(elapse(&m).effects, [.began(.resize, at: bottomRight)])
+        XCTAssertEqual(m.handle(.dragged(.right, to: CGPoint(x: 900, y: 700)), armed: true, target: target).effects,
+                       [.changed(GestureUpdate(kind: .resize, delta: WindowDelta(dw: 20, dh: 20)))])
+    }
+
+    func testMovingBeforeTheHoldIsUpHandsThePressBackAndLetsTheRestThrough() {
+        var m = MouseFallback()
+        _ = hold(&m, at: middle)
+        XCTAssertEqual(m.handle(.dragged(.right, to: CGPoint(x: 520, y: 400)), armed: true, target: target),
+                       Result(consume: true, effects: [.press(.right, at: middle)]))
+        XCTAssertFalse(m.ownsButton)
+        XCTAssertEqual(m.handle(.dragged(.right, to: CGPoint(x: 540, y: 400)), armed: true, target: target), Result())
+        XCTAssertEqual(elapse(&m), Result(), "The timer of a press given back does nothing")
+        XCTAssertEqual(m.handle(.up(.right), armed: true, target: target), Result())
+    }
+
+    func testAScrollWhileHoldingCancelsAndHandsThePressBack() {
+        var m = MouseFallback()
+        _ = hold(&m, at: middle)
+        XCTAssertEqual(m.handle(.scrolled, armed: true, target: target),
+                       Result(effects: [.press(.right, at: middle)]))
+        XCTAssertEqual(elapse(&m), Result())
+        XCTAssertEqual(m.handle(.up(.right), armed: true, target: target), Result())
+    }
+
+    func testReleasingAfterTheHoldWithoutMovingDoesNothing() {
+        var m = MouseFallback()
+        _ = hold(&m, at: middle)
+        _ = elapse(&m)
+        XCTAssertEqual(m.handle(.up(.right), armed: true, target: target),
+                       Result(consume: true, effects: [.ended]), "No click, so no context menu")
+    }
+
+    func testScrollingNeverMovesAHeldWindow() {
+        var m = MouseFallback()
+        _ = hold(&m, at: middle)
+        _ = elapse(&m)
+        for _ in 0..<5 {
+            XCTAssertEqual(m.handle(.scrolled, armed: true, target: target), Result())
+        }
+        XCTAssertTrue(m.isDragging)
+        XCTAssertEqual(m.handle(.up(.right), armed: true, target: target).effects, [.ended])
+    }
+
+    func testAStaleTimerIsIgnored() {
+        var m = MouseFallback()
+        _ = hold(&m, at: middle)
+        let first = m.pressNumber
+        _ = m.handle(.up(.right), armed: true, target: target)
+        _ = hold(&m, at: middle)
+        XCTAssertEqual(m.handle(.holdElapsed(press: first), armed: true, target: target), Result())
+        XCTAssertTrue(m.isHolding)
+    }
+
+    func testNothingIsHeldOverTheDesktopOrWhenNotArmed() {
+        var m = MouseFallback()
+        XCTAssertEqual(m.handle(.down(.right, at: CGPoint(x: 10, y: 10)), armed: true, holdFirst: true, target: target),
+                       Result())
+        XCTAssertEqual(m.handle(.down(.right, at: middle), armed: false, holdFirst: true, target: target), Result())
+        XCTAssertFalse(m.ownsButton)
+    }
+
+    func testAMiddleDragMovesFromTheMiddleAndResizesFromAnEdge() {
+        var m = MouseFallback()
+        _ = m.handle(.down(.middle, at: middle), armed: true, target: target)
+        XCTAssertEqual(m.handle(.dragged(.middle, to: CGPoint(x: 510, y: 400)), armed: true, target: target).effects,
+                       [.began(.move, at: middle), .changed(GestureUpdate(kind: .move, delta: WindowDelta(dx: 10)))])
+        _ = m.handle(.up(.middle), armed: true, target: target)
+
+        let rightEdge = CGPoint(x: 880, y: 400)
+        _ = m.handle(.down(.middle, at: rightEdge), armed: true, target: target)
+        XCTAssertEqual(m.handle(.dragged(.middle, to: CGPoint(x: 890, y: 420)), armed: true, target: target).effects,
+                       [.began(.resize, at: rightEdge), .changed(GestureUpdate(kind: .resize, delta: WindowDelta(dw: 10)))])
+    }
+
+    func testAScrollBeforeAMiddleDragHandsThePressBack() {
+        var m = MouseFallback()
+        _ = m.handle(.down(.middle, at: middle), armed: true, target: target)
+        XCTAssertEqual(m.handle(.scrolled, armed: true, target: target).effects, [.press(.middle, at: middle)])
+        XCTAssertEqual(m.handle(.dragged(.middle, to: CGPoint(x: 600, y: 400)), armed: true, target: target), Result(),
+                       "A scroll is never the start of a drag")
+    }
+
+    func testTheHoldIsLongerThanAClickButStillShort() {
+        XCTAssertGreaterThanOrEqual(MouseFallback.holdDelay, 0.25)
+        XCTAssertLessThanOrEqual(MouseFallback.holdDelay, 0.5)
+    }
+}
+
+final class MultitouchDeviceKindTests: XCTestCase {
+    func testMagicMiceAreNotTrackpads() {
+        XCTAssertEqual(MultitouchDeviceKind.classify(familyID: 112), .mouse)
+        XCTAssertEqual(MultitouchDeviceKind.classify(familyID: 113), .mouse)
+    }
+
+    func testTrackpadsAreTrackpads() {
+        // Built-in trackpads, then Magic Trackpads.
+        for family: Int32 in [98, 99, 100, 101, 102, 103, 104, 105, 109, 128, 129, 130] {
+            XCTAssertEqual(MultitouchDeviceKind.classify(familyID: family), .trackpad, "\(family)")
+        }
+    }
+
+    func testAnUnknownDeviceIsTakenForATrackpadAsBefore() {
+        XCTAssertEqual(MultitouchDeviceKind.classify(familyID: nil), .trackpad)
+    }
+}
+
+final class MouseModeHelpTests: XCTestCase {
+    func testEachModeHasItsOwnGuide() {
+        let guides = MouseMode.allCases.map { SettingHelp.content(for: .mouse, keys: "\u{2303}\u{21E7}", mouseMode: $0) }
+        XCTAssertEqual(Set(guides.map(\.note)).count, MouseMode.allCases.count)
+        XCTAssertEqual(guides.map(\.picture), [
+            .mouse(effect: "arrow.up.left.and.arrow.down.right"),
+            .middleMouse(effect: "arrow.up.left.and.arrow.down.right"),
+            .rightMouse(effect: "arrow.up.left.and.arrow.down.right"),
+        ])
+        for guide in guides {
+            XCTAssertEqual(guide.steps.count, 3)
+        }
     }
 }

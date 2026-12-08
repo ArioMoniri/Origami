@@ -32,6 +32,7 @@ Free and open source. Signed and notarized by Apple. Updates itself.
 | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>⇧</kbd> | Pinch or spread | Resizes and keeps the aspect ratio |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Swipe **three fingers** (optional) | Left or right fills that half, up fills the screen, down puts the window back |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> | Drag with the **mouse** (optional) | Left button moves the window, right button resizes it from the nearest corner |
+| No keys | Drag with the **middle button**, or **hold the right button** still for a moment and drag (optional) | Moves the window; started near a corner or edge, resizes from there. Hold right button works with any mouse, including Magic Mouse |
 | | Click the size shown after a resize, or choose **Resize Window To** in the menu | Sets an exact size: type a width and a height, or pick a preset |
 | A shortcut you record (optional) | Point at a window and press it | Opens the same panel for that window, ready for typing |
 
@@ -131,7 +132,7 @@ are in the [user guide](docs/GUIDE.md).
 | Snap to edges | Releasing a window against an edge fills that half, a corner that quarter, the top the whole screen. Off by default. |
 | Resize one direction at a time | A pinch that runs mostly along one direction changes only the width or only the height. Off by default. |
 | Three-finger swipes | With the keys held, swipe left or right for a half, up to fill the screen, down to put the window back. Off by default. |
-| Use with a mouse | With the keys held, left-drag moves the window under the pointer and right-drag resizes it from the nearest corner. Off by default. |
+| Use with a mouse | Drag windows with a mouse. **Drag with** picks how: **Modifier keys** (hold the keys, left-drag moves, right-drag resizes from the nearest corner; the default), **Middle button** (no keys: middle-drag moves, or resizes when started near a corner or edge), or **Hold right button** (no keys, any mouse including Magic Mouse: hold the right button still for a moment, then drag). Clicks, right-clicks and scrolling keep working; trackpad gestures always need the keys. Off by default. |
 | Window sizes | The presets offered under **Resize Window To** and in the exact-size panel. Starts with 1280 × 800, 1440 × 900, 1512 × 982, 1920 × 1080, 1024 × 768, iPhone and iPad; add, rename and remove your own. |
 | Exact size shortcut | A keyboard shortcut you record that opens the exact-size panel for the window under the pointer, from any app. None by default; <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd> is suggested. |
 | Bring window to front | Raise the window you are moving. Turn it off to rearrange background windows. |

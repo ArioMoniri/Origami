@@ -46,6 +46,14 @@ enum WindowProbe {
         }
         return nil
     }
+
+    /// A window that covers a whole display, menu bar included: a
+    /// full-screen window, as far as the window list can tell.
+    static func coversWholeDisplay(_ bounds: CGRect, displays: [CGRect]) -> Bool {
+        displays.contains { display in
+            bounds.contains(display.insetBy(dx: 1, dy: 1))
+        }
+    }
 }
 
 #if canImport(AppKit)
@@ -64,6 +72,16 @@ extension WindowProbe {
             let alpha = (info[kCGWindowAlpha as String] as? NSNumber)?.doubleValue ?? 1
             return Entry(bounds: bounds, layer: layer, pid: pid.int32Value, alpha: CGFloat(alpha))
         }
+    }
+
+    /// Whether `bounds` (Accessibility coordinates) covers a whole display.
+    /// Safe from any thread.
+    static func coversWholeDisplay(_ bounds: CGRect) -> Bool {
+        var count: UInt32 = 0
+        guard CGGetActiveDisplayList(0, nil, &count) == .success, count > 0 else { return false }
+        var ids = [CGDirectDisplayID](repeating: 0, count: Int(count))
+        guard CGGetActiveDisplayList(count, &ids, &count) == .success else { return false }
+        return coversWholeDisplay(bounds, displays: ids.prefix(Int(count)).map { CGDisplayBounds($0) })
     }
 
     /// The frame of the window under `point` (Accessibility coordinates)

@@ -59,10 +59,30 @@ struct GestureSettingsTab: View {
                                  modifiers: settings.modifiers)
                 }
                 Toggle(isOn: $settings.mouseFallback) {
-                    SettingLabel("Use with a mouse",
-                                 caption: "Hold \(settings.modifiers.symbols), then drag with the left button to move a window or with the right button to resize it.",
-                                 help: help(.mouse),
-                                 modifiers: settings.modifiers)
+                    switch settings.mouseMode {
+                    case .middleButton:
+                        SettingLabel("Use with a mouse",
+                                     caption: "Drag with the middle button to move a window. Start near a corner or edge to resize it.",
+                                     help: help(.mouse),
+                                     modifiers: settings.modifiers)
+                    case .rightHold:
+                        SettingLabel("Use with a mouse",
+                                     caption: "Hold the right button still for a moment, then drag to move a window, or start near a corner or edge to resize it. Works with any mouse, including Magic Mouse.",
+                                     help: help(.mouse),
+                                     modifiers: settings.modifiers)
+                    case .modifierKeys:
+                        SettingLabel("Use with a mouse",
+                                     caption: "Hold \(settings.modifiers.symbols), then drag with the left button to move a window or with the right button to resize it.",
+                                     help: help(.mouse),
+                                     modifiers: settings.modifiers)
+                    }
+                }
+                if settings.mouseFallback {
+                    Picker("Drag with", selection: $settings.mouseMode) {
+                        Text("Modifier keys").tag(MouseMode.modifierKeys)
+                        Text("Middle button").tag(MouseMode.middleButton)
+                        Text("Hold right button").tag(MouseMode.rightHold)
+                    }
                 }
             }
 
@@ -104,7 +124,7 @@ struct GestureSettingsTab: View {
     }
 
     private func help(_ topic: SettingHelp.Topic) -> SettingHelp {
-        SettingHelp.content(for: topic, keys: settings.modifiers.symbols)
+        SettingHelp.content(for: topic, keys: settings.modifiers.symbols, mouseMode: settings.mouseMode)
     }
 
     // MARK: Keys

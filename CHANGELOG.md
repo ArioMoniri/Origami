@@ -7,6 +7,22 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Use a mouse without holding keys.** Settings › Gestures › Use with a
+  mouse has a new **Drag with** choice. **Middle button**: drag with the
+  middle button to move a window, or start near a corner or edge to resize it
+  from there. **Hold right button**, for any mouse including Magic Mouse and
+  two-button mice: hold the right button still for a moment, then drag. A
+  middle click, a quick right-click and scrolling work as before, and trackpad
+  gestures still need the keys. **Modifier keys** stays the default.
+
+### Fixed
+
+- A Magic Mouse's touch surface is no longer listened to as if it were a
+  trackpad, so resting a hand on it or scrolling with it can never drive a
+  trackpad gesture.
+
 ## [2.2.1] - 2026-12-07
 
 ### Added
