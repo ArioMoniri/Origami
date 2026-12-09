@@ -4,6 +4,7 @@ import CoreGraphics
 import Foundation
 #if canImport(AppKit)
 import AppKit
+import ApplicationServices
 #endif
 
 /// A quick answer to "is there a window here that Origami may touch, and
@@ -54,6 +55,23 @@ enum WindowProbe {
             bounds.contains(display.insetBy(dx: 1, dy: 1))
         }
     }
+
+    /// Whether a window is in macOS full screen.
+    ///
+    /// A full-screen window always covers its display, but so does a zoomed
+    /// window on a display whose menu bar and Dock hide themselves, so
+    /// covering the display only raises the question. The window's own
+    /// answer (`AXFullScreen`) settles it; when that cannot be read, the
+    /// geometry is all there is to go by.
+    ///
+    /// - Parameters:
+    ///   - coversDisplay: `coversWholeDisplay` for the window.
+    ///   - fullScreenAttribute: the window's `AXFullScreen`, or `nil` when
+    ///     it could not be read. Only asked for when `coversDisplay`.
+    static func isFullScreen(coversDisplay: Bool, fullScreenAttribute: () -> Bool?) -> Bool {
+        guard coversDisplay else { return false }
+        return fullScreenAttribute() ?? true
+    }
 }
 
 #if canImport(AppKit)
@@ -82,6 +100,36 @@ extension WindowProbe {
         var ids = [CGDirectDisplayID](repeating: 0, count: Int(count))
         guard CGGetActiveDisplayList(count, &ids, &count) == .success else { return false }
         return coversWholeDisplay(bounds, displays: ids.prefix(Int(count)).map { CGDisplayBounds($0) })
+    }
+
+    /// Whether the window at `bounds` (Accessibility coordinates, as
+    /// `target` returned them) is in macOS full screen. Only a window that
+    /// covers a display is asked, with a short timeout. Safe from any
+    /// thread.
+    static func isFullScreen(_ bounds: CGRect) -> Bool {
+        isFullScreen(coversDisplay: coversWholeDisplay(bounds)) {
+            fullScreenAttribute(ofWindowAt: bounds)
+        }
+    }
+
+    /// `AXFullScreen` of the frontmost ordinary window with these bounds,
+    /// or `nil` when it cannot be read.
+    private static func fullScreenAttribute(ofWindowAt bounds: CGRect) -> Bool? {
+        guard let entry = onScreenEntries().first(where: { $0.layer == 0 && $0.bounds == bounds }) else {
+            return nil
+        }
+        let application = AXUIElementCreateApplication(entry.pid)
+        // On the thread that delivers mouse events: never wait long.
+        AXUIElementSetMessagingTimeout(application, 0.1)
+        for window in AX.elements(application, kAXWindowsAttribute) {
+            guard let origin = AX.point(window, kAXPositionAttribute),
+                  let size = AX.size(window, kAXSizeAttribute) else { continue }
+            let frame = CGRect(origin: origin, size: size)
+            guard abs(frame.minX - bounds.minX) <= 2, abs(frame.minY - bounds.minY) <= 2,
+                  abs(frame.width - bounds.width) <= 2, abs(frame.height - bounds.height) <= 2 else { continue }
+            return AX.bool(window, AXWindow.fullScreenAttribute)
+        }
+        return nil
     }
 
     /// The frame of the window under `point` (Accessibility coordinates)

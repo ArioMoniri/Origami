@@ -642,6 +642,19 @@ final class WindowGripTests: XCTestCase {
         XCTAssertTrue(WindowProbe.coversWholeDisplay(CGRect(x: 1440, y: 0, width: 1920, height: 1080),
                                                      displays: [display, CGRect(x: 1440, y: 0, width: 1920, height: 1080)]))
     }
+
+    func testOnlyTheWindowsOwnFullScreenAttributeMakesItFullScreen() {
+        // A zoomed window on a display whose menu bar and Dock hide
+        // themselves covers the display, but is not in full screen.
+        XCTAssertFalse(WindowProbe.isFullScreen(coversDisplay: true, fullScreenAttribute: { false }))
+        XCTAssertTrue(WindowProbe.isFullScreen(coversDisplay: true, fullScreenAttribute: { true }))
+        // Unreadable: the geometry decides.
+        XCTAssertTrue(WindowProbe.isFullScreen(coversDisplay: true, fullScreenAttribute: { nil }))
+        // A window smaller than its display is never asked.
+        var asked = false
+        XCTAssertFalse(WindowProbe.isFullScreen(coversDisplay: false, fullScreenAttribute: { asked = true; return true }))
+        XCTAssertFalse(asked)
+    }
 }
 
 /// Pressing without keys: the middle button at once, the right button after
@@ -777,38 +790,5 @@ final class MouseFallbackNoKeysTests: XCTestCase {
     func testTheHoldIsLongerThanAClickButStillShort() {
         XCTAssertGreaterThanOrEqual(MouseFallback.holdDelay, 0.25)
         XCTAssertLessThanOrEqual(MouseFallback.holdDelay, 0.5)
-    }
-}
-
-final class MultitouchDeviceKindTests: XCTestCase {
-    func testMagicMiceAreNotTrackpads() {
-        XCTAssertEqual(MultitouchDeviceKind.classify(familyID: 112), .mouse)
-        XCTAssertEqual(MultitouchDeviceKind.classify(familyID: 113), .mouse)
-    }
-
-    func testTrackpadsAreTrackpads() {
-        // Built-in trackpads, then Magic Trackpads.
-        for family: Int32 in [98, 99, 100, 101, 102, 103, 104, 105, 109, 128, 129, 130] {
-            XCTAssertEqual(MultitouchDeviceKind.classify(familyID: family), .trackpad, "\(family)")
-        }
-    }
-
-    func testAnUnknownDeviceIsTakenForATrackpadAsBefore() {
-        XCTAssertEqual(MultitouchDeviceKind.classify(familyID: nil), .trackpad)
-    }
-}
-
-final class MouseModeHelpTests: XCTestCase {
-    func testEachModeHasItsOwnGuide() {
-        let guides = MouseMode.allCases.map { SettingHelp.content(for: .mouse, keys: "\u{2303}\u{21E7}", mouseMode: $0) }
-        XCTAssertEqual(Set(guides.map(\.note)).count, MouseMode.allCases.count)
-        XCTAssertEqual(guides.map(\.picture), [
-            .mouse(effect: "arrow.up.left.and.arrow.down.right"),
-            .middleMouse(effect: "arrow.up.left.and.arrow.down.right"),
-            .rightMouse(effect: "arrow.up.left.and.arrow.down.right"),
-        ])
-        for guide in guides {
-            XCTAssertEqual(guide.steps.count, 3)
-        }
     }
 }

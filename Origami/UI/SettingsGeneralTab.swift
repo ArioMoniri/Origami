@@ -46,6 +46,7 @@ struct GeneralSettingsTab: View {
 
     @State private var openAtLogin: Bool
     @State private var loginError: String?
+    @State private var checksForUpdates: Bool
     @State private var updatesAutomatically: Bool
     /// A display with a camera housing is attached, so the indicator can
     /// live in the notch.
@@ -56,6 +57,7 @@ struct GeneralSettingsTab: View {
         self.settings = env.settings
         self.permissions = env.permissions
         _openAtLogin = State(initialValue: env.loginItem.isEnabled)
+        _checksForUpdates = State(initialValue: env.actions.checksForUpdatesAutomatically)
         _updatesAutomatically = State(initialValue: env.actions.updatesAutomatically)
     }
 
@@ -110,6 +112,14 @@ struct GeneralSettingsTab: View {
 
             if env.actions.canCheckForUpdates {
                 Section {
+                    Toggle(isOn: Binding(get: { checksForUpdates }, set: { setChecksForUpdates($0) })) {
+                        SettingLabel("Check for updates automatically",
+                                     caption: checksForUpdates
+                                         ? "Origami looks for a new version once a day and shows a banner when it finds one."
+                                         : "Origami looks for a new version only when you click Check Now.",
+                                     help: help(.updates),
+                                     modifiers: settings.modifiers)
+                    }
                     Toggle(isOn: Binding(get: { updatesAutomatically }, set: { setUpdatesAutomatically($0) })) {
                         SettingLabel("Update automatically",
                                      caption: updatesAutomatically
@@ -118,6 +128,9 @@ struct GeneralSettingsTab: View {
                                      help: help(.updates),
                                      modifiers: settings.modifiers)
                     }
+                    // Downloading by itself needs the daily check to find
+                    // something.
+                    .disabled(!checksForUpdates)
                     HStack {
                         Text("Version \(AppInfo.version)")
                             .foregroundColor(.secondary)
@@ -150,6 +163,7 @@ struct GeneralSettingsTab: View {
                                                     showsAccessHelp: permissions.showsStaleEntryHelp))
         .onAppear {
             openAtLogin = env.loginItem.isEnabled
+            checksForUpdates = env.actions.checksForUpdatesAutomatically
             updatesAutomatically = env.actions.updatesAutomatically
             permissions.refresh()
             hasNotch = DisplayGeometry.anyScreenHasNotch
@@ -218,6 +232,11 @@ struct GeneralSettingsTab: View {
             openAtLogin = env.loginItem.isEnabled
             loginError = String(localized: "Couldn't change this setting. \(error.localizedDescription)")
         }
+    }
+
+    private func setChecksForUpdates(_ enabled: Bool) {
+        env.actions.checksForUpdatesAutomatically = enabled
+        checksForUpdates = env.actions.checksForUpdatesAutomatically
     }
 
     private func setUpdatesAutomatically(_ enabled: Bool) {

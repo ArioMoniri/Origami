@@ -40,7 +40,7 @@ enum SettingsTab: Int, CaseIterable {
         // The switches, the Diagnostics section and the Permission row.
         var height: CGFloat = 340 + DiagnosticsSection.height
         // The Updates section is only there when the updater is set up.
-        if showsUpdates { height += 150 }
+        if showsUpdates { height += 200 }
         if accessIsOff { height += 44 }
         if accessIsOff, showsAccessHelp { height += 62 }
         return height

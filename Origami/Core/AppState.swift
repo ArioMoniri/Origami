@@ -71,7 +71,11 @@ protocol AppActions: AnyObject {
     func checkForUpdates()
     /// `false` in builds with no update feed configured (local and CI builds).
     var canCheckForUpdates: Bool { get }
-    /// "Update automatically": install new versions without asking.
+    /// "Check for updates automatically": look for a new version once a
+    /// day. On unless the user turns it off.
+    var checksForUpdatesAutomatically: Bool { get set }
+    /// "Update automatically": install new versions without asking. Only
+    /// matters while the daily check is on.
     var updatesAutomatically: Bool { get set }
     /// Brings the update banner back (from its row in the menu), or after
     /// an update the What's New window.

@@ -82,7 +82,7 @@ final class MouseFallbackController {
          permissions: PermissionManager,
          sink: PointerGestureSink,
          probe: @escaping (CGPoint, Set<String>) -> CGRect? = { WindowProbe.target(at: $0, excluding: $1) },
-         isFullScreen: @escaping (CGRect) -> Bool = { WindowProbe.coversWholeDisplay($0) },
+         isFullScreen: @escaping (CGRect) -> Bool = { WindowProbe.isFullScreen($0) },
          scheduleHold: @escaping (TimeInterval, @escaping () -> Void) -> Void = MouseFallbackController.scheduleOnTimerQueue) {
         self.settings = settings
         self.state = state

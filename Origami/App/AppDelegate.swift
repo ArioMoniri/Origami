@@ -373,7 +373,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
             guard let self else { return }
             if let event {
-                self.updates.handle(event)
+                self.updates.handle(event, isPreview: preview != nil)
                 if case .launchedUpdated(let info) = event {
                     // In front once, without taking the keyboard from the
                     // app the user is in.
@@ -525,6 +525,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppActions {
 
     var canCheckForUpdates: Bool {
         updater?.canCheckForUpdates ?? false
+    }
+
+    var checksForUpdatesAutomatically: Bool {
+        get { updater?.checksAutomatically ?? false }
+        set { updater?.checksAutomatically = newValue }
     }
 
     var updatesAutomatically: Bool {

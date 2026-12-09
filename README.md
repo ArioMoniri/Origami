@@ -140,6 +140,7 @@ are in the [user guide](docs/GUIDE.md).
 | Haptic feedback | A light tap on Force Touch trackpads, for example at a snap zone. |
 | Ignored apps | Apps Origami leaves alone: games, virtual machines, remote-desktop clients. **Turn Off in "App"** in the menu adds the app you were just in. |
 | Open at login | Start Origami when you log in. |
+| Check for updates automatically | Look for a new version once a day and show a banner when there is one. On by default. Off: Origami only looks when you click **Check Now**. |
 | Update automatically | Install new versions in the background; a banner under the menu bar icon says when one is ready, and a What's New window opens after the update. Off: the banner announces a new version and waits for you. |
 
 </details>
@@ -168,8 +169,10 @@ never makes the gesture stutter.
 <summary><b>Does it work with an external trackpad?</b></summary>
 
 Yes. Built-in trackpads and Magic Trackpads are supported, several at once, and
-one connected after launch is picked up without a restart. A mouse on its own
-works once **Use with a mouse** is switched on in Settings.
+one connected after launch is picked up without a restart. The touch surface
+of a Magic Mouse works the same way: with the keys held, slide one finger to
+move, pinch to resize; without the keys it only scrolls. Any mouse can also drag
+windows once **Use with a mouse** is switched on in Settings.
 
 </details>
 

@@ -2146,67 +2146,132 @@
         }
       }
     },
-    "Check Now looks for a new version straight away." : {
-      "comment" : "Step 3 of the guide for Updates. Check Now is the name of a button.",
+    "Check for updates automatically" : {
+      "comment" : "Setting title (switch): look for a new version once a day.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«التحقق الآن» يبحث فورًا عن إصدار جديد."
+            "value" : "التحقق من التحديثات تلقائيًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Jetzt suchen“ sucht sofort nach einer neuen Version."
+            "value" : "Automatisch nach Updates suchen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check Now looks for a new version straight away."
+            "value" : "Check for updates automatically"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Buscar ahora» busca una versión nueva al momento."
+            "value" : "Buscar actualizaciones automáticamente"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«اکنون بررسی شود» بی‌درنگ به‌دنبال نسخهٔ جدید می‌گردد."
+            "value" : "بررسی خودکار به‌روزرسانی‌ها"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« Rechercher » lance immédiatement la recherche d’une nouvelle version."
+            "value" : "Rechercher automatiquement les mises à jour"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Verifica ora” cerca subito una nuova versione."
+            "value" : "Cerca aggiornamenti automaticamente"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「今すぐ確認」を押すと、すぐに新しいバージョンを探します。"
+            "value" : "アップデートを自動的に確認"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Şimdi Denetle” hemen yeni bir sürüm arar."
+            "value" : "Güncellemeleri otomatik olarak denetle"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“立即检查”会马上查找新版本。"
+            "value" : "自动检查更新"
+          }
+        }
+      }
+    },
+    "Check for updates automatically: Origami looks for a new version once a day and shows a banner under the menu bar icon, once per version. Off: it only looks when you click Check Now." : {
+      "comment" : "Step in the guide for Updates.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحقق من التحديثات تلقائيًا: يبحث Origami عن إصدار جديد مرة واحدة يوميًا ويعرض شعارًا أسفل أيقونة شريط القوائم، مرة واحدة لكل إصدار. عند الإيقاف: لا يبحث إلا عند النقر على «التحقق الآن»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch nach Updates suchen: Origami sucht einmal täglich nach einer neuen Version und zeigt unter dem Menüleistensymbol ein Banner, einmal pro Version. Aus: Origami sucht nur, wenn du auf „Jetzt suchen“ klickst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for updates automatically: Origami looks for a new version once a day and shows a banner under the menu bar icon, once per version. Off: it only looks when you click Check Now."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar actualizaciones automáticamente: Origami busca una versión nueva una vez al día y muestra un aviso bajo el icono de la barra de menús, una vez por versión. Desactivado: solo busca cuando haces clic en «Buscar ahora»."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بررسی خودکار به‌روزرسانی‌ها: Origami روزی یک بار به‌دنبال نسخهٔ جدید می‌گردد و زیر نماد نوار منو یک بنر نشان می‌دهد، برای هر نسخه یک بار. خاموش: فقط وقتی روی «اکنون بررسی شود» کلیک کنید جست‌وجو می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher automatiquement les mises à jour : Origami recherche une nouvelle version une fois par jour et affiche une bannière sous l’icône de la barre des menus, une fois par version. Désactivé : il ne recherche que lorsque vous cliquez sur « Rechercher »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca aggiornamenti automaticamente: Origami cerca una nuova versione una volta al giorno e mostra un banner sotto l’icona nella barra dei menu, una volta per versione. Disattivato: cerca solo quando fai clic su «Verifica ora»."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを自動的に確認：Origami は 1 日に 1 回新しいバージョンを確認し、メニューバーのアイコンの下にバナーを表示します（バージョンごとに 1 回）。オフ：「今すぐ確認」をクリックしたときだけ確認します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeleri otomatik olarak denetle: Origami günde bir kez yeni sürüm arar ve menü çubuğu simgesinin altında, her sürüm için bir kez bir başlık gösterir. Kapalı: yalnızca Şimdi Denetle’yi tıkladığınızda arar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动检查更新：Origami 每天查找一次新版本，并在菜单栏图标下方显示横幅，每个版本一次。关闭时：只在你点按“立即检查”时查找。"
           }
         }
       }
@@ -8842,7 +8907,7 @@
       }
     },
     "Name" : {
-      "comment" : "Accessibility label of the optional name of a size preset.",
+      "comment" : "Accessibility label of the optional name of a size preset, and the placeholder of that field when the size has no common aspect ratio.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -11701,6 +11766,71 @@
         }
       }
     },
+    "Origami looks for a new version once a day and shows a banner when it finds one." : {
+      "comment" : "Caption under Check for updates automatically, while it is on.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبحث Origami عن إصدار جديد مرة واحدة يوميًا ويعرض شعارًا عندما يجد واحدًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami sucht einmal täglich nach einer neuen Version und zeigt ein Banner, wenn es eine findet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami looks for a new version once a day and shows a banner when it finds one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami busca una versión nueva una vez al día y muestra un aviso cuando encuentra una."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami روزی یک بار به‌دنبال نسخهٔ جدید می‌گردد و وقتی آن را پیدا کند، یک بنر نشان می‌دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami recherche une nouvelle version une fois par jour et affiche une bannière lorsqu’il en trouve une."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami cerca una nuova versione una volta al giorno e mostra un banner quando ne trova una."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami は 1 日に 1 回新しいバージョンを確認し、見つかるとバナーでお知らせします。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami günde bir kez yeni sürüm arar ve bulduğunda bir başlık gösterir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 每天查找一次新版本，找到时会显示横幅。"
+          }
+        }
+      }
+    },
     "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed." : {
       "comment" : "Remark at the end of the guide for Updates.",
       "localizations" : {
@@ -11762,6 +11892,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origami 每天查找一次新版本。每个更新都经过签名，安装前会验证签名。"
+          }
+        }
+      }
+    },
+    "Origami looks for a new version only when you click Check Now." : {
+      "comment" : "Caption under Check for updates automatically, while it is off. “Check Now” is the button next to it.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يبحث Origami عن إصدار جديد إلا عند النقر على «التحقق الآن»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami sucht nur nach einer neuen Version, wenn du auf „Jetzt suchen“ klickst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami looks for a new version only when you click Check Now."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami solo busca una versión nueva cuando haces clic en «Buscar ahora»."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami فقط وقتی روی «اکنون بررسی شود» کلیک کنید به‌دنبال نسخهٔ جدید می‌گردد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami ne recherche une nouvelle version que lorsque vous cliquez sur « Rechercher »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami cerca una nuova versione solo quando fai clic su «Verifica ora»."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami は「今すぐ確認」をクリックしたときだけ新しいバージョンを確認します。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami yalnızca Şimdi Denetle’yi tıkladığınızda yeni sürüm arar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origami 只在你点按“立即检查”时查找新版本。"
           }
         }
       }

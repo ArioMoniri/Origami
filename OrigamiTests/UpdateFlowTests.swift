@@ -7,11 +7,13 @@ final class UpdateFlowTests: XCTestCase {
     private let info = UpdateInfo(version: "2.2.0", summary: ["One.", "Two."], notesURL: URL(string: "https://example.com/n"))
     private let newer = UpdateInfo(version: "2.3.0", summary: [], notesURL: nil)
 
-    private func run(_ events: [UpdateEvent], from start: UpdatePhase = .none) -> (phase: UpdatePhase, banners: Int) {
+    private func run(_ events: [UpdateEvent],
+                     from start: UpdatePhase = .none,
+                     announced: UpdateAnnouncement? = nil) -> (phase: UpdatePhase, banners: Int) {
         var phase = start
         var banners = 0
         for event in events {
-            let result = UpdateFlow.reduce(phase, event)
+            let result = UpdateFlow.reduce(phase, event, announced: announced)
             phase = result.phase
             if result.showsBanner { banners += 1 }
         }
@@ -35,10 +37,56 @@ final class UpdateFlowTests: XCTestCase {
         XCTAssertEqual(result.banners, 1)
     }
 
-    func testAFailedDownloadLeavesNothingBehind() {
+    func testAFailedDownloadFallsBackToAnnouncingTheVersion() {
         let result = run([.found(info, automatic: true), .cycleFinished])
-        XCTAssertEqual(result.phase, .none)
-        XCTAssertEqual(result.banners, 0)
+        XCTAssertEqual(result.phase, .available(info), "it can still be installed by hand")
+        XCTAssertEqual(result.banners, 1)
+        // A download that worked never gets there: the check ends after it is ready.
+        XCTAssertEqual(run([.found(info, automatic: true), .readyToInstall(info), .cycleFinished]).banners, 1)
+    }
+
+    func testAScheduledCheckAnnouncesAVersionOnceAcrossLaunches() {
+        // Update automatically off: the first launch to find it says so...
+        XCTAssertEqual(run([.found(info, automatic: false), .offered(info)]).banners, 1)
+        // ...and the next launch, or check, that finds it again does not.
+        let again = run([.found(info, automatic: false), .offered(info)],
+                        announced: UpdateAnnouncement(version: "2.2.0", ready: false))
+        XCTAssertEqual(again.phase, .available(info), "the menu row stays")
+        XCTAssertEqual(again.banners, 0)
+        // A newer version is news.
+        XCTAssertEqual(run([.offered(newer)], announced: UpdateAnnouncement(version: "2.2.0", ready: false)).banners, 1)
+    }
+
+    func testWithAutomaticOnTheBannerComesOnceTheDownloadIsReady() {
+        let announcedAvailable = UpdateAnnouncement(version: "2.2.0", ready: false)
+        let announcedReady = UpdateAnnouncement(version: "2.2.0", ready: true)
+        // Announced as available (say a download failed): being downloaded is
+        // still news, once.
+        XCTAssertEqual(run([.found(info, automatic: true), .readyToInstall(info)], announced: announcedAvailable).banners, 1)
+        XCTAssertEqual(run([.found(info, automatic: true), .readyToInstall(info)], announced: announcedReady).banners, 0)
+        // Announced as downloaded: a failed download later is not.
+        XCTAssertEqual(run([.found(info, automatic: true), .cycleFinished], announced: announcedReady).banners, 0)
+        XCTAssertEqual(run([.found(info, automatic: true), .cycleFinished], announced: announcedAvailable).banners, 0)
+    }
+
+    func testWhatAnAnnouncementCovers() {
+        let available = UpdateAnnouncement(version: "2.2.0", ready: false)
+        let ready = UpdateAnnouncement(version: "2.2.0", ready: true)
+        XCTAssertTrue(available.covers(.available(info)))
+        XCTAssertFalse(available.covers(.ready(info)))
+        XCTAssertTrue(ready.covers(.available(info)))
+        XCTAssertTrue(ready.covers(.ready(info)))
+        XCTAssertFalse(ready.covers(.available(newer)))
+        XCTAssertFalse(ready.covers(.installed(info)))
+        XCTAssertEqual(UpdateAnnouncement(shown: .ready(info)), ready)
+        XCTAssertEqual(UpdateAnnouncement(shown: .available(info)), available)
+        XCTAssertNil(UpdateAnnouncement(shown: .downloading(info)))
+        XCTAssertEqual(UpdateAnnouncement(stored: ready.stored), ready)
+        XCTAssertNil(UpdateAnnouncement(stored: ["ready": true]))
+    }
+
+    func testTheUpdatedWindowIsNotHeldBackByAnAnnouncement() {
+        XCTAssertEqual(run([.launchedUpdated(info)], announced: UpdateAnnouncement(version: "2.2.0", ready: true)).banners, 1)
     }
 
     func testWithAutomaticOffTheVersionIsOfferedAndWaits() {
@@ -179,6 +227,34 @@ final class UpdateFlowTests: XCTestCase {
         XCTAssertEqual(next.phase, .none)
         XCTAssertNil(next.saved)
         XCTAssertNil(next.installNow)
+    }
+
+    func testTheCenterAnnouncesEachVersionOnceAndPreviewsAlways() {
+        let suite = "UpdateFlowTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let first = UpdateCenter(defaults: defaults)
+        first.handle(.found(info, automatic: false))
+        first.handle(.offered(info))
+        XCTAssertEqual(first.bannerRequests, 1)
+        XCTAssertEqual(first.announced, UpdateAnnouncement(version: "2.2.0", ready: false))
+
+        // Relaunched, the daily check finds the same version: no banner, but
+        // the row in the menu is there and brings it back.
+        let second = UpdateCenter(defaults: defaults)
+        second.handle(.found(info, automatic: false))
+        second.handle(.offered(info))
+        XCTAssertEqual(second.phase, .available(info))
+        XCTAssertEqual(second.bannerRequests, 0)
+        second.requestBanner()
+        XCTAssertEqual(second.bannerRequests, 1)
+
+        // A preview always shows, and is not remembered.
+        let preview = UpdateCenter(defaults: defaults)
+        preview.handle(.readyToInstall(info), isPreview: true)
+        XCTAssertEqual(preview.bannerRequests, 1)
+        XCTAssertEqual(preview.announced, UpdateAnnouncement(version: "2.2.0", ready: false))
     }
 }
 
