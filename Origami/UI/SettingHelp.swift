@@ -194,7 +194,6 @@ struct SettingHelp: Equatable {
                     String(localized: "Check for updates automatically: Origami looks for a new version once a day and shows a banner under the menu bar icon, once per version. Off: it only looks when you click Check Now."),
                     String(localized: "On: a new version downloads in the background and is installed when you quit Origami. A banner under the menu bar icon says what changed."),
                     String(localized: "Off: the banner tells you a new version is available. Choose Install Update there when you are ready."),
-                    String(localized: "Check Now looks for a new version straight away."),
                 ],
                 note: String(localized: "Origami looks for a new version once a day. Every update is signed, and the signature is checked before it is installed."))
         case .diagnostics:
