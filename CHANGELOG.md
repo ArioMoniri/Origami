@@ -7,6 +7,26 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- With the keys held, the touch surface of a Magic Mouse moves and resizes
+  windows again, as it did before 2.3.0. Without the keys it still only
+  scrolls: resting a hand on it or scrolling never moves a window, whichever
+  **Drag with** choice is set.
+- When Origami finds an update by itself, the update banner opens by itself,
+  once per version, and stays until you answer it instead of going away
+  after twenty seconds, which made it easy to miss. With **Update
+  automatically** on, it comes once the update is downloaded; if the
+  download fails, it says the version is available instead.
+- The daily check for updates can be turned off again: Settings › General
+  has a **Check for updates automatically** switch (on by default).
+  **Update automatically** is greyed out while it is off.
+- **Middle button** and **Hold right button** work on a zoomed window that
+  fills a display whose menu bar and Dock hide themselves. Only windows in
+  macOS full screen are left alone.
+- Settings › Gestures › Window sizes shows "Name" in the name field of a size
+  whose aspect ratio is not a common one, instead of an empty field.
+
 ## [2.3.0] - 2026-12-08
 
 ### Added

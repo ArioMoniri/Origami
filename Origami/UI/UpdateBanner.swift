@@ -2,8 +2,10 @@
 //
 // The update banner: a small card under the menu bar icon that says a new
 // version is available, with a few lines of what changed. It never takes
-// the keyboard or brings Origami to the front, and it goes away by itself;
-// the row in the menu stays. Release Notes opens the What's New window.
+// the keyboard or brings Origami to the front. It stays until it is
+// answered: it comes up by itself only once per version, often while the
+// user is away or the screen is locked, and a banner that went away by
+// itself was easy never to see. The row in the menu stays. Release Notes opens the What's New window.
 // After an update Origami opens What's New itself instead of a banner: a
 // window stays until it is closed, where a banner that goes away by itself
 // was easy to miss right after a relaunch or a login. The card and the
@@ -207,10 +209,10 @@ final class UpdateBannerPanel: NSPanel {
 }
 
 /// Puts a banner card on screen under the menu bar icon and takes it away
-/// again: by itself after `lifetime`, or when asked. Shared by the update
-/// banner and the crash report banner.
+/// again: when asked, or by itself after a lifetime if one is given. Shared
+/// by the update banner and the crash report banner.
 final class BannerPresenter {
-    /// How long an ignored banner stays.
+    /// How long an ignored banner stays when it goes away by itself.
     static let lifetime: TimeInterval = 20
 
     /// The frame of what the banner sits under, in screen coordinates:
@@ -240,7 +242,9 @@ final class BannerPresenter {
         return origin
     }
 
-    func show<Content: View>(_ view: Content, title: String) {
+    /// - Parameter lifetime: how long the banner stays if left alone; `nil`
+    ///   keeps it until `hide()`.
+    func show<Content: View>(_ view: Content, title: String, lifetime: TimeInterval? = BannerPresenter.lifetime) {
         hide(animated: false)
 
         let hosting = NSHostingView(rootView: view)
@@ -284,7 +288,7 @@ final class BannerPresenter {
             }
         }
         Announcer.say(title)
-        scheduleHide(after: BannerPresenter.lifetime)
+        if let lifetime { scheduleHide(after: lifetime) }
     }
 
     private func scheduleHide(after delay: TimeInterval) {
@@ -321,8 +325,9 @@ final class BannerPresenter {
 }
 
 final class UpdateBannerController {
-    /// How long an ignored banner stays.
-    static let lifetime = BannerPresenter.lifetime
+    /// An update banner never goes away by itself: it is shown once per
+    /// version, and a timer cannot tell whether anyone saw it.
+    static let lifetime: TimeInterval? = nil
 
     private let env: UIEnvironment
     private let presenter = BannerPresenter()
@@ -366,7 +371,7 @@ final class UpdateBannerController {
         let view = UpdateBannerView(content: content) { [weak self] action in
             self?.perform(action)
         }
-        presenter.show(view, title: content.title)
+        presenter.show(view, title: content.title, lifetime: UpdateBannerController.lifetime)
     }
 
     private func hide() {

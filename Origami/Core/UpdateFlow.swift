@@ -139,7 +139,7 @@ enum UpdateEvent: Equatable {
     /// Origami was launched for the first time in a new version.
     case launchedUpdated(UpdateInfo)
     /// The updater has finished a check. A download that has not become
-    /// ready by now has failed.
+    /// ready by now has failed, and the version is offered instead.
     case cycleFinished
     /// The updater has closed the offer of a version: the user dismissed
     /// or skipped it in the updater's own window, or it could not be
@@ -149,12 +149,63 @@ enum UpdateEvent: Equatable {
     case acknowledged
 }
 
+/// The last banner shown by itself for a new version: which version, and
+/// whether it said the version was downloaded. Kept between launches, so
+/// that a version is announced once, not again by every daily check or
+/// relaunch that finds it; its row in the menu stays.
+struct UpdateAnnouncement: Equatable {
+    let version: String
+    /// `true` for the "downloaded, installs when you quit" banner.
+    let ready: Bool
+
+    var stored: [String: Any] { ["version": version, "ready": ready] }
+
+    init(version: String, ready: Bool) {
+        self.version = version
+        self.ready = ready
+    }
+
+    init?(stored: Any?) {
+        guard let dictionary = stored as? [String: Any],
+              let version = dictionary["version"] as? String, !version.isEmpty else { return nil }
+        self.version = version
+        self.ready = (dictionary["ready"] as? Bool) ?? false
+    }
+
+    /// Whether a banner for `phase` would say again what this one said. A
+    /// version that was announced as available is announced once more when
+    /// it has been downloaded, which is news; never the other way round.
+    func covers(_ phase: UpdatePhase) -> Bool {
+        switch phase {
+        case .available(let info): return info.version == version
+        case .ready(let info): return info.version == version && ready
+        case .none, .downloading, .installed: return false
+        }
+    }
+
+    /// What is remembered after showing the banner for `phase`.
+    init?(shown phase: UpdatePhase) {
+        switch phase {
+        case .available(let info): self.init(version: info.version, ready: false)
+        case .ready(let info): self.init(version: info.version, ready: true)
+        case .none, .downloading, .installed: return nil
+        }
+    }
+}
+
 enum UpdateFlow {
     /// The phase after `event`, and whether the banner should come up for
-    /// it. The banner is only raised when there is something new to say;
-    /// the same news twice (a daily check finding the version that is
-    /// already waiting) changes nothing.
-    static func reduce(_ phase: UpdatePhase, _ event: UpdateEvent) -> (phase: UpdatePhase, showsBanner: Bool) {
+    /// it by itself. The banner is only raised when there is something new
+    /// to say: the same news twice (a daily check finding the version that
+    /// is already waiting, or a relaunch finding the version that was
+    /// already announced, `announced`) changes nothing. The row in the menu
+    /// brings the banner back at any time.
+    static func reduce(_ phase: UpdatePhase,
+                       _ event: UpdateEvent,
+                       announced: UpdateAnnouncement? = nil) -> (phase: UpdatePhase, showsBanner: Bool) {
+        func announce(_ next: UpdatePhase) -> (phase: UpdatePhase, showsBanner: Bool) {
+            (next, !(announced?.covers(next) ?? false))
+        }
         switch event {
         case .found(let info, let automatic):
             switch phase {
@@ -164,21 +215,26 @@ enum UpdateFlow {
                 return (phase, false)
             default:
                 // Found is not yet a reason to interrupt: either it is being
-                // downloaded, or the updater says next who shows it.
+                // downloaded (the banner comes when it is ready, or when the
+                // download fails), or the updater hands it over next
+                // (`offered`).
                 return (automatic ? .downloading(info) : .available(info), false)
             }
         case .offered(let info):
             if case .ready(let current) = phase, current.version == info.version {
                 return (phase, false)
             }
-            return (.available(info), true)
+            return announce(.available(info))
         case .readyToInstall(let info):
             if phase == .ready(info) { return (phase, false) }
-            return (.ready(info), true)
+            return announce(.ready(info))
         case .launchedUpdated(let info):
             return (.installed(info), true)
         case .cycleFinished:
-            if case .downloading = phase { return (.none, false) }
+            // A download that has not become ready by the end of the check
+            // failed. The version is still there to install by hand, so say
+            // so, as with "Update automatically" off.
+            if case .downloading(let info) = phase { return announce(.available(info)) }
             return (phase, false)
         case .sessionEnded:
             switch phase {

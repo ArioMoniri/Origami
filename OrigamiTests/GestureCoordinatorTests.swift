@@ -204,6 +204,52 @@ final class GestureCoordinatorTests: XCTestCase {
         XCTAssertFalse(state.isArmed)
     }
 
+    /// A Magic Mouse's surface: smaller than a trackpad, and on a device of
+    /// its own. Touches there are read like any trackpad's.
+    private func sendMouseSurface(_ time: TimeInterval, _ points: [(id: Int, x: CGFloat, y: CGFloat)]) {
+        source.onFrame?(TouchFrame(deviceID: 7,
+                                   timestamp: time,
+                                   touches: points.map { TouchPoint(id: $0.id, position: CGPoint(x: $0.x, y: $0.y)) },
+                                   surfaceSize: CGSize(width: 100, height: 100)))
+    }
+
+    func testAMagicMouseSurfaceMovesTheWindowWithTheKeysHeld() {
+        start()
+        modifiers.set(armed: true)
+        sendMouseSurface(0, [(1, 0.50, 0.50)])
+        sendMouseSurface(0.01, [(1, 0.51, 0.50)])
+        sendMouseSurface(0.02, [])
+        settle()
+        XCTAssertEqual(mover.calls, [
+            .begin(CGPoint(x: 500, y: 400), bringToFront: true, excluding: []),
+            .apply(WindowDelta(dx: step)),
+            .end(nil),
+        ])
+    }
+
+    func testAHandOnAMagicMouseDoesNothingWithoutTheKeysInEveryMouseMode() {
+        settings.mouseFallback = true
+        settings.threeFingerSwipes = true
+        for mode in MouseMode.allCases {
+            settings.mouseMode = mode
+            mover = FakeMover()
+            coordinator?.stop()
+            start()
+            // Resting, scrolling with one finger, two fingers apart and
+            // together, three fingers across: none of it arms anything.
+            sendMouseSurface(0, [(1, 0.50, 0.50)])
+            sendMouseSurface(0.01, [(1, 0.50, 0.70)])
+            sendMouseSurface(0.02, [(1, 0.40, 0.50), (2, 0.60, 0.50)])
+            sendMouseSurface(0.03, [(1, 0.30, 0.50), (2, 0.70, 0.50)])
+            sendMouseSurface(0.04, [(1, 0.30, 0.50), (2, 0.50, 0.50), (3, 0.70, 0.50)])
+            sendMouseSurface(0.07, [(1, 0.46, 0.50), (2, 0.66, 0.50), (3, 0.86, 0.50)])
+            sendMouseSurface(0.10, [])
+            settle()
+            XCTAssertEqual(mover.calls, [], "\(mode)")
+            XCTAssertFalse(state.isArmed, "\(mode)")
+        }
+    }
+
     func testEndingAPinchDoesNotBecomeAMove() {
         start()
         modifiers.set(armed: true)

@@ -333,9 +333,11 @@ struct SizePresetsEditor: View {
             // In a grouped form a text field's title is drawn beside it as
             // a label, so it is hidden. An unnamed size shows its aspect
             // ratio, quietly, where a name would go; "Name" on every row
-            // looked like a form left unfilled.
+            // looked like a form left unfilled. A size with no common
+            // ratio still says what the field is for.
             TextField(text: name(of: preset),
-                      prompt: preset.aspectRatio.map { Text(verbatim: $0).foregroundColor(Color(nsColor: .tertiaryLabelColor)) }) {
+                      prompt: (preset.aspectRatio.map { Text(verbatim: $0) } ?? Text("Name"))
+                          .foregroundColor(Color(nsColor: .tertiaryLabelColor))) {
                 Text("Name")
             }
             .labelsHidden()

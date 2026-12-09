@@ -28,7 +28,6 @@ private struct MultitouchFunctions {
     typealias Start = @convention(c) (UnsafeMutableRawPointer, Int32) -> Int32
     typealias Stop = @convention(c) (UnsafeMutableRawPointer) -> Int32
     typealias IsRunning = @convention(c) (UnsafeMutableRawPointer) -> Bool
-    typealias GetFamilyID = @convention(c) (UnsafeMutableRawPointer, UnsafeMutablePointer<Int32>) -> Int32
     typealias GetDimensions = @convention(c) (
         UnsafeMutableRawPointer, UnsafeMutablePointer<Int32>, UnsafeMutablePointer<Int32>
     ) -> Int32
@@ -40,7 +39,6 @@ private struct MultitouchFunctions {
     let stop: Stop
     let isRunning: IsRunning?
     let getDimensions: GetDimensions?
-    let getFamilyID: GetFamilyID?
 
     static let shared: MultitouchFunctions? = load()
 
@@ -65,8 +63,7 @@ private struct MultitouchFunctions {
             start: start,
             stop: stop,
             isRunning: symbol("MTDeviceIsRunning", as: IsRunning.self),
-            getDimensions: symbol("MTDeviceGetSensorSurfaceDimensions", as: GetDimensions.self),
-            getFamilyID: symbol("MTDeviceGetFamilyID", as: GetFamilyID.self)
+            getDimensions: symbol("MTDeviceGetSensorSurfaceDimensions", as: GetDimensions.self)
         )
     }
 }
@@ -132,8 +129,7 @@ private let multitouchFrameCallback: MultitouchFunctions.FrameCallback = { devic
 }
 
 /// Raw touches from every trackpad attached to the Mac: built-in, Magic
-/// Trackpad, or both. A Magic Mouse's touch surface is left out
-/// (`MultitouchDeviceKind`).
+/// Trackpad, or both.
 ///
 /// Devices come and go (Bluetooth, sleep, fast user switching), so the list
 /// is rebuilt whenever IOKit reports a multitouch device appearing or
@@ -226,8 +222,6 @@ final class MultitouchSource: TouchSource {
         for index in 0..<count {
             guard let raw = CFArrayGetValueAtIndex(list, index) else { continue }
             let device = UnsafeMutableRawPointer(mutating: raw)
-            // A Magic Mouse's touch surface is not a trackpad.
-            guard kind(of: device, using: functions) == .trackpad else { continue }
             let entry = MultitouchRegistry.Entry(source: self,
                                                  deviceID: nextDeviceID,
                                                  surfaceSize: surfaceSize(of: device, using: functions))
@@ -260,14 +254,6 @@ final class MultitouchSource: TouchSource {
                 withExtendedLifetime(list) {}
             }
         }
-    }
-
-    private func kind(of device: UnsafeMutableRawPointer, using functions: MultitouchFunctions) -> MultitouchDeviceKind {
-        // Not every declaration of this private function agrees on its
-        // result, so a value it left alone is what says it failed.
-        var familyID: Int32 = -1
-        if let getFamilyID = functions.getFamilyID { _ = getFamilyID(device, &familyID) }
-        return MultitouchDeviceKind.classify(familyID: familyID < 0 ? nil : familyID)
     }
 
     private func surfaceSize(of device: UnsafeMutableRawPointer, using functions: MultitouchFunctions) -> CGSize {

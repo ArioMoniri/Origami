@@ -33,7 +33,11 @@ them next to the control.
 3. Slide **one finger** on the trackpad: the window moves.
 4. Put **two fingers** down and pinch or spread them: the window resizes.
 
-Let go of the keys and the trackpad is an ordinary trackpad again. **How It
+The touch surface of a Magic Mouse works too: hold ⌥ ⌘ and slide one finger
+on it to move, or pinch with two fingers to resize.
+
+Let go of the keys and the trackpad is an ordinary trackpad again, and a Magic
+Mouse only scrolls: a hand resting on it never moves a window. **How It
 Works** in the Origami menu opens a practice sheet where you can try this
 without touching a real window.
 
@@ -252,15 +256,19 @@ Only trackpads with Force Touch can tap. A mouse never does.
 
 ## Updates
 
-*Settings › General › Update automatically*
+*Settings › General › Check for updates automatically, Update automatically*
 
-Origami looks for a new version once a day.
+With **Check for updates automatically** on (the default), Origami looks for
+a new version once a day. Turn it off and Origami only looks when you click
+**Check Now**; **Update automatically** is then greyed out, because there is
+nothing for it to download by itself.
 
 1. With **Update automatically** on, a new version downloads in the
    background and is installed when you quit Origami. When it is ready, a
    banner under the menu bar icon says **Origami 2.2.0 is available**, with
    the first lines of what changed. **Install and Relaunch** installs it at
-   once; **Later** leaves it for the next time you quit.
+   once; **Later** leaves it for the next time you quit. If the download
+   fails, the banner says the version is available instead, as in step 2.
 2. With it off, the same banner appears when a new version is found, and
    nothing is downloaded until you choose **Install Update…**
 3. After an update, the **What's New** window opens once, in front of
@@ -268,8 +276,10 @@ Origami looks for a new version once a day.
    changed, grouped into New, Improved, Fixed, Removed and Security.
    **Continue** closes it; **View on GitHub** opens the release page.
 
-The banner never takes the keyboard and goes away by itself after twenty
-seconds. Its **Release Notes** button opens the same What's New window for
+Each new version is announced by the banner once, by itself, even when
+Origami is in the background. The banner never takes the keyboard, and it
+stays until you choose one of its buttons, so it is still there when you
+come back to your Mac. Its **Release Notes** button opens the same What's New window for
 the new version, with **Install Update…** as its main button. Until you
 have dealt with an update, the first row of the Origami menu brings it
 back; after an update that row is **What's New in Origami**, until you have
@@ -297,8 +307,8 @@ macOS wrote for it. They stay on your Mac: Origami sends nothing.
 If Origami crashed, the next time it opens a banner under the menu bar icon
 says **Origami quit unexpectedly last time**, once per crash. **View Report**
 opens the report, **Report on GitHub…** starts a bug report as in step 3, and
-**Dismiss** closes it. Like the update banner it never takes the keyboard and
-goes away by itself; a row in the Origami menu brings it back until you have
+**Dismiss** closes it. Like the update banner it never takes the keyboard; it
+goes away by itself, and a row in the Origami menu brings it back until you have
 dismissed or reported it.
 
 Origami never records window titles, app names, what you type or where your

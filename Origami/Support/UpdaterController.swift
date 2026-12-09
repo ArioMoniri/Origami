@@ -20,6 +20,7 @@ final class UpdateCenter: ObservableObject {
 
     private let defaults: UserDefaults
     private static let savedKey = "pendingUpdate"
+    private static let announcedKey = "announcedUpdate"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -30,9 +31,20 @@ final class UpdateCenter: ObservableObject {
         UpdateInfo(stored: defaults.dictionary(forKey: UpdateCenter.savedKey))
     }
 
-    func handle(_ event: UpdateEvent) {
-        let result = UpdateFlow.reduce(phase, event)
+    /// The last banner shown by itself, so that no version is announced
+    /// twice (see `UpdateFlow.reduce`).
+    var announced: UpdateAnnouncement? {
+        UpdateAnnouncement(stored: defaults.dictionary(forKey: UpdateCenter.announcedKey))
+    }
+
+    /// - Parameter isPreview: for `-OrigamiPreviewUpdate`: always show the
+    ///   banner, and remember nothing about it.
+    func handle(_ event: UpdateEvent, isPreview: Bool = false) {
+        let result = UpdateFlow.reduce(phase, event, announced: isPreview ? nil : announced)
         if result.phase != phase { phase = result.phase }
+        if result.showsBanner, !isPreview, let shown = UpdateAnnouncement(shown: result.phase) {
+            defaults.set(shown.stored, forKey: UpdateCenter.announcedKey)
+        }
         Diagnostics.log(UpdateCenter.diagnostic(for: event))
         switch event {
         case .found(let info, _), .offered(let info), .readyToInstall(let info):
@@ -78,7 +90,10 @@ final class UpdateCenter: ObservableObject {
 /// (`SUAutomaticallyUpdate`), a new version is downloaded in the background
 /// and installed when Origami quits; once it is ready, and again after the
 /// relaunch into it, a banner says so. With the setting off, the banner
-/// says a new version is available and waits. The banner is Origami's own
+/// says a new version is available and waits. If a download fails, the
+/// banner says the version is available, as with the setting off. Each
+/// version is announced by itself once (`UpdateAnnouncement`); the row in
+/// the menu stays until it is dealt with. The banner is Origami's own
 /// (`UpdateBannerController`); it is fed from here through `UpdateCenter`,
 /// using the hooks Sparkle provides for "gentle reminders" in apps that run
 /// in the background.
@@ -111,7 +126,9 @@ final class UpdaterController {
     /// Until 2.1.1 the "Update automatically" switch turned the daily check
     /// itself off. It now only decides whether a new version is installed
     /// without asking, so the check is switched back on, once, for whoever
-    /// had it off, and their choice is kept as "ask first".
+    /// had it off, and their choice is kept as "ask first". The daily check
+    /// has its own switch since; this never runs again, so turning that
+    /// switch off sticks.
     private static func migrate(_ updater: SPUUpdater, defaults: UserDefaults) {
         let key = "updateSettingMigrated"
         guard !defaults.bool(forKey: key) else { return }
@@ -144,6 +161,13 @@ final class UpdaterController {
     /// `false` when this build has no update feed.
     var canCheckForUpdates: Bool {
         controller != nil
+    }
+
+    /// "Check for updates automatically": the daily check. Off means
+    /// Origami only looks when asked (Check Now).
+    var checksAutomatically: Bool {
+        get { controller?.updater.automaticallyChecksForUpdates ?? false }
+        set { controller?.updater.automaticallyChecksForUpdates = newValue }
     }
 
     /// "Update automatically": download and install new versions without
